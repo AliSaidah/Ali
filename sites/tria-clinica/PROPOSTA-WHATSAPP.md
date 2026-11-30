@@ -1,17 +1,17 @@
-# TRIA · Mensagem de proposta para a Carol (WhatsApp)
+# TRIA · Mensagens para a Carol (WhatsApp)
 
-Uma mensagem só, sem preço e sem condição de pagamento (a Carol é conhecida do usuário: sem 50% de entrada).
+Duas mensagens: primeiro só o material, depois uma breve sobre o investimento.
+Sem preço e sem condição de pagamento (a Carol é conhecida do usuário: sem 50% de entrada).
 Formatação do WhatsApp (`*negrito*`).
 
 ---
 
+## Mensagem 1 · O que preciso de vocês
+
 Oi, Carol! Que bom que você gostou do site da TRIA 😊
 
-Funciona assim: você me conta o que espera do site e *quanto tem em mente para investir*. Com isso eu monto uma proposta sob medida, ajustando o que entra (quantidade de páginas, blog, ajuda com o Google etc.) ao que faz sentido pra clínica agora.
+Pra deixar ele com a cara real da clínica, vou precisar de:
 
-Depois é só me mandar o material, eu monto a versão final com o conteúdo real da TRIA e te mando o link pra ver antes de ir ao ar. Você pede os ajustes e eu faço. O site fica num endereço próprio (.com.br) *registrado no nome da TRIA*, então ele é de vocês.
-
-Pra isso vou precisar de:
 📋 *Serviços* de cada frente: Mente, Face e Corpo
 👩‍⚕️ *Equipe:* nome, foto, especialidade e registro de cada doutora (CRP, CRM etc.), que pelas regras dos conselhos precisa aparecer no site
 📸 *Fotos originais* da clínica e da equipe, em boa qualidade (sem antes e depois, que os conselhos não permitem)
@@ -21,3 +21,9 @@ Pra isso vou precisar de:
 ✏️ *Ajustes* que você quer no site
 
 Pode ir mandando aos poucos, sem pressa!
+
+---
+
+## Mensagem 2 · Investimento
+
+E me fala uma coisa: *quanto você tem em mente para investir no site?* Assim eu monto uma proposta que faça sentido pra clínica agora.
