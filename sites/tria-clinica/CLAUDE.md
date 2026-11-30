@@ -10,13 +10,13 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 ## Situação (30/11/2026)
 - Prévia publicada em https://tria-clinica.pages.dev (modo prévia, sem indexação). Foi publicada por upload manual do zip na Cloudflare Pages, conta do usuário.
 - **A Carol disse que quer comprar.** O usuário vai perguntar o orçamento dela antes de mandar o preço.
-- Mensagem de proposta pronta, sem preço, em `PROPOSTA-WHATSAPP.md` (como funciona a compra, o que precisamos dela e a pergunta de quanto pretende investir). **Ainda não enviada.** Próximo passo: com a resposta dela, montar a proposta com valor (Essencial ou Completo) e o combinado por escrito.
+- Mensagem de proposta pronta, em uma mensagem só, sem preço e sem condição de pagamento, em `PROPOSTA-WHATSAPP.md` (como funciona, o que precisamos dela e a pergunta de quanto pretende investir). **Ainda não enviada.** Próximo passo: com a resposta dela, montar a proposta com valor (Essencial ou Completo).
 - Checklist completo da venda e da versão final: `CHECKLIST-VENDA.md`.
 
 ## Preço (conversado, não fechado)
 - Primeiro, perguntar quanto ela pretende investir.
 - Referência: **Essencial R$ 2.000** (site atual + ajustes + conteúdo real + domínio + publicação). **Completo ~R$ 3.000** (várias páginas, uma por frente, blog, SEO local, ajuda com o Perfil da Empresa no Google). Manutenção opcional ~R$ 120/mês.
-- 50% de entrada antes de começar. Não baixar o preço: ajustar o pacote.
+- **Sem 50% de entrada:** a Carol é conhecida do usuário, então não cobrar entrada nem dividir em antes/depois. Não baixar o preço: ajustar o pacote.
 
 ## Decisões e regras deste cliente
 - Conceito "Mente · Face · Corpo" (da parede da recepção), três círculos que viram um. Visual claro e premium (Marcellus + Montserrat, cobre). A versão minimalista/futurista foi rejeitada.

@@ -3,11 +3,10 @@
 Situação: a cliente quer comprar (30/11/2026). Nada disto foi feito ainda.
 
 ## 1. Fechar o negócio (antes de mexer no site)
-- [ ] Combinar o valor, a forma de pagamento (sugestão: 50% para começar e 50% na entrega) e o prazo.
+- [ ] Combinar o valor, a forma de pagamento e o prazo (sem 50% de entrada: a Carol é conhecida do usuário).
 - [ ] Deixar claro o que está incluso: as páginas, as rodadas de ajuste, o domínio e a publicação.
 - [ ] Oferecer a manutenção mensal (opcional).
 - [ ] Contrato simples (pode ser como pessoa física) ou, no mínimo, tudo combinado por escrito no WhatsApp.
-- [ ] Receber a entrada.
 - [ ] Pedir autorização para mostrar o site no portfólio da 03 Agency.
 
 ## 2. Pedir à clínica
@@ -48,6 +47,6 @@ Situação: a cliente quer comprar (30/11/2026). Nada disto foi feito ainda.
 - [ ] Conferir o site no ar, no celular e no computador.
 
 ## 6. Entrega
-- [ ] Receber o restante do pagamento.
+- [ ] Receber o pagamento.
 - [ ] Explicar à cliente como pedir alterações e como funciona a manutenção.
 - [ ] Atualizar a tabela **Publicações** no `CLAUDE.md`.
