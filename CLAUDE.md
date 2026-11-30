@@ -1,0 +1,179 @@
+# Padrão de criação de sites
+
+Este repositório guarda os sites que vendemos para clientes. Cada site fica em
+`sites/<nome-do-cliente>/`. Fale com o usuário em português.
+
+## Uma conversa por projeto
+
+O usuário abre **uma conversa separada para cada cliente**. A memória de cada projeto fica em
+`sites/<cliente>/CLAUDE.md` (situação, decisões, preço, pendências). Ao começar, leia o arquivo
+do cliente; ao terminar, atualize-o. Esta conversa principal cuida da 03 Agency e do dashboard.
+Para um cliente novo, crie `sites/<cliente>/CLAUDE.md` no mesmo formato dos outros.
+
+## O padrão: sites premium
+
+Os sites são produtos que vendemos. Precisam parecer feitos por uma agência de
+alto padrão, algo que ninguém faz em 10 minutos.
+
+Evite:
+- visual de "apresentação de PowerPoint": blocos estáticos, centralizados, sem movimento;
+- layouts genéricos de template;
+- usar as cores do material do cliente (Canva, Instagram) só porque estão lá.
+
+Exija:
+- animações suaves e intencionais em toda a página;
+- tipografia com personalidade, como de revista;
+- uma ideia visual forte por site.
+
+## Processo para cada cliente
+
+O usuário manda informações sobre o negócio: link, Canva, Instagram, fotos, texto.
+Antes de escrever código:
+
+1. **Entenda o negócio:** o que vende, para quem, faixa de preço e o tom da marca.
+2. **Escolha o tipo de site** que combina com esse negócio. Por exemplo:
+   - página única cinematográfica para um profissional;
+   - catálogo para uma loja;
+   - página de conversão para um serviço.
+3. **Defina a direção visual** pensando no cliente, não no material recebido:
+   - paleta de cores;
+   - par de fontes (display + texto);
+   - o "momento uau" do site.
+   Use a skill `ui-ux-pro-max` como apoio, mas a decisão final é de design. Explique
+   a escolha em poucas linhas.
+4. **Use o conteúdo real do cliente:**
+   - textos das legendas e do material dele;
+   - todos os serviços;
+   - links reais (WhatsApp com mensagem pronta, Maps, redes sociais).
+   Nunca invente depoimentos, números ou prêmios.
+5. Construa, confira e entregue (veja abaixo).
+
+## Stack padrão
+
+- React + Vite + TypeScript (site estático, hospeda em qualquer lugar).
+- GSAP (ScrollTrigger, SplitText) para animações. Lenis para rolagem suave.
+- WebGL próprio para fundos vivos quando fizer sentido (ex.: `SilkCanvas.tsx`).
+- Fontes via `@fontsource` (auto-hospedadas), nunca de CDN em tempo de execução.
+- Todo o conteúdo do cliente em `src/content.ts`; cores em tokens no topo de `src/styles.css`.
+- De um site anterior, reaproveite **só a infraestrutura**: `package.json`, `vite.config.ts`,
+  `tsconfig.json`, `src/lib/motion.ts` (GSAP + Lenis), o padrão de `content.ts`, o selo de
+  prévia e a lógica de carregamento de fontes. Seções, layout, CSS, fontes, paleta, abertura
+  e movimento são escritos do zero para cada cliente.
+
+## Cada site é único
+
+O usuário não quer sites parecidos entre si. Antes de desenhar um site novo, leia o
+**Registro de sites** abaixo e garanta que o novo seja diferente de todos os anteriores em:
+
+- **estrutura:** ordem e tipo das seções, grid, como o hero é montado;
+- **tipografia:** outro par de fontes (não repita família de display);
+- **paleta:** outra base (clara/escura) e outros acentos;
+
+Diferente não quer dizer ignorar a marca: fontes e cores precisam conversar com a
+identidade do cliente (logo, materiais, espaço físico) e com o padrão premium. Na TRIA,
+uma versão minimalista e "futurista" (grotesca + mono, cores frias) foi rejeitada por não
+combinar com a marca.
+- **abertura:** outro jeito de entrar (ou nenhuma abertura);
+- **"momento uau":** outra ideia, nascida do conceito do cliente;
+- **componentes-assinatura:** não repita os listados no registro (ex.: orbe com texto
+  girando, marquee, foto em arco, logo gigante no rodapé, cursor personalizado).
+
+Ao terminar, acrescente uma linha ao registro.
+
+### Registro de sites
+
+| Site | Direção | Fontes | Paleta | Abertura | Momento uau e assinaturas |
+|---|---|---|---|---|---|
+| `carolina-baron` | "Noir & champagne", cinematográfico escuro | Bodoni Moda + Manrope | noir, champagne, nude; pausas marfim | nome letra a letra + contador 000–100, sai como cortina | seda líquida em WebGL; seção do método travada com rolagem horizontal; marquee reativo; lista com card seguindo o cursor; foto em arco; orbe magnético com texto girando; logo gigante no rodapé; cursor personalizado; grão |
+| `tria-clinica` | "Mente · Face · Corpo", três círculos que viram um; claro e premium, seguindo a identidade da clínica | Marcellus + Montserrat (caixa alta espaçada) | linho, cimento queimado (mente), conhaque (face), carvalho (corpo), cobre metálico, café no rodapé | três círculos se encontram e se fundem, logo surge no centro, sai por círculo que se fecha | diagrama de três círculos que se fundem (animação automática ao entrar na tela; a versão travada no scroll ficou lenta e foi rejeitada); texto que "ganha foco" (blur); marca-texto na rolagem; quatro cartões empilhados (sticky); galeria em que cada foto nasce de um círculo; foto do hero em círculo com anel de cobre; serviços em três colunas com bolinhas nas cores das frentes; linhas de contato que se preenchem |
+| `03-agency` | site da própria agência: "Você vê o seu site pronto. Depois decide."; página de conversão, seguindo o logo (preto, traço geométrico arredondado, ponto roxo). Base escura como a Carolina, mas sem nada de serifa ou champagne | Oxanium (mesmas formas do logo) + Geist; Fraunces só nos mini-sites conceito | preto, carvão, branco; roxo do ponto do logo (#7C5CFF); seção do processo clara | sem tela de abertura: o título do topo se monta (blocos de rascunho viram texto) e a marca 03 do logo, vetorizada, se monta ao fundo, tom sobre tom | ponto roxo do logo como ponto final dos títulos (aparece por último); simulador apresentado como **demonstração do conceito** (selo "Demonstração", texto deixando claro que o site real é feito pela 03; o usuário não quer que pareça um construtor de sites): o visitante digita o nome do negócio e vê um mini-site em 03 estilos conceito (alternam sozinhos, com barra no chip) e o WhatsApp leva o nome; passos com dígitos rolando (dígito em roxo); grade de cuidados que se enche de roxo no hover; perguntas em acordeão |
+| `crosta-paes` | teste fictício: padaria artesanal em São José do Rio Preto, "Pão que leva tempo."; site de várias páginas (início, cardápio, assinaturas e encomendas, blog com 11 posts, sobre, contato) pré-renderizado para SEO | Young Serif + Instrument Sans | terracota da casca, creme de farinha, verde de alecrim, carvão no rodapé | sem tela de abertura; cortina de farinha entre páginas | foto do topo se abre como o corte na casca do pão; aviso ao vivo da "próxima fornada" (fuso de Brasília); cardápio com abas fixas, foto fixa ao lado e preços com pontilhado; formulário de encomenda que monta a mensagem do WhatsApp; barra de leitura nos posts |
+| `santo-santo-santo` | revamp/vitrine da loja de presentes religiosos (loja real na Nuvemshop; os botões levam aos produtos e categorias de lá). "Santo, Santo, Santo." e o lacre do logo | Cormorant (com itálico) + Albert Sans | vinho profundo, dourado do lacre (#F6A830), vinho da rosácea (#9B3134), pergaminho, blush nas coleções | sem tela de abertura: o lacre do logo (vetorizado) carimba a foto do topo, com onda dourada, e a rosácea gira devagar | fotos recortadas no formato do lacre (topo e coleções, levemente inclinadas); prateleira de mais vendidos com rolagem lateral e setas; Natal com luzinhas piscando; missão em texto que acende com a rolagem; parcelas na mesma regra da loja |
+
+## Repertório de movimento
+
+São exemplos, não uma lista para seguir. Escolha poucos, combine com o conceito do cliente,
+invente novos e evite o que já está no registro acima:
+
+- **Entrada:** tela de carregamento curta, com nome e contador, saindo como cortina.
+- **Títulos:**
+  - revelados palavra por palavra ou letra por letra, com máscara;
+  - texto longo que "acende" conforme a rolagem.
+- **Imagens:** fotos com revelação por clip-path e parallax.
+- **Seções:**
+  - seção travada com rolagem horizontal (desktop);
+  - faixa marquee que reage à velocidade da rolagem.
+- **Interação:**
+  - cursor personalizado e botões magnéticos (só com mouse);
+  - listas com card de prévia seguindo o cursor.
+- **Acabamento:** grão sutil e barra de progresso de leitura.
+
+**Desempenho (sem travadinhas na rolagem):**
+- animações de desfoque (`filter: blur`) e de `clip-path` precisam limpar o estilo ao terminar
+  (`clearProps`), senão cada letra ou foto fica com filtro ativo durante a rolagem;
+- nada de `backdrop-filter` em elementos fixos (menu, selos, botões flutuantes);
+- não anime variáveis CSS nem `box-shadow` na rolagem; anime só `transform` e `opacity`;
+- prefira animações que tocam sozinhas ao entrar na tela; seção travada com scrub só quando
+  for leve, e teste no celular;
+- meça os quadros lentos com Playwright (rolagem + `requestAnimationFrame`) antes de entregar.
+
+Sempre respeite `prefers-reduced-motion`, funcione bem no celular (sem rolagem
+lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px ou mais.
+
+## Conferência e entrega
+
+- Rode `npx tsc -b` e `npx vite build`. Tire screenshots no desktop (1440px) e no
+  celular (iPhone 13) e corrija o que estiver quebrado.
+- O usuário não consegue abrir o localhost da nuvem. Para ele ver o site:
+  1. **Vídeo:** grave a rolagem com Playwright (`recordVideo`), converta para MP4 e
+     envie. Isso mostra as animações.
+  2. **Link de demonstração:** gere um build de arquivo único (`vite-plugin-singlefile`)
+     com **nome, contatos e fotos fictícios** e publique como Artifact. Não publique
+     link com nome, fotos ou contatos de uma pessoa ou empresa real. No build de arquivo
+     único, importe as imagens no código (`import foto from './foto.jpg'`), porque
+     caminhos de `public/` não são embutidos.
+  3. A versão real fica em `sites/<cliente>/`. Para rodar localmente:
+     `npm install` e depois `npm run dev`, abrindo http://localhost:5173.
+## Fluxo de venda (prévia de proposta)
+
+O usuário vende assim: cria o site, manda o link para o dono do negócio e pergunta se ele quer comprar.
+
+- Todo site novo começa em **modo prévia**:
+  - `preview.enabled = true` em `src/content.ts`, com o nome e o WhatsApp da agência
+    (agência: **03 Agency**, WhatsApp `5511932114092`);
+  - meta `robots` `noindex, nofollow` no `index.html`.
+  O selo "Prévia feita para você" traz o botão "Quero este site", que abre o WhatsApp da agência.
+- **Publicação (Cloudflare Pages, conta do usuário):**
+  - Claude só publica **depois de o usuário autorizar aquela publicação** na conversa
+    ("pode subir a TRIA"). Autorização vale só para o que foi pedido, uma vez; alteração
+    nova precisa de nova autorização. Sem autorização, só prepare e mostre.
+  - Cada site tem o script `npm run deploy` (build + `wrangler pages deploy dist
+    --project-name=<pasta> --branch=main`). O nome do projeto é sempre o nome da pasta
+    em `sites/`, e o link fica `https://<pasta>.pages.dev` (se o nome já existir na Cloudflare,
+    ela acrescenta um sufixo; anote o link real na tabela).
+  - Credencial: token de API da Cloudflare salvo no ambiente (host `api.cloudflare.com`).
+    Rode com `CLOUDFLARE_API_TOKEN=proxy` e `CLOUDFLARE_ACCOUNT_ID` (o proxy injeta o token real).
+  - Depois de publicar, abra o link, confira no celular (iPhone 13) e atualize a tabela
+    **Publicações** abaixo.
+  - Demonstração com dados fictícios continua como Artifact, com `preview.whatsapp` vazio.
+
+### Publicações
+
+| Site | Projeto Cloudflare | Link | Situação | Última publicação |
+|---|---|---|---|---|
+| `carolina-baron` | `carolina-baron` | (definido na 1ª publicação) | prévia, não publicada | — |
+| `tria-clinica` | `tria-clinica` (Pages, upload manual do zip) | https://tria-clinica.pages.dev | prévia publicada, link pronto para enviar à clínica | 2026-11-23 |
+| `03-agency` | `03-agency` | (definido na 1ª publicação) | site da agência (sem modo prévia), não publicado | — |
+| `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
+| `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
+
+- Quando o cliente comprar: `preview.enabled = false`, remova a meta `robots`, peça as fotos
+  originais e a autorização de uso, e coloque no domínio do cliente.
+
+- **Sites com várias páginas e SEO** (modelo: `crosta-paes`): cada página é pré-renderizada em HTML próprio
+  (`vite build --ssr` + `scripts/prerender.mjs`), com título, descrição, canonical, Open Graph e JSON-LD por página
+  (`src/seo.ts`), `sitemap.xml` com imagens, `robots.txt`, `404.html`, `_headers` e um relatório de SEO no build.
+  Confira com Lighthouse (celular) antes de entregar.
+
+- Fotos de cliente vão em `public/`. Se vierem de print de tela, recorte bem e avise
+  que os originais em alta resolução ficam melhores.
