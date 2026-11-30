@@ -10,6 +10,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 ## Situação (30/11/2026)
 - Prévia publicada em https://tria-clinica.pages.dev (modo prévia, sem indexação). Foi publicada por upload manual do zip na Cloudflare Pages, conta do usuário.
 - **A Carol disse que quer comprar.** O usuário vai perguntar o orçamento dela antes de mandar o preço.
+- Mensagem de proposta pronta, sem preço, em `PROPOSTA-WHATSAPP.md` (como funciona a compra, o que precisamos dela e a pergunta de quanto pretende investir). **Ainda não enviada.** Próximo passo: com a resposta dela, montar a proposta com valor (Essencial ou Completo) e o combinado por escrito.
 - Checklist completo da venda e da versão final: `CHECKLIST-VENDA.md`.
 
 ## Preço (conversado, não fechado)
