@@ -3,6 +3,13 @@
 Este repositório guarda os sites que vendemos para clientes. Cada site fica em
 `sites/<nome-do-cliente>/`. Fale com o usuário em português.
 
+## Uma conversa por projeto
+
+O usuário abre **uma conversa separada para cada cliente**. A memória de cada projeto fica em
+`sites/<cliente>/CLAUDE.md` (situação, decisões, preço, pendências). Ao começar, leia o arquivo
+do cliente; ao terminar, atualize-o. Esta conversa principal cuida da 03 Agency e do dashboard.
+Para um cliente novo, crie `sites/<cliente>/CLAUDE.md` no mesmo formato dos outros.
+
 ## O padrão: sites premium
 
 Os sites são produtos que vendemos. Precisam parecer feitos por uma agência de
