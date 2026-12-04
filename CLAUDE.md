@@ -10,6 +10,24 @@ O usuário abre **uma conversa separada para cada cliente**. A memória de cada 
 do cliente; ao terminar, atualize-o. Esta conversa principal cuida da 03 Agency e do dashboard.
 Para um cliente novo, crie `sites/<cliente>/CLAUDE.md` no mesmo formato dos outros.
 
+## Nicho da agência: clínicas de estética
+
+A 03 Agency foca em **clínicas de estética** (estética facial e corporal, harmonização, dermatologia
+estética, clínicas integradas). Cuidados obrigatórios nesse nicho:
+
+- **Publicidade da saúde:** sem fotos de antes e depois, sem promessa de resultado, sem preço
+  como chamariz e sem depoimento de paciente. Os conselhos profissionais (CFM, CFO, CFBM, Coren
+  e outros) restringem isso; confirme a regra do conselho do responsável técnico de cada clínica.
+- Mostrar o **nome e o registro** do responsável técnico e dos profissionais.
+- **Estrutura que vende e ranqueia:** uma página por procedimento ou área, equipe com registros,
+  perguntas frequentes por procedimento, contato com WhatsApp de agendamento e mapa.
+- **SEO local:** buscas do tipo "procedimento + cidade" (ex.: "harmonização facial Rio Preto"),
+  dados estruturados de clínica (MedicalClinic / HealthAndBeautyBusiness), Perfil da Empresa no
+  Google da clínica e o mesmo nome, endereço e telefone em todos os lugares.
+- **GEO (aparecer nas respostas de IA):** textos claros que respondem dúvidas reais, perguntas
+  frequentes, `llms.txt` e regras para robôs de IA no `robots.txt`.
+- Conteúdo de saúde (blog, perguntas frequentes) é revisado pelos profissionais da clínica antes de publicar.
+
 ## O padrão: sites premium
 
 Os sites são produtos que vendemos. Precisam parecer feitos por uma agência de
