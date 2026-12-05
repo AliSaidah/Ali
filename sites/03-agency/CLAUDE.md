@@ -6,9 +6,13 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 - Site pronto, no estilo do logo (preto, Oxanium + Geist, ponto roxo #7C5CFF). Logo vetorizado em `src/lib/logo.ts`.
 - **Não publicado.** Projeto Cloudflare previsto: `03-agency` (link `03-agency.pages.dev`). Sem modo prévia (é o site da agência).
 - O simulador é uma **demonstração do conceito**, não um construtor de sites: manter o selo "Demonstração" e o texto explicando que o site real é feito pela 03.
-- Processo em 03 passos: Você vê a prévia → Aprova e ajusta → No ar.
+- **Foco: clínicas de estética** (nicho da agência). Textos, estilos do simulador (Noir, Linho, Rosé), "O que vem" e perguntas falam com clínicas.
+- Processo em 03 passos: Você vê a prévia → Aprova e ajusta → No ar. No simulador, o "Como funciona" aparece na telinha: prévia pronta com o nome da clínica → anotações de ajuste → site no ar (cadeado, domínio, resultado do Google).
+- **SEO/GEO:** a página é pré-renderizada no build (`scripts/prerender.mjs`, `src/entry-server.tsx`): HTML pronto para Google e robôs de IA, JSON-LD (ProfessionalService, WebSite, HowTo, FAQPage), `sitemap.xml`, `robots.txt` liberando GPTBot/ClaudeBot/PerplexityBot etc., `llms.txt`, imagem de compartilhamento `og-03.jpg`. Lighthouse celular (05/12): SEO 100, acessibilidade 100, boas práticas 100, desempenho 93.
+- Domínio: em `src/content.ts` → `agency.siteUrl` (hoje `https://03-agency.pages.dev`) e `agency.googleVerification` (código do Search Console). Trocar quando o usuário comprar o domínio.
 - WhatsApp da agência: 5511932114092. Portfólio: só estilos conceito até os clientes autorizarem mostrar os sites reais.
 
 ## Pendências
+- Usuário está comprando o domínio: trocar `siteUrl`, ligar o domínio na Cloudflare Pages, verificar no Search Console (tipo Domínio, registro TXT) e enviar o sitemap.
 - Publicar quando o usuário autorizar.
 - Decidir se mantém as frases "antes de qualquer pagamento" e "sem compromisso" e o selo "Aceitando novos projetos".

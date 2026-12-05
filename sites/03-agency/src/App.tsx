@@ -22,6 +22,7 @@ export default function App() {
   // Títulos de seção sobem palavra por palavra (com máscara); textos marcados com data-fade sobem e aparecem.
   useGSAP(() => {
     if (!fonts) return;
+    (window as unknown as { __03?: boolean }).__03 = true;
     document.documentElement.classList.add('is-ready');
     const float = ScrollTrigger.create({
       trigger: '.hero', start: 'bottom 70%', end: 'max',
@@ -33,10 +34,12 @@ export default function App() {
       toggleClass: { targets: '.nav-wrap', className: 'is-solid' },
     });
     if (reducedMotion) return () => { float.kill(); solid.kill(); };
+
     gsap.utils.toArray<HTMLElement>('[data-split]').forEach((el) => {
-      const split = SplitText.create(el, { type: 'words', mask: 'words' });
-      gsap.from(split.words, {
-        yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.06,
+      const split = SplitText.create(el, { type: 'words', mask: 'words', aria: 'none' });
+      gsap.set(el, { visibility: 'visible' });
+      gsap.fromTo(split.words, { yPercent: 110 }, {
+        yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06,
         scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
       });
       const dot = el.querySelector('.vdot');
@@ -59,19 +62,15 @@ export default function App() {
     <>
       <a className="skip" href="#experimente">Pular para o conteúdo</a>
       <Nav />
-      {fonts && (
-        <>
-          <main>
-            <Hero />
-            <Builder />
-            <Process />
-            <Included />
-            <Faq />
-            <Final />
-          </main>
-          <Footer />
-        </>
-      )}
+      <main>
+        <Hero />
+        <Builder />
+        <Process />
+        <Included />
+        <Faq />
+        <Final />
+      </main>
+      <Footer />
       <a className="float-cta" href={contact.href} target="_blank" rel="noopener noreferrer">
         Pedir prévia <Arrow />
       </a>
