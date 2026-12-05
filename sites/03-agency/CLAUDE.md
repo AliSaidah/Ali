@@ -5,7 +5,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 ## Situação
 - Site pronto, no estilo do logo (preto, Oxanium + Geist, ponto roxo #7C5CFF). Logo vetorizado em `src/lib/logo.ts`.
 - Projeto na Cloudflare Pages: **`03agency`** (criado pelo usuário; `03agency.pages.dev`). Sem modo prévia (é o site da agência). O script `npm run deploy` já usa esse nome, mas o upload pelo wrangler não funciona neste ambiente: o usuário sobe o zip.
-- **Domínio na Cloudflare (05/12):** zona `03agency.com.br` criada (servidores DNS `dana.ns.cloudflare.com` e `eugene.ns.cloudflare.com`), CNAME `@` e `www` → `03agency.pages.dev` (com proxy) e os dois domínios adicionados ao projeto. Fica ativo quando o usuário trocar os servidores DNS no registro.br.
+- **Domínio na Cloudflare (05/12):** zona `03agency.com.br` criada (servidores DNS `dana.ns.cloudflare.com` e `eugene.ns.cloudflare.com`), CNAME `@` e `www` → `03agency.pages.dev` (com proxy) e os dois domínios adicionados ao projeto. Fica ativo quando o usuário trocar os servidores DNS no registro.br (hoje ainda estão `a.auto.dns.br` e `b.auto.dns.br`).
 - O simulador é uma **demonstração do conceito**, não um construtor de sites: manter o selo "Demonstração" e o texto explicando que o site real é feito pela 03.
 - **Página refeita para vender (05/12)**, porque o usuário achou que a versão anterior "não vendia": topo com o resultado ("O site que a sua clínica merece.") e promessas logo abaixo do botão; seção da dor ("Sua clínica ainda depende só do Instagram?"); **antes e depois da presença online** (controle deslizante: link da bio genérico × site da 03, nunca de paciente); simulador; o que vem; **garantia** em faixa roxa ("Prévia grátis no mesmo dia. Você só paga se aprovar."); perguntas; fechamento. A seção "Processo" saiu (o simulador já mostra os 3 passos).
 - Decisões do usuário: **sem preço** ("peça seu orçamento" pelo WhatsApp), **sem portfólio real até vender** (TRIA e Carolina só depois de autorização), **prévia no mesmo dia** e "só paga se aprovar".
@@ -20,7 +20,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 - WhatsApp da agência: 5511932114092. Portfólio: só estilos conceito até os clientes autorizarem mostrar os sites reais.
 
 ## Pendências
-- Usuário: subir o zip no projeto `03agency` e trocar os servidores DNS no registro.br para `dana.ns.cloudflare.com` e `eugene.ns.cloudflare.com`.
+- (Feito 05/12: zip aprovado no ar em `03agency.pages.dev`.) Usuário: trocar os servidores DNS no registro.br para `dana.ns.cloudflare.com` e `eugene.ns.cloudflare.com`.
 - Depois: conferir o domínio ativo (status da zona e dos domínios do Pages), verificar no Search Console (tipo Domínio; o Claude pode criar o registro TXT pela API) e enviar `https://03agency.com.br/sitemap.xml`.
 - Publicar quando o usuário autorizar.
 - Decidir se mantém as frases "antes de qualquer pagamento" e "sem compromisso" e o selo "Aceitando novos projetos".
