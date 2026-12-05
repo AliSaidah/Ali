@@ -55,8 +55,8 @@ export function Hero() {
           <p className="hero-lead">{hero.lead}</p>
           <div className="hero-actions">
             <a className="btn btn--white" href={contact.href} target="_blank" rel="noopener noreferrer">Quero minha prévia grátis <Arrow /></a>
-            <a className="link-under" href="#antes-depois" onClick={(e) => { e.preventDefault(); scrollToTarget('#antes-depois'); }}>
-              Ver o antes e depois <Arrow dir="down" />
+            <a className="link-under" href="#exemplo" onClick={(e) => { e.preventDefault(); scrollToTarget('#exemplo'); }}>
+              Ver um site nosso <Arrow dir="down" />
             </a>
           </div>
           <ul className="hero-promises">

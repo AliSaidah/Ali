@@ -65,10 +65,10 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <Example />
         <Pains />
         <BeforeAfter />
         <Builder />
-        <Example />
         <Included />
         <Offer />
         <Faq />
