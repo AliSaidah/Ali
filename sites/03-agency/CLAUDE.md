@@ -20,7 +20,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 - WhatsApp da agência: 5511932114092. Portfólio: só estilos conceito até os clientes autorizarem mostrar os sites reais.
 
 ## Pendências
-- (Feito 05/12: zip aprovado no ar em `03agency.pages.dev`.) Usuário: trocar os servidores DNS no registro.br para `dana.ns.cloudflare.com` e `eugene.ns.cloudflare.com`.
+- (Feito 05/12: zip aprovado no ar em `03agency.pages.dev`.) (Feito 05/12, ~21h UTC: o usuário trocou os servidores DNS no registro.br; pedida a verificação de ativação na Cloudflare; zona ainda "pending" aguardando propagação.)
 - Depois: conferir o domínio ativo (status da zona e dos domínios do Pages), verificar no Search Console (tipo Domínio; o Claude pode criar o registro TXT pela API) e enviar `https://03agency.com.br/sitemap.xml`.
 - Publicar quando o usuário autorizar.
 - Decidir se mantém as frases "antes de qualquer pagamento" e "sem compromisso" e o selo "Aceitando novos projetos".
