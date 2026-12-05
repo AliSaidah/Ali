@@ -21,6 +21,6 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 
 ## Pendências
 - (Feito 05/12: zip aprovado no ar em `03agency.pages.dev`.) (Feito 05/12, ~21h UTC: o usuário trocou os servidores DNS no registro.br; pedida a verificação de ativação na Cloudflare; zona ainda "pending" aguardando propagação.)
-- Depois: conferir o domínio ativo (status da zona e dos domínios do Pages), verificar no Search Console (tipo Domínio; o Claude pode criar o registro TXT pela API) e enviar `https://03agency.com.br/sitemap.xml`.
+- Depois: conferir o domínio ativo (status da zona e dos domínios do Pages), clicar em Verificar no Search Console (propriedade tipo Domínio; registro TXT `google-site-verification=38Tl…` já criado na zona em 05/12) e enviar `https://03agency.com.br/sitemap.xml`.
 - Publicar quando o usuário autorizar.
 - Decidir se mantém as frases "antes de qualquer pagamento" e "sem compromisso" e o selo "Aceitando novos projetos".
