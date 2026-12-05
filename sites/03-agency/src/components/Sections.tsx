@@ -133,7 +133,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-row">
         <LogoFull />
-        <p>{agency.tagline}</p>
+        <p>{agency.tagline}<br />{agency.location}</p>
         <a href={contact.href} target="_blank" rel="noopener noreferrer">WhatsApp {phone}</a>
         <p>© {agency.year} {agency.name}</p>
         <button type="button" className="link-under" onClick={() => scrollToTarget('#topo')}>Voltar ao topo</button>

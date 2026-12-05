@@ -11,13 +11,13 @@ const URL = agency.siteUrl.replace(/\/$/, '');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const title = '03 Agency · Sites para clínicas de estética';
-const description = 'Sites sob medida para clínicas de estética, com uma página por procedimento, agendamento pelo WhatsApp e SEO local. Você vê a prévia do site da sua clínica antes de pagar.';
+const description = 'Sites para clínicas de estética em todo o Brasil, com base em São José do Rio Preto (SP). Página por procedimento, WhatsApp e SEO local. Prévia no mesmo dia.';
 
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'ProfessionalService',
+      '@type': ['Organization', 'ProfessionalService'],
       '@id': `${URL}/#agencia`,
       name: agency.name,
       description,
@@ -25,7 +25,9 @@ const ld = {
       logo: `${URL}/apple-touch-icon.png`,
       image: `${URL}/og-03.jpg`,
       telephone: `+${agency.whatsapp}`,
-      areaServed: { '@type': 'Country', name: 'Brasil' },
+      address: { '@type': 'PostalAddress', addressLocality: agency.city, addressRegion: agency.state, addressCountry: 'BR' },
+      areaServed: [{ '@type': 'Country', name: 'Brasil' }, { '@type': 'City', name: agency.city, containedInPlace: { '@type': 'State', name: 'São Paulo' } }],
+      contactPoint: { '@type': 'ContactPoint', telephone: `+${agency.whatsapp}`, contactType: 'sales', areaServed: 'BR', availableLanguage: 'Portuguese' },
       knowsAbout: ['Criação de sites para clínicas de estética', 'SEO local', 'GEO (otimização para respostas de IA)', 'Agendamento pelo WhatsApp'],
       slogan: 'Você vê o seu site pronto. Depois decide.',
       makesOffer: { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Site sob medida para clínica de estética', serviceType: 'Criação de sites', audience: { '@type': 'Audience', audienceType: 'Clínicas de estética' } } },
@@ -71,7 +73,7 @@ const llms = `# ${agency.name}
 
 > ${description}
 
-A 03 Agency cria sites sob medida para clínicas de estética no Brasil. ${hero.lead}
+A 03 Agency cria sites sob medida para clínicas de estética. ${agency.location} ${hero.lead}
 
 ## Como funciona
 ${steps.map((s, i) => `${i + 1}. **${s.title}**: ${s.text}`).join('\n')}
@@ -81,6 +83,9 @@ ${included.map((i) => `- **${i.title}**: ${i.text}`).join('\n')}
 
 ## Perguntas frequentes
 ${faq.map((f) => `- **${f.q}** ${f.a}`).join('\n')}
+
+## Onde estamos
+${agency.location}
 
 ## Contato
 - WhatsApp: +${agency.whatsapp} (https://wa.me/${agency.whatsapp})

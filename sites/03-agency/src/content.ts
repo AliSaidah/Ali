@@ -7,7 +7,11 @@ export const agency = {
   siteUrl: 'https://03-agency.pages.dev', // troque pelo domínio quando estiver no ar
   googleVerification: '', // código da meta google-site-verification (Search Console)
   whatsapp: '5511932114092',
-  city: 'São Paulo',
+  city: 'São José do Rio Preto',
+  cityShort: 'Rio Preto',
+  state: 'SP',
+  // Localização para Google e IAs (rodapé, perguntas, JSON-LD e llms.txt).
+  location: 'Base em São José do Rio Preto (SP). Atendemos clínicas em todo o Brasil.',
   year: 2026,
 };
 
@@ -26,7 +30,7 @@ export const hero = {
     [{ t: 'merece', em: true }, { dot: true }],
   ] as ({ t: string; em?: boolean } | { dot: true })[][],
   // CONFIRMAR: prévia no mesmo dia e "só paga se aprovar" são as promessas comerciais atuais.
-  lead: 'Premium, encontrado no Google e com agendamento pelo WhatsApp. Peça agora e receba a prévia do site da sua clínica no mesmo dia.',
+  lead: 'Premium, encontrado no Google e com agendamento pelo WhatsApp. Atendemos clínicas em todo o Brasil, com base em Rio Preto (SP). Peça agora e receba a prévia do site da sua clínica no mesmo dia.',
   promises: ['Prévia no mesmo dia', 'Você só paga se aprovar', 'Dentro das regras da saúde'],
   status: 'Aceitando novos projetos',
 };
@@ -126,6 +130,10 @@ export const faq = [
   {
     q: 'A minha clínica vai aparecer no Google?',
     a: 'O site já sai preparado para o Google e para as respostas de IA: uma página por procedimento, os dados da clínica organizados e o endereço no mapa. Também ajudamos a configurar o Perfil da Empresa no Google.',
+  },
+  {
+    q: 'Vocês atendem clínicas de outras cidades?',
+    a: 'Sim. A 03 tem base em São José do Rio Preto (SP) e atende clínicas de estética em todo o Brasil. Tudo é feito à distância, pelo WhatsApp: prévia, ajustes e publicação.',
   },
   {
     q: 'E se eu quiser mudar algo depois?',
