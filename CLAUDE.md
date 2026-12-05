@@ -27,6 +27,12 @@ estética, clínicas integradas). Cuidados obrigatórios nesse nicho:
 - **GEO (aparecer nas respostas de IA):** textos claros que respondem dúvidas reais, perguntas
   frequentes, `llms.txt` e regras para robôs de IA no `robots.txt`.
 - Conteúdo de saúde (blog, perguntas frequentes) é revisado pelos profissionais da clínica antes de publicar.
+- **Skills de SEO e GEO** (em `.claude/skills/`, vindas de claude-seo e geo-seo-claude, licença MIT):
+  `seo-local` e `seo-maps` (SEO local e Google), `seo-schema`, `seo-technical`, `seo-page`, `seo-audit`,
+  `seo-content`, `seo-plan`, `seo-geo`; `geo-audit`, `geo-citability`, `geo-crawlers`, `geo-llmstxt`,
+  `geo-schema`; e, para vender, `geo-prospect` (funil de clientes) e `geo-proposal` (proposta a partir
+  de uma auditoria). Use antes de entregar um site e para prospectar clínicas. Os scripts rodam com
+  `.claude/skills/seo/scripts/claude-seo run <script>` (na 1ª vez, `... claude-seo setup`).
 
 ## O padrão: sites premium
 
