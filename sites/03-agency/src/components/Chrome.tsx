@@ -52,8 +52,8 @@ export function Logo({ className = '' }: { className?: string }) {
 }
 
 const links = [
-  { href: '#exemplo', label: 'Exemplo' },
   { href: '#antes-depois', label: 'Antes e depois' },
+  { href: '#exemplo', label: 'Exemplo' },
   { href: '#experimente', label: 'Como funciona' },
   { href: '#inclui', label: 'O que vem' },
   { href: '#perguntas', label: 'Perguntas' },

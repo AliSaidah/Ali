@@ -65,9 +65,9 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Example />
         <Pains />
         <BeforeAfter />
+        <Example />
         <Builder />
         <Included />
         <Offer />
