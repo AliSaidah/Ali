@@ -179,8 +179,12 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
     --project-name=<pasta> --branch=main`). O nome do projeto é sempre o nome da pasta
     em `sites/`, e o link fica `https://<pasta>.pages.dev` (se o nome já existir na Cloudflare,
     ela acrescenta um sufixo; anote o link real na tabela).
-  - Credencial: token de API da Cloudflare salvo no ambiente (host `api.cloudflare.com`).
-    Rode com `CLOUDFLARE_API_TOKEN=proxy` e `CLOUDFLARE_ACCOUNT_ID` (o proxy injeta o token real).
+  - Credencial: token de API da Cloudflare salvo no ambiente (host `api.cloudflare.com`), válido desde 05/12
+    (Pages, DNS e Zone com Edit; Account Settings com Read). Chamadas da API funcionam direto com `curl`
+    (o proxy injeta o token): criar zona, registros DNS, domínios personalizados do Pages, listar projetos.
+  - **Limitação:** `wrangler pages deploy` falha no envio dos arquivos (erro 8000013), porque o proxy troca
+    o token temporário de upload pelo token da conta. Por isso, **o upload do site é feito pelo usuário**
+    (zip no painel do Pages); a configuração de domínio e DNS fica com o Claude, pela API.
   - Depois de publicar, abra o link, confira no celular (iPhone 13) e atualize a tabela
     **Publicações** abaixo.
   - Demonstração com dados fictícios continua como Artifact, com `preview.whatsapp` vazio.
@@ -191,7 +195,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 |---|---|---|---|---|
 | `carolina-baron` | `carolina-baron` | (definido na 1ª publicação) | prévia, não publicada | — |
 | `tria-clinica` | `tria-clinica` (Pages, upload manual do zip) | https://tria-clinica.pages.dev | prévia publicada, link pronto para enviar à clínica | 2026-11-23 |
-| `03-agency` | `03-agency` | https://03agency.com.br (domínio comprado; ligar na Cloudflare) | site da agência aprovado (prévia v7), zip pronto, aguardando publicação | — |
+| `03-agency` | `03agency` (Pages; criado pelo usuário) | https://03agency.com.br (+ www) | aprovado; domínio na Cloudflare (zona criada, DNS e domínios ligados ao projeto em 05/12); falta o usuário trocar os servidores DNS no registro.br e subir o zip | — |
 | `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
 | `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
 

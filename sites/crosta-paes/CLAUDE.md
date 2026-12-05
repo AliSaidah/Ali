@@ -13,6 +13,6 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 - Lighthouse celular (28/11): SEO 100 em todas as páginas, acessibilidade 98–100, desempenho 93–99.
 
 ## Situação (28/11/2026)
-- Publicado em https://crosta-paes.pages.dev (upload manual do zip).
+- Publicado em https://crosta-paes.pages.dev (upload manual do zip). Observação (05/12): na conta Cloudflare, o projeto Pages listado se chama `crostapadaria` (`crostapadaria.pages.dev`); confirmar com o usuário qual link vale.
 - **Verificado no Google Search Console** com o arquivo `public/google96e352261aba00c7.html` (propriedade "Prefixo do URL").
 - Pendente: o usuário enviar o `sitemap.xml` e pedir indexação. Na última tentativa apareceu "URL not in property" (provavelmente estava com a propriedade errada selecionada); pedimos prints da lista de propriedades.
