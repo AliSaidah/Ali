@@ -188,13 +188,6 @@ em { font-style: normal; color: var(--violet-light); }
 }
 @keyframes chipfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-.caption { margin-top: 18px; font-size: 13px; color: var(--muted); }
-.flow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.flow li {
-  display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px;
-  font-size: 13px; color: var(--white);
-}
-.flow li span { font-family: var(--f-display); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--violet-light); }
 .mock-tag {
   flex: none; padding: 3px 9px; border-radius: 6px; background: var(--violet-deep); color: var(--white);
   font-family: var(--f-display); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
@@ -250,16 +243,65 @@ em { font-style: normal; color: var(--violet-light); }
 .skin-linho .mock-cards i { background: #E5D8C7; }
 
 /* Estilo 03 · Cor */
-.skin-cor { background: #F6E7C8; color: #1F1A17; }
-.skin-cor .mock-logo { font-family: var(--f-sans); font-weight: 800; font-size: 2.2cqi; letter-spacing: -0.02em; }
-.skin-cor .mock-kicker { font-weight: 700; letter-spacing: 0.18em; }
-.skin-cor .mock-title { font-family: var(--f-sans); font-weight: 900; text-transform: uppercase; font-size: calc(var(--fit) * 13.5cqi); line-height: 0.86; letter-spacing: -0.04em; color: #E0482B; }
-.skin-cor .mock-line { font-family: var(--f-serif); font-style: italic; font-size: 3.2cqi; }
-.skin-cor .mock-btn { background: #1F1A17; color: #F6E7C8; }
-.skin-cor .mock-art { width: 42cqi; aspect-ratio: 1; right: -8cqi; top: -10cqi; border-radius: 50%; background: #F2B33D; }
-.skin-cor .mock-cards i:nth-child(1) { background: #E0482B; }
-.skin-cor .mock-cards i:nth-child(2) { background: #F2B33D; }
-.skin-cor .mock-cards i:nth-child(3) { background: #2F6B4F; }
+
+/* Estilo 03 · Rosé */
+.skin-rose { background: #F4E3DF; color: #3B1E22; }
+.skin-rose .mock-logo { font-family: var(--f-sans); font-weight: 600; font-size: 2.1cqi; letter-spacing: 0.02em; }
+.skin-rose .mock-kicker { font-weight: 600; letter-spacing: 0.22em; color: #B0646D; }
+.skin-rose .mock-title { font-family: var(--f-sans); font-weight: 250; font-size: calc(var(--fit) * 11.5cqi); line-height: 0.95; letter-spacing: -0.045em; text-transform: lowercase; }
+.skin-rose .mock-line { font-family: var(--f-serif); font-style: italic; font-size: 3cqi; color: #8A4A52; }
+.skin-rose .mock-btn { background: #3B1E22; color: #F4E3DF; }
+.skin-rose .mock-art { width: 40cqi; aspect-ratio: 1; right: -6cqi; top: 8cqi; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FBD9C9, #E9A9A6 55%, #D98C93); box-shadow: 0 0 0 1.4cqi #F4E3DF, 0 0 0 1.6cqi rgba(176, 100, 109, 0.4); }
+.skin-rose .mock-cards i { background: #EBCFCA; }
+
+/* Marcas dos passos na telinha */
+.mock-page { position: relative; }
+.mock-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.toast {
+  position: absolute; top: 3.5cqi; right: 4cqi; display: inline-flex; align-items: center; gap: 1cqi;
+  padding: 1.2cqi 2.2cqi; border-radius: 999px; background: #111114; color: #F4F4F7;
+  font-family: var(--f-sans); font-size: 1.7cqi; font-weight: 600; box-shadow: 0 1.5cqi 3cqi -1cqi rgba(0, 0, 0, 0.45);
+}
+.toast svg { width: 2.2cqi; height: 2.2cqi; color: var(--violet-light); }
+.toast--live { background: var(--violet-deep); }
+.live-dot { width: 1.4cqi; height: 1.4cqi; border-radius: 50%; background: #7CF2B0; box-shadow: 0 0 0 0.6cqi rgba(124, 242, 176, 0.3); }
+.pin {
+  position: absolute; display: inline-flex; align-items: center; gap: 1cqi; max-width: 46%;
+  padding: 1cqi 1.8cqi 1cqi 1cqi; border-radius: 1.6cqi 1.6cqi 1.6cqi 0.3cqi; background: #FFF6C7; color: #2A2310;
+  font-family: var(--f-sans); font-size: 1.65cqi; font-weight: 600; line-height: 1.25; box-shadow: 0 1.2cqi 2.4cqi -1cqi rgba(0, 0, 0, 0.35);
+}
+.pin b { display: grid; place-items: center; flex: none; width: 2.8cqi; height: 2.8cqi; border-radius: 50%; background: var(--violet-deep); color: #fff; font-size: 1.5cqi; }
+.pin--a { top: 13%; right: 6%; }
+.pin--b { top: 62%; left: 37%; }
+.pin--c { bottom: 8%; right: 8%; }
+.is-step-1 .mock-title { outline: 0.35cqi dashed rgba(124, 92, 255, 0.85); outline-offset: 1cqi; border-radius: 0.6cqi; }
+.mock-url { display: inline-flex; align-items: center; gap: 6px; }
+.mock-url svg { width: 12px; height: 12px; color: #1F8F4E; }
+.mock-tag--live { background: #1F8F4E; }
+
+/* Resultado no Google (passo 3) */
+.serp {
+  position: relative; z-index: 2; display: grid; gap: 3px; margin: -34px auto 0; max-width: 92%; padding: 14px 18px; border-radius: 12px;
+  background: #FFFFFF; color: #202124; font-family: Arial, var(--f-sans); box-shadow: 0 20px 40px -24px rgba(124, 92, 255, 0.55);
+}
+.serp-url { font-size: 12px; color: #4D5156; }
+.serp-title { font-size: 17px; color: #1A0DAB; line-height: 1.3; }
+.serp-desc { font-size: 13px; color: #4D5156; line-height: 1.45; }
+
+/* Como funciona: os 3 passos embaixo da telinha */
+.howto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.howto li { display: flex; }
+.howto-step {
+  position: relative; overflow: hidden; display: grid; align-content: start; gap: 4px; width: 100%; height: 100%; min-height: 128px;
+  padding: 16px; border: 1px solid var(--line); border-radius: 14px; text-align: left;
+  transition: background-color 0.35s, border-color 0.35s, color 0.35s;
+}
+.howto-step:hover { border-color: rgba(244, 244, 247, 0.4); }
+.howto-step.is-active { background: rgba(124, 92, 255, 0.14); border-color: var(--violet); }
+.howto-num { font-family: var(--f-display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--violet-light); }
+.howto-title { font-family: var(--f-display); font-size: 18px; font-weight: 500; line-height: 1.2; }
+.howto-text { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.howto-fill { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--violet); transform-origin: 0 50%; animation: chipfill linear forwards; }
 
 /* ---------- Processo (seção clara) ---------- */
 .process { background: var(--paper); color: var(--black); padding: clamp(110px, 13vw, 180px) 0; }
@@ -374,10 +416,15 @@ em { font-style: normal; color: var(--violet-light); }
   .mock-line { font-size: 4.2cqi; }
   .mock-btn { font-size: 2.6cqi; padding: 2.4cqi 4.4cqi; }
   .mock-links i { width: 8cqi; height: 0.8cqi; }
-  .skin-noir .mock-logo, .skin-cor .mock-logo { font-size: 4cqi; }
+  .skin-noir .mock-logo, .skin-rose .mock-logo { font-size: 4cqi; }
   .skin-linho .mock-logo { font-size: 3.2cqi; }
   .skin-noir .mock-title { font-size: calc(var(--fit) * 19cqi); }
-  .skin-cor .mock-title { font-size: calc(var(--fit) * 20cqi); }
+  .skin-rose .mock-title { font-size: calc(var(--fit) * 17cqi); }
+  .pin { font-size: 3cqi; }
+  .pin--b { top: 70%; left: 5%; }
+  .toast { font-size: 3cqi; }
+  .howto { grid-template-columns: minmax(0, 1fr); }
+  .howto-step { min-height: 0; padding: 14px 16px; }
   .skin-linho .mock-title { font-size: 10cqi; max-width: 100%; }
   .skin-linho .mock-art { width: 46cqi; height: 46%; right: -6cqi; top: 14%; bottom: auto; border-radius: 50%; }
   .skin-linho .mock-cards { max-width: none; }
@@ -395,4 +442,19 @@ em { font-style: normal; color: var(--violet-light); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
+
+/* ---------- Antes das animações (só com JavaScript; o HTML pré-renderizado já traz o texto) ---------- */
+.js .hl-txt { transform: translateY(108%); }
+.js .hero-kicker > *, .js .hero-actions > *, .js .nav > * { opacity: 0; }
+.js .hero-mark .mk-zero, .js .hero-mark .mk-three { opacity: 0; }
+.js [data-fade] { opacity: 0; }
+.js [data-split] { visibility: hidden; }
+.no-anim .hl-txt { transform: none !important; }
+.no-anim .hero-kicker > *, .no-anim .hero-actions > *, .no-anim .nav > *, .no-anim .hero-mark path, .no-anim [data-fade] { opacity: 1 !important; }
+.no-anim [data-split] { visibility: visible !important; }
+@media (prefers-reduced-motion: reduce) {
+  .js .hl-txt { transform: none; }
+  .js .hero-kicker > *, .js .hero-actions > *, .js .nav > *, .js .hero-mark path, .js [data-fade] { opacity: 1; }
+  .js [data-split] { visibility: visible; }
 }
