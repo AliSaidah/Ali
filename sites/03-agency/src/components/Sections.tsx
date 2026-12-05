@@ -119,7 +119,7 @@ export function Final() {
         <p className="eyebrow" data-fade>Próximo passo</p>
         <h2 className="final-title" data-split>Vamos fazer o <em>seu?</em></h2>
         <div className="final-foot" data-fade>
-          <p className="body">Mande o nome e o Instagram do seu negócio pelo WhatsApp. A gente responde e começa a sua prévia.</p>
+          <p className="body">Mande o nome e o Instagram da sua clínica pelo WhatsApp. A gente responde e começa a sua prévia.</p>
           <a className="btn btn--violet btn--lg" href={contact.href} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp <Arrow /></a>
         </div>
       </div>

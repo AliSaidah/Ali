@@ -3,7 +3,8 @@ import { startLenis, ScrollTrigger, SplitText, gsap, useGSAP, reducedMotion } fr
 import { Nav, Arrow } from './components/Chrome';
 import { Hero } from './components/Hero';
 import { Builder } from './components/Builder';
-import { Process, Included, Faq, Final, Footer } from './components/Sections';
+import { Included, Faq, Final, Footer } from './components/Sections';
+import { Pains, BeforeAfter, Offer } from './components/Sell';
 import { contact } from './content';
 
 export default function App() {
@@ -64,15 +65,17 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <Pains />
+        <BeforeAfter />
         <Builder />
-        <Process />
         <Included />
+        <Offer />
         <Faq />
         <Final />
       </main>
       <Footer />
       <a className="float-cta" href={contact.href} target="_blank" rel="noopener noreferrer">
-        Pedir prévia <Arrow />
+        Prévia grátis <Arrow />
       </a>
     </>
   );

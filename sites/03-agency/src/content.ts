@@ -21,13 +21,29 @@ export const hero = {
   kicker: agency.tagline,
   // Trechos com em: true ficam em roxo; dot: true é o ponto roxo do logo.
   title: [
-    [{ t: 'Você vê o seu' }],
-    [{ t: 'site ' }, { t: 'pronto', em: true }, { t: '.' }],
-    [{ t: 'Depois decide' }, { dot: true }],
+    [{ t: 'O site que a' }],
+    [{ t: 'sua clínica ' }],
+    [{ t: 'merece', em: true }, { dot: true }],
   ] as ({ t: string; em?: boolean } | { dot: true })[][],
-  // CONFIRMAR: a prévia antes de qualquer pagamento é o modelo de venda atual.
-  lead: 'A 03 cria sites sob medida para clínicas de estética. Você recebe uma prévia do site da sua clínica, com o seu nome e os seus procedimentos, antes de qualquer pagamento.',
+  // CONFIRMAR: prévia no mesmo dia e "só paga se aprovar" são as promessas comerciais atuais.
+  lead: 'Premium, encontrado no Google e com agendamento pelo WhatsApp. Peça agora e receba a prévia do site da sua clínica no mesmo dia.',
+  promises: ['Prévia no mesmo dia', 'Você só paga se aprovar', 'Dentro das regras da saúde'],
   status: 'Aceitando novos projetos',
+};
+
+// A dor da dona da clínica (seção "Sua clínica ainda depende só do Instagram?").
+export const pains = [
+  { title: 'Ela procura no Google e acha a concorrente', text: 'A paciente pesquisa "harmonização facial" na sua cidade e quem aparece é outra clínica.' },
+  { title: 'O link da bio é igual ao de todo mundo', text: 'Uma lista de botões genérica não mostra o padrão do seu atendimento.' },
+  { title: 'Os procedimentos se perdem no feed', text: 'Sem uma página para cada procedimento, a paciente não acha o que procura e desiste.' },
+  { title: 'O atendimento é premium. A internet, não.', text: 'Quem chega pela primeira vez julga a clínica pelo que vê no celular.' },
+];
+
+// Garantia (faixa roxa).
+export const offer = {
+  title: 'Prévia grátis no mesmo dia.',
+  sub: 'Você só paga se aprovar.',
+  text: 'Mande o nome e o Instagram da sua clínica. No mesmo dia, você recebe o link do seu site para ver no celular. Gostou, a gente fecha o orçamento. Não gostou, não paga nada.',
 };
 
 // Estilos conceito da demonstração (todos de clínica). Cada site real é criado do zero pela 03.
@@ -83,11 +99,11 @@ export const faq = [
   {
     q: 'Preciso pagar pela prévia?',
     // CONFIRMAR
-    a: 'Não. A prévia é feita sem compromisso: você só decide depois de ver o seu site pronto.',
+    a: 'Não. A prévia é grátis e sem compromisso: você recebe no mesmo dia e só paga se aprovar o site.',
   },
   {
     q: 'Quanto custa um site?',
-    a: 'Depende do tamanho do projeto. Chame no WhatsApp e mande o seu Instagram ou o que já tiver: a gente responde com um orçamento.',
+    a: 'Depende do número de páginas e procedimentos. Peça seu orçamento pelo WhatsApp: mande o Instagram da clínica e a gente responde com uma proposta sob medida.',
   },
   {
     q: 'Do que vocês precisam para começar?',

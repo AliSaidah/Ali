@@ -52,8 +52,8 @@ export function Logo({ className = '' }: { className?: string }) {
 }
 
 const links = [
-  { href: '#experimente', label: 'Demonstração' },
-  { href: '#processo', label: 'Processo' },
+  { href: '#antes-depois', label: 'Antes e depois' },
+  { href: '#experimente', label: 'Como funciona' },
   { href: '#inclui', label: 'O que vem' },
   { href: '#perguntas', label: 'Perguntas' },
 ];
@@ -76,7 +76,7 @@ export function Nav() {
             <li key={l.href}><a href={l.href} onClick={(e) => go(e, l.href)}>{l.label}</a></li>
           ))}
         </ul>
-        <a className="nav-cta" href={contact.href} target="_blank" rel="noopener noreferrer">Pedir prévia <Arrow /></a>
+        <a className="nav-cta" href={contact.href} target="_blank" rel="noopener noreferrer">Prévia grátis <Arrow /></a>
       </nav>
     </header>
   );

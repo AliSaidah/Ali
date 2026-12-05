@@ -3,6 +3,10 @@ import { gsap, useGSAP, reducedMotion, scrollToTarget } from '../lib/motion';
 import { hero, contact } from '../content';
 import { Arrow, Dot, Mark } from './Chrome';
 
+export function Check() {
+  return <svg className="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
 /* Topo: o título "se monta" na frente do visitante.
    Primeiro surgem blocos de rascunho (como um site em construção), depois o texto
    sobe por dentro deles e os blocos se recolhem. A marca 03 do logo se monta ao fundo. */
@@ -21,7 +25,7 @@ export function Hero() {
       .fromTo('.hero-mark .mk-dot', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.8, ease: 'back.out(3)' }, 0.25)
       .fromTo('.hero-mark .mk-zero, .hero-mark .mk-three', { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 1.4, stagger: 0.12, ease: 'expo.out' }, 0.35)
       .fromTo('.hero-title .vdot', { scale: 0 }, { scale: 1, duration: 0.7, ease: 'back.out(3)' }, 1.5)
-      .fromTo('.hero-actions > *', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 1.15);
+      .fromTo('.hero-actions > *, .hero-promises li', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 1.15);
   }, { scope: ref });
 
   return (
@@ -50,11 +54,14 @@ export function Hero() {
         <div className="hero-foot">
           <p className="hero-lead">{hero.lead}</p>
           <div className="hero-actions">
-            <a className="btn btn--white" href={contact.href} target="_blank" rel="noopener noreferrer">Pedir minha prévia <Arrow /></a>
-            <a className="link-under" href="#experimente" onClick={(e) => { e.preventDefault(); scrollToTarget('#experimente'); }}>
-              Ver como funciona <Arrow dir="down" />
+            <a className="btn btn--white" href={contact.href} target="_blank" rel="noopener noreferrer">Quero minha prévia grátis <Arrow /></a>
+            <a className="link-under" href="#antes-depois" onClick={(e) => { e.preventDefault(); scrollToTarget('#antes-depois'); }}>
+              Ver o antes e depois <Arrow dir="down" />
             </a>
           </div>
+          <ul className="hero-promises">
+            {hero.promises.map((t) => <li key={t}><Check />{t}</li>)}
+          </ul>
         </div>
       </div>
     </section>
