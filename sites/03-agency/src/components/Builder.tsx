@@ -110,7 +110,7 @@ export function Builder() {
                 <b className="mock-logo">{shown}</b>
                 <span className="mock-links"><i /><i /><i /></span>
               </div>
-              <div className="mock-art">{skin.id === 'integra' && <><i /><i /><i /></>}</div>
+              <div className="mock-art" />
               <div className="mock-hero">
                 <p className="mock-kicker">{skin.kicker}</p>
                 <p className="mock-title">{skin.id === 'linho' ? skin.line : shown}</p>
@@ -148,7 +148,6 @@ export function Builder() {
 
           <p className="b-note">
             <strong>São só exemplos.</strong> O tema do site da sua clínica a gente define com você, do jeito que você preferir.
-            {skin.id === 'integra' && <> O estilo Integra é baseado num site que a 03 fez para uma clínica (sem o nome dela).</>}
           </p>
 
           <ol className="howto" aria-label="Como funciona">

@@ -40,6 +40,12 @@ export const pains = [
 ];
 
 // Garantia (faixa roxa).
+// Exemplo real: site que a 03 fez para uma clínica, com nome, logo e fotos trocados.
+export const example = {
+  title: 'Um site que a 03 fez para uma clínica',
+  note: 'Nome, logo e fotos foram trocados para preservar a clínica. O resto é o site de verdade: estrutura, textos, animações e versão de celular.',
+};
+
 export const offer = {
   title: 'Prévia grátis no mesmo dia.',
   sub: 'Você só paga se aprovar.',
@@ -59,11 +65,6 @@ export const skins = [
   {
     id: 'rose', label: 'Rosé', segment: 'Estética facial e corporal',
     kicker: 'Facial · Corporal · Laser', line: 'Sua pele, no seu tempo.', cta: 'Quero agendar',
-  },
-  {
-    // Baseado num site real que a 03 fez (sem nome, logo ou frases da clínica).
-    id: 'integra', label: 'Integra', segment: 'Exemplo de um site nosso',
-    kicker: 'Clínica integrada', line: 'Beleza e bem-estar, integrados.', cta: 'Agende sua visita',
   },
 ] as const;
 

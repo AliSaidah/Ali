@@ -171,7 +171,7 @@ em { font-style: normal; color: var(--violet-light); }
 .field input::placeholder { color: rgba(244, 244, 247, 0.25); }
 .field input:focus { border-color: var(--violet); }
 
-.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+.chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
 .chip {
   position: relative; overflow: hidden; display: grid; align-content: start; gap: 2px;
   min-height: 92px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 14px;
@@ -254,21 +254,6 @@ em { font-style: normal; color: var(--violet-light); }
 .skin-rose .mock-art { width: 40cqi; aspect-ratio: 1; right: -6cqi; top: 8cqi; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FBD9C9, #E9A9A6 55%, #D98C93); box-shadow: 0 0 0 1.4cqi #F4E3DF, 0 0 0 1.6cqi rgba(176, 100, 109, 0.4); }
 .skin-rose .mock-cards i { background: #EBCFCA; }
 
-/* Estilo 04 · Integra (exemplo baseado num site nosso: linho, cobre, três círculos) */
-.skin-integra { background: #F4EFE8; color: #3A2E26; }
-.skin-integra .mock-bar { background: #EAE2D7; }
-.skin-integra .mock-logo { font-family: 'Marcellus', var(--f-serif); font-size: 2cqi; letter-spacing: 0.24em; text-transform: uppercase; color: #A86A3E; }
-.skin-integra .mock-kicker { color: #A86A3E; font-weight: 600; letter-spacing: 0.3em; }
-.skin-integra .mock-title { font-family: 'Marcellus', var(--f-serif); font-weight: 400; font-size: calc(var(--fit) * 9.5cqi); line-height: 1.02; letter-spacing: -0.01em; max-width: 58%; }
-.skin-integra .mock-line { font-family: 'Marcellus', var(--f-serif); font-size: 2.6cqi; color: #6E5A4C; }
-.skin-integra .mock-btn { background: linear-gradient(120deg, #C9925F, #A86A3E 60%, #8A5430); color: #FBF6EF; }
-.skin-integra .mock-art { width: 34cqi; height: 34cqi; right: 7cqi; top: 15cqi; isolation: isolate; }
-.skin-integra .mock-art i { position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: multiply; }
-.skin-integra .mock-art i:nth-child(1) { left: 20%; top: 0; background: #AC9F93; }
-.skin-integra .mock-art i:nth-child(2) { left: 0; top: 34%; background: #C99C7C; }
-.skin-integra .mock-art i:nth-child(3) { left: 40%; top: 34%; background: #D2B892; }
-.skin-integra .mock-cards { max-width: 58%; }
-.skin-integra .mock-cards i { background: #E8DDCF; }
 .b-note { margin-top: 14px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 .b-note strong { color: var(--white); font-weight: 600; }
 
@@ -438,10 +423,6 @@ em { font-style: normal; color: var(--violet-light); }
   .skin-linho .mock-logo { font-size: 3.2cqi; }
   .skin-noir .mock-title { font-size: calc(var(--fit) * 19cqi); }
   .skin-rose .mock-title { font-size: calc(var(--fit) * 17cqi); }
-  .skin-integra .mock-title { font-size: calc(var(--fit) * 13cqi); max-width: 100%; }
-  .skin-integra .mock-art { width: 36cqi; height: 36cqi; right: 0; top: 13cqi; }
-  .skin-integra .mock-cards { max-width: none; }
-  .skin-integra .mock-logo { font-size: 3.4cqi; }
   .pin { font-size: 3cqi; }
   .pin--b { top: 70%; left: 5%; }
   .toast { font-size: 3cqi; }
@@ -521,6 +502,30 @@ em { font-style: normal; color: var(--violet-light); }
 .ba-cards .arrow { width: 1.4cqi; height: 1.4cqi; }
 .ba-google { position: absolute; right: 4.5cqi; top: 12cqi; display: inline-flex; align-items: center; gap: 0.8cqi; padding: 0.9cqi 1.6cqi; border-radius: 999px; background: #fff; color: #1F1F1F; font-family: Arial, sans-serif; font-size: 1.2cqi; font-weight: 600; }
 .ba-google .check { width: 1.5cqi; height: 1.5cqi; color: #1F8F4E; }
+
+/* ---------- Exemplo de um site nosso (o site inteiro rolando na janela e no celular) ---------- */
+.example { background: var(--coal); padding: clamp(100px, 12vw, 170px) 0; overflow: hidden; }
+.ex-stage { position: relative; padding-right: clamp(60px, 12vw, 200px); }
+.ex-browser { position: relative; border-radius: 16px; overflow: hidden; background: #F4EFE8; box-shadow: 0 0 0 1px var(--line), 0 60px 120px -50px rgba(124, 92, 255, 0.45); }
+.ex-bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; background: #1A1A20; }
+.ex-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.ex-bar span { margin: 0 auto; padding: 3px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--muted); font-size: 12px; }
+.ex-screen { position: relative; container-type: size; aspect-ratio: 16 / 9.4; overflow: hidden; }
+.ex-screen img { display: block; width: 100%; height: auto; animation: exscroll 60s ease-in-out infinite alternate; will-change: transform; }
+.ex-phone { position: absolute; right: 0; bottom: -40px; width: clamp(150px, 20vw, 270px); padding: 10px; border-radius: 36px; background: #111114; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
+.ex-phone .ex-screen { aspect-ratio: 9 / 19; border-radius: 28px; background: #F4EFE8; }
+.ex-phone .ex-screen img { animation-duration: 70s; animation-delay: -10s; }
+.ex-stage:hover .ex-screen img { animation-play-state: paused; }
+@keyframes exscroll { 0%, 6% { transform: translateY(0); } 94%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
+.ex-tag { position: absolute; left: 18px; top: 54px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: var(--violet-deep); color: var(--white); font-family: var(--f-display); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.ex-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: clamp(70px, 8vw, 100px); }
+.ex-foot p { max-width: 56ch; font-size: 15px; color: var(--muted); }
+@media (max-width: 860px) {
+  .ex-stage { padding-right: 0; padding-bottom: 120px; }
+  .ex-phone { width: 42%; bottom: 0; right: -4px; }
+  .ex-foot { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .ex-screen img { animation: none; } }
 
 /* ---------- Garantia (faixa roxa) ---------- */
 .offer { background: var(--violet-deep); color: var(--white); padding: clamp(100px, 12vw, 170px) 0; }

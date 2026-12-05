@@ -4,7 +4,7 @@ import { Nav, Arrow } from './components/Chrome';
 import { Hero } from './components/Hero';
 import { Builder } from './components/Builder';
 import { Included, Faq, Final, Footer } from './components/Sections';
-import { Pains, BeforeAfter, Offer } from './components/Sell';
+import { Pains, BeforeAfter, Offer, Example } from './components/Sell';
 import { contact } from './content';
 
 export default function App() {
@@ -68,6 +68,7 @@ export default function App() {
         <Pains />
         <BeforeAfter />
         <Builder />
+        <Example />
         <Included />
         <Offer />
         <Faq />

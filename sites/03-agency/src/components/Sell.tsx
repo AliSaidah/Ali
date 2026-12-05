@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, reducedMotion } from '../lib/motion';
-import { pains, offer, hero, contact, wa } from '../content';
+import { pains, offer, hero, contact, wa, example } from '../content';
+import exDesktop from '../assets/exemplo-site-desktop.webp';
+import exPhone from '../assets/exemplo-site-celular.webp';
 import { Arrow, Dot } from './Chrome';
 import { Check } from './Hero';
 
@@ -121,6 +123,37 @@ export function Offer() {
             <a className="btn btn--white btn--lg" href={contact.href} target="_blank" rel="noopener noreferrer">Quero minha prévia grátis <Arrow /></a>
             <a className="link-under" href={wa('Olá! Vim pelo site da 03 Agency e gostaria de um orçamento para o site da minha clínica.')} target="_blank" rel="noopener noreferrer">Pedir orçamento</a>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Exemplo de um site nosso ---------- */
+export function Example() {
+  return (
+    <section className="example" id="exemplo">
+      <div className="wrap">
+        <div className="sec-head sec-head--split">
+          <div>
+            <p className="eyebrow" data-fade>Exemplo de um site nosso</p>
+            <h2 className="title" data-split>{example.title}<Dot /></h2>
+          </div>
+          <p className="body" data-fade>Esse é o nível de site que a sua clínica recebe. Passe o mouse para pausar a rolagem.</p>
+        </div>
+        <div className="ex-stage" data-fade>
+          <div className="ex-browser">
+            <div className="ex-bar"><i /><i /><i /><span>www.clinicaaurora.com.br</span></div>
+            <span className="ex-tag">Exemplo real</span>
+            <div className="ex-screen"><img src={exDesktop} alt="Página inicial de um site de clínica feito pela 03, versão de computador" width={1000} height={6684} loading="lazy" /></div>
+          </div>
+          <div className="ex-phone" aria-hidden="true">
+            <div className="ex-screen"><img src={exPhone} alt="" width={560} height={12679} loading="lazy" /></div>
+          </div>
+        </div>
+        <div className="ex-foot" data-fade>
+          <p>{example.note}</p>
+          <a className="btn btn--violet" href={wa('Olá! Vi o exemplo no site da 03 Agency e quero um site assim para a minha clínica.')} target="_blank" rel="noopener noreferrer">Quero um site assim <Arrow /></a>
         </div>
       </div>
     </section>
