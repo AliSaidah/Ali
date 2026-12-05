@@ -146,6 +146,10 @@ lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px
 
 ## Conferência e entrega
 
+- **Prévia primeiro, zip só depois de aprovado:** mostre cada versão ao usuário como prévia
+  (build de arquivo único aberto no painel com `SendUserFile` e `display: render`). Só gere o zip
+  de publicação depois que o usuário aprovar ("aprovado", "pode gerar o zip").
+
 - Rode `npx tsc -b` e `npx vite build`. Tire screenshots no desktop (1440px) e no
   celular (iPhone 13) e corrija o que estiver quebrado.
 - O usuário não consegue abrir o localhost da nuvem. Para ele ver o site:

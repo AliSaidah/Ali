@@ -60,6 +60,11 @@ export const skins = [
     id: 'rose', label: 'Rosé', segment: 'Estética facial e corporal',
     kicker: 'Facial · Corporal · Laser', line: 'Sua pele, no seu tempo.', cta: 'Quero agendar',
   },
+  {
+    // Baseado num site real que a 03 fez (sem nome, logo ou frases da clínica).
+    id: 'integra', label: 'Integra', segment: 'Exemplo de um site nosso',
+    kicker: 'Clínica integrada', line: 'Beleza e bem-estar, integrados.', cta: 'Agende sua visita',
+  },
 ] as const;
 
 // "Como funciona" dentro da demonstração: a telinha muda em cada passo.
