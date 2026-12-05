@@ -191,7 +191,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 |---|---|---|---|---|
 | `carolina-baron` | `carolina-baron` | (definido na 1ª publicação) | prévia, não publicada | — |
 | `tria-clinica` | `tria-clinica` (Pages, upload manual do zip) | https://tria-clinica.pages.dev | prévia publicada, link pronto para enviar à clínica | 2026-11-23 |
-| `03-agency` | `03-agency` | (definido na 1ª publicação) | site da agência (sem modo prévia), não publicado | — |
+| `03-agency` | `03-agency` | https://03agency.com.br (domínio comprado; ligar na Cloudflare) | site da agência aprovado (prévia v7), zip pronto, aguardando publicação | — |
 | `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
 | `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
 

@@ -14,10 +14,11 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 - **Seção "Exemplo de um site nosso"** (depois do simulador): o site da TRIA de verdade, como "Clínica Aurora" (nome, logo em texto e fotos de banco trocados; cidade Campinas), em prints de página inteira rolando sozinhos dentro de uma janela de navegador e de um celular (`src/assets/exemplo-site-*.webp`, gerados da cópia em scratchpad `tria-ex`). Para atualizar: refazer a cópia a partir de `sites/tria-clinica`, trocar nome/logo/fotos e tirar os prints de novo.
 - Processo em 03 passos: Você vê a prévia → Aprova e ajusta → No ar. No simulador, o "Como funciona" aparece na telinha: prévia pronta com o nome da clínica → anotações de ajuste → site no ar (cadeado, domínio, resultado do Google).
 - **SEO/GEO:** a página é pré-renderizada no build (`scripts/prerender.mjs`, `src/entry-server.tsx`): HTML pronto para Google e robôs de IA, JSON-LD (ProfessionalService, WebSite, HowTo, FAQPage), `sitemap.xml`, `robots.txt` liberando GPTBot/ClaudeBot/PerplexityBot etc., `llms.txt`, imagem de compartilhamento `og-03.jpg`. Lighthouse celular (05/12): SEO 100, acessibilidade 100, boas práticas 100, desempenho 93.
-- Domínio: em `src/content.ts` → `agency.siteUrl` (hoje `https://03-agency.pages.dev`) e `agency.googleVerification` (código do Search Console). Trocar quando o usuário comprar o domínio.
+- **Domínio: `03agency.com.br`** (comprado pelo usuário em 05/12/2026, no registro.br). Já configurado em `src/content.ts` → `agency.siteUrl = 'https://03agency.com.br'` (canonical, sitemap, robots, llms.txt e OG apontam para ele). `agency.googleVerification` fica vazio enquanto a verificação for por registro TXT no DNS.
+- **Versão aprovada pelo usuário em 05/12** (prévia v7) e zip gerado em `entregas/03-agency-cloudflare.zip`.
 - WhatsApp da agência: 5511932114092. Portfólio: só estilos conceito até os clientes autorizarem mostrar os sites reais.
 
 ## Pendências
-- Usuário está comprando o domínio: trocar `siteUrl`, ligar o domínio na Cloudflare Pages, verificar no Search Console (tipo Domínio, registro TXT) e enviar o sitemap.
+- Subir o zip no Pages (projeto `03-agency`), apontar os servidores DNS do registro.br para a Cloudflare, ligar `03agency.com.br` e `www` no projeto, verificar no Search Console (tipo Domínio, registro TXT) e enviar `https://03agency.com.br/sitemap.xml`.
 - Publicar quando o usuário autorizar.
 - Decidir se mantém as frases "antes de qualquer pagamento" e "sem compromisso" e o selo "Aceitando novos projetos".

@@ -4,7 +4,7 @@
 export const agency = {
   name: '03 Agency',
   tagline: 'Sites para clínicas de estética',
-  siteUrl: 'https://03-agency.pages.dev', // troque pelo domínio quando estiver no ar
+  siteUrl: 'https://03agency.com.br', // domínio da agência (comprado em 05/12/2026)
   googleVerification: '', // código da meta google-site-verification (Search Console)
   whatsapp: '5511932114092',
   city: 'São José do Rio Preto',
