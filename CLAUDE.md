@@ -166,6 +166,14 @@ lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px
 
 O usuário vende assim: cria o site, manda o link para o dono do negócio e pergunta se ele quer comprar.
 
+- **A prévia é sempre uma landing page (uma página só)**, rápida de fazer, para mostrar ao dono do
+  negócio. Não monte várias páginas, blog ou SEO completo na prévia.
+- **Depois da conversa com o cliente**, se ele comprar, o usuário define o formato:
+  - **só a landing page** (a prévia vira o site final); ou
+  - **site com várias páginas e SEO/GEO** (página por procedimento, blog, perguntas, pré-renderização;
+    modelo `crosta-paes` e `03-agency`).
+  O **preço** é definido pelo usuário depois; não proponha valores por conta própria.
+
 - Todo site novo começa em **modo prévia**:
   - `preview.enabled = true` em `src/content.ts`, com o nome e o WhatsApp da agência
     (agência: **03 Agency**, WhatsApp `5517997880060`);
@@ -202,7 +210,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 - Quando o cliente comprar: `preview.enabled = false`, remova a meta `robots`, peça as fotos
   originais e a autorização de uso, e coloque no domínio do cliente.
 
-- **Sites com várias páginas e SEO** (modelo: `crosta-paes`): cada página é pré-renderizada em HTML próprio
+- **Sites com várias páginas e SEO** (só quando o cliente fechar esse formato; modelo: `crosta-paes`): cada página é pré-renderizada em HTML próprio
   (`vite build --ssr` + `scripts/prerender.mjs`), com título, descrição, canonical, Open Graph e JSON-LD por página
   (`src/seo.ts`), `sitemap.xml` com imagens, `robots.txt`, `404.html`, `_headers` e um relatório de SEO no build.
   Confira com Lighthouse (celular) antes de entregar.
