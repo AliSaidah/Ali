@@ -150,14 +150,19 @@ lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px
 - Rode `npx tsc -b` e `npx vite build`. Tire screenshots no desktop (1440px) e no
   celular (iPhone 13) e corrija o que estiver quebrado.
 - O usuário não consegue abrir o localhost da nuvem. Para ele ver o site:
-  1. **Vídeo:** grave a rolagem com Playwright (`recordVideo`), converta para MP4 e
+  1. **Arquivo de prévia (sempre):** em toda entrega e a cada alteração, gere um HTML único com
+     `npm run build:file` (`vite build --mode file` com `vite-plugin-singlefile@2.0.3`: fotos e fontes
+     embutidas, abre com duplo clique, sem servidor) e envie ao usuário com `SendUserFile` como
+     `<cliente>-previa.html`. Confira antes abrindo via `file://` no Playwright (sem erros, fotos e fontes
+     carregadas). É um arquivo só para o usuário, não é publicação; pode ter os dados reais do cliente.
+  2. **Vídeo:** grave a rolagem com Playwright (`recordVideo`), converta para MP4 e
      envie. Isso mostra as animações.
-  2. **Link de demonstração:** gere um build de arquivo único (`vite-plugin-singlefile`)
+  3. **Link de demonstração:** gere um build de arquivo único (`vite-plugin-singlefile`)
      com **nome, contatos e fotos fictícios** e publique como Artifact. Não publique
      link com nome, fotos ou contatos de uma pessoa ou empresa real. No build de arquivo
      único, importe as imagens no código (`import foto from './foto.jpg'`), porque
      caminhos de `public/` não são embutidos.
-  3. A versão real fica em `sites/<cliente>/`. Para rodar localmente:
+  4. A versão real fica em `sites/<cliente>/`. Para rodar localmente:
      `npm install` e depois `npm run dev`, abrindo http://localhost:5173.
 ## Fluxo de venda (prévia de proposta)
 

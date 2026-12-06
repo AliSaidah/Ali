@@ -13,6 +13,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 
 ## Situação (06/12/2026)
 - **Primeira prévia pronta** (modo prévia, `noindex`, selo da 03 Agency). **Não publicada.** Projeto Cloudflare previsto: `eliane-borges`.
+- Arquivo de prévia: `npm run build:file` gera `dist-file/index.html` (HTML único, 1,4 MB), enviado ao usuário como `eliane-borges-previa.html`.
 - Material de origem: PDF "Fotos para a prévia" (fotos do Instagram/Facebook). Fotos em `src/assets/` (importadas no código).
 - **Atenção antes de mandar:** um vídeo da Annia Studio (17/11/2026) mostra uma landing page pronta para a Eliane.
   Confirmar se ela já tem página no ar antes de usar o argumento "não encontrei um site".
