@@ -179,7 +179,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
     --project-name=<pasta> --branch=main`). O nome do projeto é sempre o nome da pasta
     em `sites/`, e o link fica `https://<pasta>.pages.dev` (se o nome já existir na Cloudflare,
     ela acrescenta um sufixo; anote o link real na tabela).
-  - Credencial: token de API da Cloudflare salvo no ambiente (host `api.cloudflare.com`), válido desde 05/12
+  - Credencial: token de API da Cloudflare salvo no ambiente (host `api.cloudflare.com`), válido desde 05/12; o ambiente também libera `03agency.com.br`, `www.03agency.com.br` e `03agency.pages.dev` para conferir o site no ar
     (Pages, DNS e Zone com Edit; Account Settings com Read). Chamadas da API funcionam direto com `curl`
     (o proxy injeta o token): criar zona, registros DNS, domínios personalizados do Pages, listar projetos.
   - **Limitação:** `wrangler pages deploy` falha no envio dos arquivos (erro 8000013), porque o proxy troca
@@ -195,7 +195,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 |---|---|---|---|---|
 | `carolina-baron` | `carolina-baron` | (definido na 1ª publicação) | prévia, não publicada | — |
 | `tria-clinica` | `tria-clinica` (Pages, upload manual do zip) | https://tria-clinica.pages.dev | prévia publicada, link pronto para enviar à clínica | 2026-11-23 |
-| `03-agency` | `03agency` (Pages; criado pelo usuário) | https://03agency.com.br (também www e https://03agency.pages.dev) | versão aprovada no ar (upload manual do zip); domínio ativo na Cloudflare desde 05/12; verificado no Google Search Console (propriedade Domínio, TXT) e sitemap enviado em 06/12 | 2026-12-05 |
+| `03-agency` | `03agency` (Pages; criado pelo usuário) | https://03agency.com.br (também www e https://03agency.pages.dev) | v10 no ar (várias páginas + botões de vidro; upload manual do zip), conferida em 06/12: 17 páginas 200, 404 certo, sitemap com 17 endereços, cache dos assets; domínio ativo desde 05/12; Search Console (TXT) e Bing na conta pessoal | 2026-12-06 |
 | `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
 | `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
 
