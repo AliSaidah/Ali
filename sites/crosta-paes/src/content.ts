@@ -11,7 +11,7 @@ export const site = {
   tagline: 'Pão de fermentação natural, feito sem pressa.',
   description:
     'Padaria artesanal em São José do Rio Preto (SP). Pães de fermentação natural, croissants, focaccias, assinatura semanal de pães e encomendas de cestas e cafés da manhã.',
-  whatsapp: '5511932114092',
+  whatsapp: '5517997880060',
   instagram: '', // vazio = não mostra (evita apontar para um perfil real de outra pessoa)
   address: {
     street: 'Rua das Fornadas, 48',

@@ -59,7 +59,7 @@ export const site = {
 export const preview = {
   enabled: true,
   agency: '', // nome da sua agência (opcional)
-  whatsapp: '5511932114092', // WhatsApp da agência (DDI + DDD + número)
+  whatsapp: '5517997880060', // WhatsApp da agência (DDI + DDD + número)
 };
 
 const contactText = 'Olá! Vi o site da Clínica Tria e gostaria de saber mais.';

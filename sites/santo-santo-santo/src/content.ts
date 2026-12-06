@@ -81,4 +81,4 @@ export const installments = (n: number) => {
 };
 
 // Modo prévia de proposta (03 Agency). Quando a cliente comprar: enabled = false e tire a meta robots.
-export const preview = { enabled: true, agency: '03 Agency', whatsapp: '5511932114092' };
+export const preview = { enabled: true, agency: '03 Agency', whatsapp: '5517997880060' };

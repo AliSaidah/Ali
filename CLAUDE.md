@@ -168,7 +168,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 
 - Todo site novo começa em **modo prévia**:
   - `preview.enabled = true` em `src/content.ts`, com o nome e o WhatsApp da agência
-    (agência: **03 Agency**, WhatsApp `5511932114092`);
+    (agência: **03 Agency**, WhatsApp `5517997880060`);
   - meta `robots` `noindex, nofollow` no `index.html`.
   O selo "Prévia feita para você" traz o botão "Quero este site", que abre o WhatsApp da agência.
 - **Publicação (Cloudflare Pages, conta do usuário):**
