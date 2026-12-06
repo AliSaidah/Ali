@@ -1,6 +1,8 @@
 import { renderToString } from 'react-dom/server';
 import App from './App';
-import { agency, faq, steps, included, hero } from './content';
+import { routes, findRoute } from './routes';
+import { headFor, llmsTxt } from './seo';
+import { agency } from './content';
 
-export const render = () => renderToString(<App />);
-export { agency, faq, steps, included, hero };
+export const render = (path: string) => renderToString(<App route={findRoute(path)} />);
+export { routes, headFor, llmsTxt, agency };

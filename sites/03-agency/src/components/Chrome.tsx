@@ -1,6 +1,7 @@
-import { useRef } from 'react';
-import { gsap, useGSAP, reducedMotion, scrollToTarget } from '../lib/motion';
+import { useEffect, useRef, useState } from 'react';
+import { gsap, useGSAP, reducedMotion, getLenis } from '../lib/motion';
 import { contact } from '../content';
+import { nav } from '../routes';
 import { DOT, ZERO, THREE, LINE, AGENCY, VIOLET, VIEW_MARK, VIEW_FULL } from '../lib/logo';
 
 /* Seta em SVG (os caracteres ↗ ↓ viram emoji no iPhone). */
@@ -51,34 +52,52 @@ export function Logo({ className = '' }: { className?: string }) {
   );
 }
 
-const links = [
-  { href: '#antes-depois', label: 'Antes e depois' },
-  { href: '#exemplo', label: 'Exemplo' },
-  { href: '#experimente', label: 'Como funciona' },
-  { href: '#inclui', label: 'O que vem' },
-  { href: '#perguntas', label: 'Perguntas' },
-];
-
-export function Nav() {
+export function Nav({ current }: { current: string }) {
   const ref = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
 
   useGSAP(() => {
-    if (!reducedMotion) gsap.fromTo('.nav > *', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.06, delay: 0.2 });
+    if (!reducedMotion) gsap.fromTo('.nav > *', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.06, delay: 0.2, clearProps: 'transform' });
   }, { scope: ref });
 
-  const go = (e: React.MouseEvent, href: string) => { e.preventDefault(); scrollToTarget(href); };
+  // Menu do celular: trava a rolagem e fecha com Esc.
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-open', open);
+    if (open) getLenis()?.stop(); else getLenis()?.start();
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  useEffect(() => () => document.documentElement.classList.remove('menu-open'), []);
+
+  const isActive = (path: string) => current === path || (path !== '/' && current.startsWith(path));
 
   return (
-    <header ref={ref} className="nav-wrap">
+    <header ref={ref} className={`nav-wrap${open ? ' is-open' : ''}`}>
       <nav className="nav" aria-label="Principal">
-        <a href="#topo" className="nav-logo" aria-label="03 Agency, início" onClick={(e) => go(e, '#topo')}><Logo /></a>
+        <a href="/" className="nav-logo" aria-label="03 Agency, início"><Logo /></a>
         <ul className="nav-links">
-          {links.map((l) => (
-            <li key={l.href}><a href={l.href} onClick={(e) => go(e, l.href)}>{l.label}</a></li>
+          {nav.map((l) => (
+            <li key={l.path}><a href={l.path} aria-current={isActive(l.path) ? 'page' : undefined}>{l.label}</a></li>
           ))}
         </ul>
         <a className="nav-cta" href={contact.href} target="_blank" rel="noopener noreferrer">Prévia grátis <Arrow /></a>
+        <button type="button" className="menu-btn" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
+          <span className="menu-btn-label">{open ? 'Fechar' : 'Menu'}</span>
+          <span className="menu-btn-icon" aria-hidden="true"><i /><i /></span>
+        </button>
       </nav>
+      <div className="mnav" id="mnav" hidden={!open}>
+        <ul className="mnav-links">
+          <li><a href="/" aria-current={current === '/' ? 'page' : undefined} onClick={() => setOpen(false)}><span>00</span>Início</a></li>
+          {nav.map((l, i) => (
+            <li key={l.path}><a href={l.path} aria-current={isActive(l.path) ? 'page' : undefined} onClick={() => setOpen(false)}><span>{String(i + 1).padStart(2, '0')}</span>{l.label}</a></li>
+          ))}
+        </ul>
+        <a className="btn btn--violet mnav-cta" href={contact.href} target="_blank" rel="noopener noreferrer">Quero minha prévia grátis <Arrow /></a>
+      </div>
     </header>
   );
 }

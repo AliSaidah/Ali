@@ -131,7 +131,7 @@ export function Offer() {
 }
 
 /* ---------- Exemplo de um site nosso ---------- */
-export function Example() {
+export function Example({ bare = false }: { bare?: boolean }) {
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = stage.current!;
@@ -140,15 +140,15 @@ export function Example() {
     return () => io.disconnect();
   }, []);
   return (
-    <section className="example" id="exemplo">
+    <section className={`example${bare ? ' example--bare' : ''}`} id="exemplo">
       <div className="wrap">
-        <div className="sec-head sec-head--split">
+        {!bare && <div className="sec-head sec-head--split">
           <div>
             <p className="eyebrow" data-fade>Exemplo de um site nosso</p>
             <h2 className="title" data-split>{example.title}<Dot /></h2>
           </div>
           <p className="body" data-fade>Esse é o nível de site que a sua clínica recebe. Passe o mouse para pausar a rolagem.</p>
-        </div>
+        </div>}
         <div ref={stage} className="ex-stage" data-fade>
           <div className="ex-browser">
             <div className="ex-bar"><i /><i /><i /><span>www.clinicaaurora.com.br</span></div>
@@ -160,7 +160,7 @@ export function Example() {
           </div>
         </div>
         <div className="ex-foot" data-fade>
-          <p>{example.note}</p>
+          <p>{example.note}{!bare && <> <a className="link-under" href="/exemplo/">Ver detalhes do exemplo</a></>}</p>
           <a className="btn btn--violet" href={wa('Olá! Vi o exemplo no site da 03 Agency e quero um site assim para a minha clínica.')} target="_blank" rel="noopener noreferrer">Quero um site assim <Arrow /></a>
         </div>
       </div>

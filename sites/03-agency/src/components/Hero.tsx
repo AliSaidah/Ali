@@ -29,7 +29,7 @@ export function Hero() {
   }, { scope: ref });
 
   return (
-    <section ref={ref} className="hero" id="topo">
+    <section ref={ref} className="hero" id="topo" data-top>
       <Mark className="hero-mark" />
 
       <div className="hero-inner wrap">

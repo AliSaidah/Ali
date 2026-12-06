@@ -26,8 +26,9 @@ export function getLenis() {
   return lenis;
 }
 
-export function scrollToTarget(target: string | HTMLElement) {
+export function scrollToTarget(target: string | HTMLElement | number) {
   if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.6 });
+  else if (typeof target === 'number') window.scrollTo({ top: target, behavior: reducedMotion ? 'auto' : 'smooth' });
   else {
     const el = typeof target === 'string' ? document.querySelector(target) : target;
     el?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });

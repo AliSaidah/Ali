@@ -1,13 +1,29 @@
 import { useEffect, useState } from 'react';
 import { startLenis, ScrollTrigger, SplitText, gsap, useGSAP, reducedMotion } from './lib/motion';
 import { Nav, Arrow } from './components/Chrome';
-import { Hero } from './components/Hero';
-import { Builder } from './components/Builder';
-import { Included, Faq, Final, Footer } from './components/Sections';
-import { Pains, BeforeAfter, Offer, Example } from './components/Sell';
+import { Footer } from './components/Sections';
+import Home from './pages/Home';
+import { Servico, Segmento, Como, ExemploPage, Perguntas, Contato, NotFound } from './pages/Inner';
+import { BlogIndex, PostPage } from './pages/Blog';
 import { contact } from './content';
+import type { Route } from './routes';
 
-export default function App() {
+function Page({ route }: { route: Route }) {
+  switch (route.page) {
+    case 'home': return <Home />;
+    case 'servico': return <Servico />;
+    case 'segmento': return <Segmento s={route.segment!} />;
+    case 'como': return <Como />;
+    case 'exemplo': return <ExemploPage />;
+    case 'perguntas': return <Perguntas />;
+    case 'blog': return <BlogIndex />;
+    case 'post': return <PostPage post={route.post!} />;
+    case 'contato': return <Contato />;
+    default: return <NotFound />;
+  }
+}
+
+export default function App({ route }: { route: Route }) {
   const [fonts, setFonts] = useState(false);
 
   useEffect(() => {
@@ -20,24 +36,23 @@ export default function App() {
     return () => clearTimeout(t);
   }, []);
 
-  // Títulos de seção sobem palavra por palavra (com máscara); textos marcados com data-fade sobem e aparecem.
+  // Títulos [data-split] sobem palavra por palavra; blocos [data-fade] sobem e aparecem.
+  // Tudo é preparado só quando chega perto da tela (nada de trabalho pesado ao abrir a página).
   useGSAP(() => {
     if (!fonts) return;
     (window as unknown as { __03?: boolean }).__03 = true;
     document.documentElement.classList.add('is-ready');
+    const top = document.querySelector('[data-top]');
     const float = ScrollTrigger.create({
-      trigger: '.hero', start: 'bottom 70%', end: 'max',
+      trigger: top, start: 'bottom 70%', end: 'max',
       toggleClass: { targets: document.documentElement, className: 'show-float' },
     });
-    // Barra do menu sólida (cor de papel) depois que o topo azul sai da tela.
     const solid = ScrollTrigger.create({
-      trigger: '.hero', start: 'bottom 72px', end: 'max',
+      trigger: top, start: 'bottom 72px', end: 'max',
       toggleClass: { targets: '.nav-wrap', className: 'is-solid' },
     });
     if (reducedMotion) return () => { float.kill(); solid.kill(); };
 
-    // Cada título só é dividido em palavras quando está chegando na tela
-    // (antes tudo era preparado de uma vez ao abrir, o que travava a página por ~1 s).
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
@@ -63,18 +78,10 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#experimente">Pular para o conteúdo</a>
-      <Nav />
-      <main>
-        <Hero />
-        <Pains />
-        <BeforeAfter />
-        <Example />
-        <Builder />
-        <Included />
-        <Offer />
-        <Faq />
-        <Final />
+      <a className="skip" href="#conteudo">Pular para o conteúdo</a>
+      <Nav current={route.path} />
+      <main id="conteudo" className={`page page--${route.page}`}>
+        <Page route={route} />
       </main>
       <Footer />
       <a className="float-cta" href={contact.href} target="_blank" rel="noopener noreferrer">

@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP, reducedMotion, scrollToTarget } from '../lib/motion';
-import { steps, included, faq, contact, agency } from '../content';
+import { steps, included, faq, contact, agency, phone, segments } from '../content';
+import { posts } from '../posts';
+import { nav, SERVICE } from '../routes';
 import { Arrow, LogoFull, Dot } from './Chrome';
 
 /* ---------- Processo: 03 passos, com os dígitos rolando até o número do passo ---------- */
@@ -62,7 +64,10 @@ export function Included() {
       <div className="wrap">
         <div className="sec-head sec-head--split">
           <h2 className="title" data-split>O que vem em <em>todo</em> <span className="nw">site<Dot /></span></h2>
-          <p className="body" data-fade>Cada projeto tem a sua cara, mas estes cuidados estão sempre lá.</p>
+          <div data-fade>
+            <p className="body">Cada projeto tem a sua cara, mas estes cuidados estão sempre lá.</p>
+            <p className="sec-link"><a className="link-under" href={SERVICE}>Tudo sobre o site para clínicas <Arrow dir="right" /></a></p>
+          </div>
         </div>
         <ul className="inc-grid">
           {included.map((it, i) => (
@@ -87,6 +92,7 @@ export function Faq() {
         <div className="sec-head">
           <p className="eyebrow" data-fade>Perguntas</p>
           <h2 className="title" data-split>Antes de você <span className="nw"><em>perguntar</em><Dot /></span></h2>
+          <p className="faq-more" data-fade><a className="link-under" href="/perguntas-frequentes/">Ver todas as perguntas <Arrow dir="right" /></a></p>
         </div>
         <div className="faq-list" data-fade>
           {faq.map((f, i) => {
@@ -128,15 +134,32 @@ export function Final() {
 }
 
 export function Footer() {
-  const phone = agency.whatsapp.replace(/^55(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
   return (
     <footer className="footer">
-      <div className="wrap footer-row">
-        <LogoFull />
-        <p>{agency.tagline}<br />{agency.location}</p>
-        <a href={contact.href} target="_blank" rel="noopener noreferrer">WhatsApp {phone}</a>
-        <p>© {agency.year} {agency.name}</p>
-        <button type="button" className="link-under" onClick={() => scrollToTarget('#topo')}>Voltar ao topo</button>
+      <div className="wrap">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <LogoFull />
+            <p>{agency.tagline}.<br />{agency.location}</p>
+            <a className="footer-wa" href={contact.href} target="_blank" rel="noopener noreferrer">WhatsApp {phone} <Arrow /></a>
+          </div>
+          <nav className="footer-col" aria-label="Páginas">
+            <p className="footer-h">Páginas</p>
+            <ul><li><a href="/">Início</a></li>{nav.map((n) => <li key={n.path}><a href={n.path}>{n.label}</a></li>)}</ul>
+          </nav>
+          <nav className="footer-col" aria-label="Tipos de clínica">
+            <p className="footer-h">Sites para</p>
+            <ul>{segments.map((sg) => <li key={sg.slug}><a href={`${SERVICE}${sg.slug}/`}>{sg.label}</a></li>)}</ul>
+          </nav>
+          <nav className="footer-col" aria-label="Artigos">
+            <p className="footer-h">Do blog</p>
+            <ul>{posts.slice(0, 4).map((p) => <li key={p.slug}><a href={`/blog/${p.slug}/`}>{p.title}</a></li>)}</ul>
+          </nav>
+        </div>
+        <div className="footer-row">
+          <p>© {agency.year} {agency.name}</p>
+          <button type="button" className="link-under" onClick={() => scrollToTarget(0)}>Voltar ao topo</button>
+        </div>
       </div>
     </footer>
   );
