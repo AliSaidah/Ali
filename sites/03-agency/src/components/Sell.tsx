@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap, useGSAP, reducedMotion } from '../lib/motion';
 import { pains, offer, hero, contact, wa, example } from '../content';
 import exDesktop from '../assets/exemplo-site-desktop.webp';
@@ -43,7 +43,7 @@ export function BeforeAfter() {
   const ref = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
-  const setPos = (v: number) => box.current?.style.setProperty('--pos', `${v}%`);
+  const setPos = (v: number) => box.current?.style.setProperty('--p', String(v));
 
   // Ao entrar na tela, a divisória passeia uma vez para mostrar que dá para arrastar.
   useGSAP(() => {
@@ -66,7 +66,7 @@ export function BeforeAfter() {
           <p className="body" data-fade>Arraste a divisória. De um lado, o link genérico que quase toda clínica usa. Do outro, um site da 03, com página para cada procedimento e agendamento em um toque.</p>
         </div>
 
-        <div ref={box} className="ba-box" style={{ '--pos': '50%' } as React.CSSProperties}>
+        <div ref={box} className="ba-box" style={{ '--p': 50 } as React.CSSProperties}>
           {/* Depois: site da 03 */}
           <div className="ba-after" aria-hidden="true">
             <div className="ba-site">
@@ -95,6 +95,7 @@ export function BeforeAfter() {
               <span className="ba-tag">Antes · link da bio</span>
             </div>
           </div>
+          <span className="ba-line-v" aria-hidden="true" />
           <span className="ba-handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
           <input
             className="ba-range" type="range" min={0} max={100} defaultValue={50}
@@ -131,6 +132,13 @@ export function Offer() {
 
 /* ---------- Exemplo de um site nosso ---------- */
 export function Example() {
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stage.current!;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('is-on', e.isIntersecting), { rootMargin: '100px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <section className="example" id="exemplo">
       <div className="wrap">
@@ -141,7 +149,7 @@ export function Example() {
           </div>
           <p className="body" data-fade>Esse é o nível de site que a sua clínica recebe. Passe o mouse para pausar a rolagem.</p>
         </div>
-        <div className="ex-stage" data-fade>
+        <div ref={stage} className="ex-stage" data-fade>
           <div className="ex-browser">
             <div className="ex-bar"><i /><i /><i /><span>www.clinicaaurora.com.br</span></div>
             <span className="ex-tag">Exemplo real</span>

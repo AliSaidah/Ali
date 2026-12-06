@@ -36,27 +36,29 @@ export default function App() {
     });
     if (reducedMotion) return () => { float.kill(); solid.kill(); };
 
-    gsap.utils.toArray<HTMLElement>('[data-split]').forEach((el) => {
-      const split = SplitText.create(el, { type: 'words', mask: 'words', aria: 'none' });
-      gsap.set(el, { visibility: 'visible' });
-      gsap.fromTo(split.words, { yPercent: 110 }, {
-        yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06,
-        scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+    // Cada título só é dividido em palavras quando está chegando na tela
+    // (antes tudo era preparado de uma vez ao abrir, o que travava a página por ~1 s).
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target as HTMLElement;
+        io.unobserve(el);
+        if (el.hasAttribute('data-split')) {
+          const split = SplitText.create(el, { type: 'words', mask: 'words', aria: 'none' });
+          gsap.set(el, { opacity: 1 });
+          gsap.fromTo(split.words, { yPercent: 110 }, {
+            yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06,
+            onComplete: () => split.revert(), // volta ao texto normal: nada de máscara durante a rolagem
+          });
+          const dot = el.querySelector('.vdot');
+          if (dot) gsap.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.7, ease: 'back.out(3)', delay: 0.15 + split.words.length * 0.06 });
+        } else {
+          gsap.fromTo(el, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out', clearProps: 'transform' });
+        }
       });
-      const dot = el.querySelector('.vdot');
-      if (dot) gsap.fromTo(dot, { scale: 0 }, {
-        scale: 1, duration: 0.7, ease: 'back.out(3)', delay: 0.15 + split.words.length * 0.06,
-        scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
-      });
-    });
-    gsap.utils.toArray<HTMLElement>('[data-fade]').forEach((el) => {
-      gsap.fromTo(el, { autoAlpha: 0, y: 26 }, {
-        autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
-      });
-    });
-    const id = setTimeout(() => ScrollTrigger.refresh(), 300);
-    return () => { clearTimeout(id); float.kill(); solid.kill(); };
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('[data-split], [data-fade]').forEach((el) => io.observe(el));
+    return () => { io.disconnect(); float.kill(); solid.kill(); };
   }, { dependencies: [fonts] });
 
   return (
