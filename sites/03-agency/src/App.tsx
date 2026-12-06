@@ -36,6 +36,20 @@ export default function App({ route }: { route: Route }) {
     return () => clearTimeout(t);
   }, []);
 
+  // Botões de vidro: o brilho segue o mouse (só com mouse; nada roda na rolagem).
+  useEffect(() => {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const move = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest<HTMLElement>('.btn, .nav-cta');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    document.addEventListener('pointermove', move, { passive: true });
+    return () => document.removeEventListener('pointermove', move);
+  }, []);
+
   // Títulos [data-split] sobem palavra por palavra; blocos [data-fade] sobem e aparecem.
   // Tudo é preparado só quando chega perto da tela (nada de trabalho pesado ao abrir a página).
   useGSAP(() => {
