@@ -21,6 +21,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 
 ## Pendências
 - (Feito 05/12: zip aprovado no ar em `03agency.pages.dev`.) (Feito 05/12, ~21h UTC: o usuário trocou os servidores DNS no registro.br; pedida a verificação de ativação na Cloudflare; zona ainda "pending" aguardando propagação.)
-- (Feito 05/12: domínio ativo.) Usuário: clicar em Verificar no Search Console (propriedade tipo Domínio; registro TXT `google-site-verification=38Tl…` já criado na zona em 05/12) e enviar `https://03agency.com.br/sitemap.xml`.
+- (Feito 06/12: Search Console verificado, propriedade Domínio; sitemap enviado com o endereço completo `https://03agency.com.br/sitemap.xml`, porque em propriedade Domínio o campo não completa o início.) Conferir em 1–2 dias se o sitemap ficou "Concluído" e se a página foi indexada.
+- Lighthouse celular em 06/12: SEO 100, boas práticas 100, acessibilidade 96 (contraste do avatar "CA" no antes e depois), desempenho 64–70 neste ambiente (TBT ~1,5 s). Oferecido corrigir contraste e deixar mais leve; aguardando o usuário.
 - Publicar quando o usuário autorizar.
 - Decidir se mantém as frases "antes de qualquer pagamento" e "sem compromisso" e o selo "Aceitando novos projetos".
