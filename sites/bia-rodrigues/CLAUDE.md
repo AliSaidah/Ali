@@ -15,8 +15,8 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 - Vídeos da rolagem (desktop e celular) e prévia em HTML único com o conteúdo real enviados ao usuário
   (`npm run build:html` gera `dist-html/index.html`).
 - Selo da prévia com o WhatsApp da 03 **(17) 99788-0060** (`5517997880060`).
-- A versão demo com dados fictícios foi removida do código (regra nova no `CLAUDE.md` da raiz). O Artifact
-  antigo dessa demo (https://claude.ai/artifact/TtfXRQupDqxrpjZadUjxAj) ainda existe; apagar se o usuário quiser.
+- A versão demo com dados fictícios foi removida do código (regra nova no `CLAUDE.md` da raiz) e o Artifact
+  dessa demo foi apagado.
 
 ## Decisões
 - Conceito **"Contorno sob medida"**: uma linha dourada desenha o contorno (ombro, cintura, quadril) ao lado do retrato, com três marcações (avaliação personalizada, protocolo sob medida, Contorno Corporal BR) e uma linha tracejada de "molde" de costura; depois a cintura da linha se define. Nasce da frase dela ("Cada corpo tem sua história...") e da legenda "até no caimento da roupa".
