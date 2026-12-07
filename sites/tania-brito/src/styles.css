@@ -460,8 +460,6 @@ html:not(.is-ready):not(.no-motion) [data-hero-script] { visibility: hidden; }
 .hours small { color: var(--ouro-escuro); font-size: 12px; }
 .map { position: relative; min-height: 460px; border-radius: 18px; overflow: hidden; background: var(--creme); box-shadow: 0 0 0 1px var(--ouro), 0 0 0 8px var(--porcelana-2), 0 0 0 9px rgba(176, 138, 62, 0.4); }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: sepia(0.35) saturate(0.85) contrast(0.95); }
-.map-demo { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--ouro-escuro); letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; }
-.map-mono { width: 120px; height: auto; opacity: 0.6; }
 
 /* ───────── Rodapé ───────── */
 .footer { background: var(--tabaco); color: rgba(251, 248, 243, 0.7); padding: clamp(72px, 9vw, 120px) 0 110px; font-size: 15px; }
@@ -484,7 +482,7 @@ html:not(.is-ready):not(.no-motion) [data-hero-script] { visibility: hidden; }
 }
 .preview-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ouro-claro); animation: blink 2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: 0.3; } }
-.preview-badge a, .preview-demo { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 99px; background: var(--ouro-metal); color: var(--tabaco); font-weight: 500; }
+.preview-badge a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 99px; background: var(--ouro-metal); color: var(--tabaco); font-weight: 500; }
 .float-cta {
   position: fixed; right: 16px; bottom: 16px; z-index: 40; display: none; align-items: center; gap: 8px;
   min-height: 52px; padding: 0 20px; border-radius: 99px; background: var(--ouro-metal); color: var(--tabaco);
@@ -555,7 +553,7 @@ html:not(.is-ready):not(.no-motion) [data-hero-script] { visibility: hidden; }
   .hero-line--in { padding-left: 0.42em; }
   .preview-badge { left: 12px; right: auto; bottom: 16px; font-size: 11px; max-width: calc(100vw - 160px); padding-left: 12px; }
   .preview-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .preview-badge a, .preview-demo { white-space: nowrap; padding: 0 10px; }
+  .preview-badge a { white-space: nowrap; padding: 0 10px; }
   .gcard { padding: 22px; border-radius: 14px; }
   .gcard-ribbon { right: -58px; top: 18px; font-size: 8px; }
 }

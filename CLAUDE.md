@@ -150,13 +150,16 @@ lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px
 - Rode `npx tsc -b` e `npx vite build`. Tire screenshots no desktop (1440px) e no
   celular (iPhone 13) e corrija o que estiver quebrado.
 - O usuário não consegue abrir o localhost da nuvem. Para ele ver o site:
-  1. **Vídeo:** grave a rolagem com Playwright (`recordVideo`), converta para MP4 e
-     envie. Isso mostra as animações.
-  2. **Link de demonstração:** gere um build de arquivo único (`vite-plugin-singlefile`)
-     com **nome, contatos e fotos fictícios** e publique como Artifact. Não publique
-     link com nome, fotos ou contatos de uma pessoa ou empresa real. No build de arquivo
-     único, importe as imagens no código (`import foto from './foto.jpg'`), porque
-     caminhos de `public/` não são embutidos.
+  1. **Vídeo (sempre):** grave a rolagem com Playwright (`recordVideo`), converta para MP4 e
+     envie, no desktop e no celular. Mostra as animações, e o usuário **posta esses vídeos
+     no Instagram**: continue fazendo em todo site, com rolagem calma e as interações principais.
+  2. **Prévia em HTML (com o conteúdo real):** gere um build de arquivo único
+     (`vite-plugin-singlefile`, script `npm run build:html` → `dist-html/index.html`) e
+     **envie o arquivo ao usuário** (SendUserFile) para ele abrir. É só para ele ver: use o
+     nome, as fotos e os contatos reais do cliente. **Não** faça versão com nome ou fotos
+     fictícios e **não** publique como Artifact (o usuário pediu: gasta token e não precisa).
+     No build de arquivo único, importe as imagens no código (`import foto from './foto.jpg'`),
+     porque caminhos de `public/` não são embutidos.
   3. A versão real fica em `sites/<cliente>/`. Para rodar localmente:
      `npm install` e depois `npm run dev`, abrindo http://localhost:5173.
 ## Fluxo de venda (prévia de proposta)
@@ -180,7 +183,6 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
     Rode com `CLOUDFLARE_API_TOKEN=proxy` e `CLOUDFLARE_ACCOUNT_ID` (o proxy injeta o token real).
   - Depois de publicar, abra o link, confira no celular (iPhone 13) e atualize a tabela
     **Publicações** abaixo.
-  - Demonstração com dados fictícios continua como Artifact, com `preview.whatsapp` vazio.
 
 ### Publicações
 

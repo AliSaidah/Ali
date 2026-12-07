@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "tsc -b && vite build",
-    "build:demo": "vite build --mode demo",
+    "build:html": "vite build --mode html",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "deploy": "npm run build && wrangler pages deploy dist --project-name=tania-brito --branch=main --commit-dirty=true"
   },

@@ -318,9 +318,7 @@ export function Contact() {
           </div>
         </div>
         <div className="map" data-mirror>
-          {import.meta.env.MODE === 'demo'
-            ? <div className="map-demo"><Monogram className="map-mono" /><span>Mapa da clínica</span></div>
-            : <iframe title={`Mapa: ${business.name}, ${business.street}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />}
+          <iframe title={`Mapa: ${business.name}, ${business.street}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </div>
     </section>

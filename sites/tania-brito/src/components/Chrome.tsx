@@ -51,14 +51,12 @@ export function Nav() {
 
 export function PreviewBadge() {
   if (!preview.enabled) return null;
-  const href = preview.whatsapp
-    ? `https://wa.me/${preview.whatsapp}?text=${encodeURIComponent(`Olá! Vi a prévia do site da ${business.name} e quero este site.`)}`
-    : undefined;
+  const href = `https://wa.me/${preview.whatsapp}?text=${encodeURIComponent(`Olá! Vi a prévia do site da ${business.name} e quero este site.`)}`;
   return (
     <div className="preview-badge" role="note">
       <span className="preview-dot" aria-hidden="true" />
       <span className="preview-text">Prévia feita para você · {preview.agency}</span>
-      {href ? <a href={href} target="_blank" rel="noopener noreferrer">Quero este site</a> : <span className="preview-demo">Demonstração</span>}
+      <a href={href} target="_blank" rel="noopener noreferrer">Quero este site</a>
     </div>
   );
 }

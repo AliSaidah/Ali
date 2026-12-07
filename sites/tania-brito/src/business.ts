@@ -8,7 +8,6 @@ export const business = {
   nickname: 'Dra. da Beleza',
   logoLine: 'Doutora da Beleza',
   category: 'Estética facial e corporal',
-  monogramLetters: 'tb',
   city: 'São José do Rio Preto',
   cityShort: 'Rio Preto',
   state: 'SP',

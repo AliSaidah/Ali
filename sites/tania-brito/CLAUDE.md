@@ -12,8 +12,9 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 
 ## Situação (07/12/2026)
 - Prévia pronta em modo prévia (noindex, selo "Quero este site"). **Não publicada na Cloudflare e ainda não enviada.**
-- Link de demonstração com dados fictícios ("Helena Duarte", imagens abstratas): https://claude.ai/artifact/GJtBxN7X99qQaiwctECB7c
-  (`npm run build:demo` gera `dist-demo/index.html`).
+- Prévia em HTML de arquivo único com o conteúdo real: `npm run build:html` gera `dist-html/index.html` (enviado ao usuário).
+- Vídeos da rolagem (desktop e celular) enviados; o usuário usa no Instagram.
+- A versão fictícia (demo como Artifact) foi descartada a pedido do usuário.
 
 ## Direção ("Espelho de porcelana e ouro")
 - Base porcelana clara, ouro metálico da marca (dourado e creme são as cores dela), tabaco escuro no Day Spa e no rodapé.

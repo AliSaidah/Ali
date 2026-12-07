@@ -3,11 +3,9 @@
 // Textos de saúde (serviços e perguntas) precisam ser revisados pela Tânia antes de publicar.
 import { business, wa } from './business';
 import { photos } from './photos';
-import { monogram as monoTb } from './lib/mono-tb';
-import { monogram as monoHd } from './lib/mono-hd';
+import { monogram } from './lib/mono-tb';
 
-export { business, wa, photos };
-export const monogram = business.monogramLetters === 'tb' ? monoTb : monoHd;
+export { business, wa, photos, monogram };
 
 const first = business.name.split(' ')[0];
 
@@ -15,7 +13,7 @@ const first = business.name.split(' ')[0];
 export const preview = {
   enabled: true,
   agency: '03 Agency',
-  whatsapp: import.meta.env.MODE === 'demo' ? '' : '5511932114092',
+  whatsapp: '5511932114092',
 };
 
 export const bookHref = wa(`Olá, ${first}! Vi o site e gostaria de agendar uma avaliação.`);
