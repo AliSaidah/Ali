@@ -11,7 +11,8 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 - Material: PDF da 03 Agency com textos e fotos do Instagram (06/12/2026).
 
 ## Situação (07/12/2026)
-- Prévia pronta em modo prévia (noindex, selo "Quero este site"). **Não publicada na Cloudflare e ainda não enviada.**
+- Prévia pronta em modo prévia (noindex, selo "Quero este site"). **Zip entregue ao usuário em 07/12/2026** para subir na Cloudflare Pages
+  (upload manual, projeto `tania-brito`) e mandar o link para a Tânia. Confirmar o link real e se ela respondeu.
 - Prévia em HTML de arquivo único com o conteúdo real: `npm run build:html` gera `dist-html/index.html` (enviado ao usuário).
 - Vídeos da rolagem (desktop e celular) enviados; o usuário usa no Instagram.
 - A versão fictícia (demo como Artifact) foi descartada a pedido do usuário.
