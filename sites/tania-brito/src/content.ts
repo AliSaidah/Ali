@@ -24,7 +24,7 @@ export const hero = {
   title: ['Beleza', 'que cuida.'],
   script: business.nickname,
   lead: `Mais de 25 anos de experiência em estética e cosmetologia, no Brasil e fora dele. Métodos próprios e um atendimento pensado para você, com foco na naturalidade.`,
-  mirrorCaption: 'A sala de atendimento, preparada para o seu Day Spa.',
+  mirrorCaption: 'Um momento só seu, sem pressa.',
 };
 
 export const about = {
@@ -44,7 +44,6 @@ export type Ritual = {
   area: 'Facial' | 'Corporal' | 'Spa' | 'Facial e corporal';
   text: string;
   book: string; // texto da mensagem do WhatsApp
-  photo?: string;
   anchor?: string;
 };
 
@@ -52,11 +51,11 @@ export const rituals: Ritual[] = [
   { name: `Drenagem linfática`, area: 'Corporal', text: `Feita com o Método ${business.name}, desenvolvido por ${first} ao longo da carreira. A frequência é indicada na avaliação.`, book: `Drenagem linfática (Método ${business.name})` },
   { name: 'Limpeza de pele', area: 'Facial', text: 'Higienização, extração e cuidado com a pele, no ritmo que ela pede.', book: 'Limpeza de pele' },
   { name: 'Spa facial', area: 'Spa', text: 'Um cuidado facial em clima de spa, para a pele e para a mente descansarem.', book: 'Spa facial' },
-  { name: 'Day Spa', area: 'Spa', text: 'Uma pausa inteira: luz baixa, toalhas enroladas com fita e uma bandeja preparada com carinho.', book: 'Day Spa', photo: photos.dayspa, anchor: '#dayspa' },
+  { name: 'Day Spa', area: 'Spa', text: 'Uma pausa inteira: luz baixa, toalhas enroladas com fita e uma bandeja preparada com carinho.', book: 'Day Spa', anchor: '#dayspa' },
   { name: 'Spa dos pés e reflexologia podal', area: 'Spa', text: 'Escalda-pés e reflexologia podal, para desacelerar a partir dos pés.', book: 'Spa dos pés e reflexologia podal' },
   { name: 'Massagem relaxante', area: 'Corporal', text: 'Para soltar a tensão do dia a dia e sair mais leve.', book: 'Massagem relaxante' },
   { name: 'Projeto Pele de Porcelana', area: 'Facial', text: 'Protocolo em etapas que trabalha textura, poros e luminosidade. Poucas vagas por vez.', book: 'Projeto Pele de Porcelana', anchor: '#porcelana' },
-  { name: 'Harmonização facial e corporal', area: 'Facial e corporal', text: 'Preenchimento labial e injetáveis com foco na naturalidade, sempre depois de uma avaliação individual.', book: 'Harmonização (avaliação)', photo: photos.labios },
+  { name: 'Harmonização facial e corporal', area: 'Facial e corporal', text: 'Preenchimento labial e injetáveis com foco na naturalidade, sempre depois de uma avaliação individual.', book: 'Harmonização (avaliação)' },
 ];
 
 export const porcelain = {

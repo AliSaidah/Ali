@@ -58,10 +58,9 @@ export function Rituals() {
       </div>
       <ol className="wrap carta">
         {rituals.map((r, i) => (
-          <li key={r.name} className={`carta-item ${r.photo ? 'has-photo' : ''}`} data-carta>
+          <li key={r.name} className="carta-item" data-carta>
             <span className="carta-line" aria-hidden="true" />
             <span className="carta-num" aria-hidden="true">{ROMAN[i]}</span>
-            {r.photo && <span className="carta-thumb" aria-hidden="true"><img src={r.photo} alt="" loading="lazy" /></span>}
             <div className="carta-name">
               <h3>{r.name}</h3>
               <span className="carta-area">{r.area}</span>
@@ -134,8 +133,7 @@ export function DaySpa() {
       <div className="candle" aria-hidden="true"><span /></div>
       <div className="wrap dayspa-grid">
         <div className="dayspa-photos">
-          <Mirror src={photos.dayspa} alt="Bandeja do Day Spa com taças, toalhas e petiscos" position="58% 50%" className="mirror--dark dayspa-main" />
-          <Mirror src={photos.dayspaSala} alt="Sala de atendimento à meia-luz, com abajur aceso e maca" position="60% 40%" className="mirror--dark dayspa-inset" />
+          <Mirror src={photos.spaVelas} alt="Duas velas acesas sobre bancada de mármore" position="50% 50%" className="mirror--dark dayspa-main" />
         </div>
         <div className="dayspa-copy">
           <p className="eyebrow eyebrow--light" data-rise>{dayspa.kicker}</p>

@@ -292,14 +292,6 @@ html:not(.is-ready):not(.no-motion) [data-hero-script] { visibility: hidden; }
   transition: background-color 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease);
 }
 .carta-book:hover { background: var(--tabaco); color: var(--porcelana); border-color: var(--tabaco); }
-.carta-thumb {
-  position: absolute !important; left: 64px; top: 50%; width: 92px; aspect-ratio: 4 / 5; margin-top: -58px;
-  border-radius: 50%; overflow: hidden; border: 2px solid var(--ouro-claro); box-shadow: 0 18px 30px -16px rgba(80, 52, 18, 0.5);
-  transform: scale(0.4) rotate(-12deg); opacity: 0; transition: transform 0.7s var(--ease), opacity 0.5s var(--ease); pointer-events: none;
-  z-index: 2 !important;
-}
-.carta-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.carta-item:hover .carta-thumb { transform: scale(1) rotate(-6deg); opacity: 1; }
 
 /* ───────── Pele de Porcelana ───────── */
 .porcelain { position: relative; padding: var(--sec) 0; overflow: hidden; background: linear-gradient(180deg, #FDFBF8, #F4EEE5); }
@@ -349,9 +341,8 @@ html:not(.is-ready):not(.no-motion) [data-hero-script] { visibility: hidden; }
   80% { opacity: 0.82; transform: scale(0.99); }
 }
 .dayspa-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
-.dayspa-photos { position: relative; padding: 0 10% 12% 0; }
+.dayspa-photos { position: relative; }
 .dayspa-main { width: 100%; max-width: 480px; }
-.dayspa-inset { position: absolute !important; width: 42%; max-width: 220px; right: 0; bottom: 0; }
 .dayspa-text { margin-top: 30px; max-width: 30em; font-size: 17px; }
 .dayspa-list { margin: 32px 0 40px; display: grid; gap: 2px; }
 .dayspa-list li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(228, 201, 133, 0.2); font-family: var(--f-display); font-size: clamp(20px, 1.8vw, 26px); color: var(--porcelana); }
@@ -500,7 +491,6 @@ html:not(.is-ready):not(.no-motion) [data-hero-script] { visibility: hidden; }
   .carta-item { grid-template-columns: 70px 1fr auto; }
   .carta-text { grid-column: 2 / 4; grid-row: 2; }
   .carta-actions { grid-column: 3; grid-row: 1; }
-  .carta-thumb { left: 30px; }
   .faq-grid, .about-grid { grid-template-columns: 1fr; }
   .about-side { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; align-items: center; }
   .about-side .medal { grid-row: span 4; margin: 0; width: 130px; }
@@ -527,8 +517,6 @@ html:not(.is-ready):not(.no-motion) [data-hero-script] { visibility: hidden; }
   .carta-name { grid-row: 1; }
   .carta-text { grid-row: 2; margin-top: 6px; }
   .carta-actions { grid-row: 3; margin-top: 12px; }
-  .carta-item.has-photo { padding-right: 84px; }
-  .carta-thumb { left: auto; right: 0; top: 30px; margin-top: 0; width: 70px; opacity: 1; transform: rotate(-5deg); }
   .carta-item::before { display: none; }
   .steps { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
   .steps li { font-size: 19px; }

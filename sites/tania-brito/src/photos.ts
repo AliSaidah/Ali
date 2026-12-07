@@ -1,6 +1,5 @@
-// Fotos do Instagram da clínica (@taniabritodra), só para a prévia. Pedir os originais.
-import dayspa from './fotos/dayspa.jpg';
-import dayspaSala from './fotos/dayspa-sala.jpg';
-import labios from './fotos/labios.jpg';
+// Ilustração de spa feita pela 03 (provisória, até chegarem as fotos originais da clínica).
+import spa from './fotos/spa-ilustracao.jpg';
+import spaVelas from './fotos/spa-velas.jpg';
 
-export const photos = { dayspa, dayspaSala, labios };
+export const photos = { spa, spaVelas };

@@ -27,7 +27,7 @@ export function Hero() {
           </div>
         </div>
         <figure className="hero-figure" data-hero-mirror>
-          <FogMirror src={photos.dayspa} alt="Bandeja com taças, toalhas enroladas com fita e petiscos na sala de atendimento" position="62% 50%" onWiped={onWiped} />
+          <FogMirror src={photos.spa} alt="Velas acesas, toalhas enroladas com fita dourada, orquídea e tigela de porcelana com pétalas" position="50% 60%" onWiped={onWiped} />
           <figcaption className="hero-cap">
             <span className={`hero-hint ${wiped ? 'is-gone' : ''}`}><span className="hint-ring" aria-hidden="true" />Passe o dedo no espelho</span>
             <span className={`hero-capText ${wiped ? 'is-on' : ''}`}><em>Day Spa</em> {hero.mirrorCaption}</span>

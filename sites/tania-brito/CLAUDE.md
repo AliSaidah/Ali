@@ -27,7 +27,10 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 
 ## Regras e cuidados deste cliente
 - Sem preços (não achamos nenhum), sem antes e depois, sem depoimentos. O story repostado de cliente (PDF, foto 4) **não** foi usado.
-- A foto dos lábios (reel de preenchimento) aparece pequena, só no item de harmonização. Confirmar se ela quer manter.
+- Fotos do Instagram dela (bandeja do Day Spa, sala, lábios) foram **tiradas** a pedido do usuário (ficaram feias). O espelho do topo e o
+  Day Spa usam uma **ilustração de spa provisória** desenhada pela 03 (`src/fotos/spa-ilustracao.jpg`, `spa-velas.jpg`). A lista de cuidados
+  não mostra mais foto no hover. Trocar pelas fotos originais da clínica quando chegarem.
+- Para gerar foto com IA (Composio/Gemini), a carteira Composio está sem crédito (07/12/2026).
 - Textos de serviços e perguntas foram escritos a partir das legendas, sem promessa de resultado: **a Tânia precisa revisar**.
 
 ## Pendências (pedir à Tânia se ela comprar)
