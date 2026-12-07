@@ -25,6 +25,10 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
   (brilho segue o cursor), Clube da Estética (12 meses se preenchendo), vale-presente ao vivo (cartão com folha de ouro,
   inclina com o mouse, monta a mensagem do WhatsApp), perguntas, contato com mapa.
 
+## Correções de celular (07/12/2026)
+- Texto que entrava linha por linha com máscara cortava letras e travava no iPhone: agora os parágrafos sobem inteiros.
+  No toque, os títulos também só sobem (o efeito de tinta fica no computador); sem blend no vale-presente e sem vela piscando.
+
 ## Regras e cuidados deste cliente
 - Sem preços (não achamos nenhum), sem antes e depois, sem depoimentos. O story repostado de cliente (PDF, foto 4) **não** foi usado.
 - Fotos do Instagram dela (bandeja do Day Spa, sala, lábios) foram **tiradas** a pedido do usuário (ficaram feias). O espelho do topo e o

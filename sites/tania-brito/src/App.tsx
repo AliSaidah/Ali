@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { gsap, ScrollTrigger, SplitText, useGSAP, reducedMotion, startLenis, EASE } from './lib/motion';
+import { gsap, ScrollTrigger, useGSAP, reducedMotion, startLenis, EASE } from './lib/motion';
 import { Nav, PreviewBadge, FloatCta, Footer } from './components/Chrome';
 import { Hero } from './components/Hero';
 import { About, Rituals, Porcelain, DaySpa, Club, Gift, Faq, Contact } from './components/Sections';
@@ -32,20 +32,21 @@ export default function App() {
           .fromTo('.hero-facts li', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08 }, 1.4);
 
         /* Títulos "escritos": cada linha se revela da esquerda para a direita, como tinta */
+        const touch = window.matchMedia('(pointer: coarse)').matches;
         gsap.utils.toArray<HTMLElement>('[data-write]').forEach((el) => {
+          if (touch) { gsap.fromTo(el, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: EASE, clearProps: 'transform', scrollTrigger: once(el) }); return; }
           gsap.fromTo(el, { clipPath: 'inset(-10% 100% -25% 0)' },
             { clipPath: 'inset(-10% 0% -25% 0)', duration: 1.3, ease: 'power2.inOut', clearProps: 'clipPath', scrollTrigger: once(el) });
         });
         /* Palavra em escrita: entra depois, com leve rotação */
         gsap.utils.toArray<HTMLElement>('[data-ink]').forEach((el) => {
+          if (touch) { gsap.fromTo(el, { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, delay: 0.3, ease: EASE, clearProps: 'transform', scrollTrigger: once(el) }); return; }
           gsap.fromTo(el, { clipPath: 'inset(-30% 100% -50% -5%)', x: -10 },
             { clipPath: 'inset(-30% -5% -50% -5%)', x: 0, duration: 1.4, delay: 0.45, ease: 'power2.inOut', clearProps: 'clipPath,transform', scrollTrigger: once(el) });
         });
-        /* Parágrafos grandes: linha a linha sob máscara */
+        /* Parágrafos grandes: sobem inteiros (sem máscara por linha, que cortava letras no iPhone) */
         gsap.utils.toArray<HTMLElement>('[data-lines]').forEach((el) => {
-          const split = new SplitText(el, { type: 'lines', mask: 'lines', linesClass: 'ln' });
-          gsap.from(split.lines, { yPercent: 102, duration: 1.2, ease: EASE, stagger: 0.07, scrollTrigger: once(el, 'top 82%'),
-            onComplete: () => split.revert() });
+          gsap.fromTo(el, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3, ease: EASE, clearProps: 'transform', scrollTrigger: once(el, 'top 85%') });
         });
         /* Subidas suaves */
         gsap.utils.toArray<HTMLElement>('[data-rise]').forEach((el) => {

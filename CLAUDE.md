@@ -141,6 +141,10 @@ invente novos e evite o que já está no registro acima:
 - prefira animações que tocam sozinhas ao entrar na tela; seção travada com scrub só quando
   for leve, e teste no celular;
 - meça os quadros lentos com Playwright (rolagem + `requestAnimationFrame`) antes de entregar.
+- **iPhone:** não use texto revelado linha por linha com máscara (`SplitText` com `mask: 'lines'`) em parágrafos:
+  no iPhone corta acentos, descendentes e capitulares e trava a rolagem (problema na Tânia Brito). No toque
+  (`pointer: coarse`), troque revelações por `clip-path` por subida + opacidade; tire `mix-blend-mode` e
+  animações infinitas grandes. Teste no celular com a CPU 4x mais lenta (`Emulation.setCPUThrottlingRate`).
 
 Sempre respeite `prefers-reduced-motion`, funcione bem no celular (sem rolagem
 lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px ou mais.
