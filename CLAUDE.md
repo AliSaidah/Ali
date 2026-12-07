@@ -198,7 +198,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 | `03-agency` | `03-agency` | (definido na 1ª publicação) | site da agência (sem modo prévia), não publicado | — |
 | `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
 | `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
-| `bia-rodrigues` | `bia-rodrigues` | (definido na 1ª publicação) | prévia, não publicada | — |
+| `bia-rodrigues` | `bia-rodrigues` (Pages, criado pela API; upload manual do zip) | https://bia-rodrigues.pages.dev | projeto criado; zip entregue ao usuário para upload (o envio pelo wrangler falha no proxy) | — |
 
 - Quando o cliente comprar: `preview.enabled = false`, remova a meta `robots`, peça as fotos
   originais e a autorização de uso, e coloque no domínio do cliente.

@@ -11,7 +11,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 - Preços: não encontrados. **Não colocar preço** sem confirmar.
 
 ## Situação (07/12/2026)
-- Prévia pronta em `sites/bia-rodrigues/` (modo prévia, `noindex`). **Não publicada na Cloudflare** e ainda não enviada à cliente.
+- Prévia pronta (modo prévia, `noindex`). Usuário autorizou subir (07/12). Projeto `bia-rodrigues` criado na Cloudflare Pages pela API (link https://bia-rodrigues.pages.dev), mas o `wrangler pages deploy` falha no proxy (erro 8000013 no envio dos arquivos): o zip do `dist` foi entregue ao usuário para upload manual. Conferir o link no celular depois do upload. Ainda não enviada à cliente.
 - Vídeos da rolagem (desktop e celular) e prévia em HTML único com o conteúdo real enviados ao usuário
   (`npm run build:html` gera `dist-html/index.html`).
 - Selo da prévia com o WhatsApp da 03 **(17) 99788-0060** (`5517997880060`).
