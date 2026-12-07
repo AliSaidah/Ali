@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { B_PATH, B_VIEWBOX, B_STROKES, B_DOT } from '../lib/logo';
 import { gsap, useGSAP, reducedMotion, getLenis } from '../lib/motion';
-import { site, DEMO } from '../content';
+import { site } from '../content';
 
 /** Abertura: o B da logo se escreve em dourado e voa para o lugar dele no menu. */
 export function Intro({ onDone }: { onDone: () => void }) {
@@ -14,13 +14,9 @@ export function Intro({ onDone }: { onDone: () => void }) {
     getLenis()?.stop();
     const mark = el.querySelector<SVGSVGElement>('.intro-b')!;
     const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
-    if (!DEMO) {
-      tl.fromTo('.intro-s1', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.95 })
+    tl.fromTo('.intro-s1', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.95 })
         .fromTo('.intro-s2', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.05 }, '-=0.12')
-        .fromTo('.intro-dot', { attr: { r: 0 } }, { attr: { r: B_DOT.r + 14 }, duration: 0.3, ease: 'back.out(3)' }, '-=0.1');
-    } else {
-      tl.fromTo(mark, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1.2 });
-    }
+      .fromTo('.intro-dot', { attr: { r: 0 } }, { attr: { r: B_DOT.r + 14 }, duration: 0.3, ease: 'back.out(3)' }, '-=0.1');
     tl.fromTo('.intro-word span', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.025, ease: 'power2.out' }, '-=0.35')
       .add(() => {
         // FLIP: leva o B até o monograma do menu.
@@ -45,9 +41,6 @@ export function Intro({ onDone }: { onDone: () => void }) {
   return (
     <div ref={root} className="intro" aria-hidden="true">
       <div className="intro-inner">
-        {DEMO ? (
-          <svg className="intro-b" viewBox="0 0 100 120"><text x="50" y="92" textAnchor="middle" fontFamily="Instrument Serif" fontStyle="italic" fontSize="110" fill="url(#ig)">A</text><defs><Gold /></defs></svg>
-        ) : (
           <svg className="intro-b" viewBox={B_VIEWBOX}>
             <defs>
               <Gold />
@@ -61,7 +54,6 @@ export function Intro({ onDone }: { onDone: () => void }) {
             </defs>
             <path d={B_PATH} fill="url(#ig)" fillRule="evenodd" mask="url(#intro-mask)" />
           </svg>
-        )}
         <p className="intro-word">{site.name.split('').map((c, i) => <span key={i}>{c === ' ' ? ' ' : c}</span>)}</p>
       </div>
     </div>

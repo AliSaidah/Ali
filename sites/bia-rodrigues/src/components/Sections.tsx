@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  site, B, DEMO, photos, hours, quote, bookHref, askHref, address, mapsHref, mapsEmbed,
+  site, B, photos, hours, quote, bookHref, askHref, address, mapsHref, mapsEmbed,
   projectSteps, contourAims, concerns, treatments, summerLines, faq,
 } from '../content';
 import { gsap, SplitText, useGSAP, reducedMotion, scrollToTarget } from '../lib/motion';
 import { Arrow, Eyebrow, Monogram, Logo } from './Brand';
 
-/* Foto (ou, no modo demo, um painel abstrato sem pessoa). */
 function Photo({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
-  if (!src) return <div className={`photo-fake ${className}`} role="img" aria-label="Espaço para foto" />;
   return <img className={className} src={src} alt={alt} decoding="async" />;
 }
 
@@ -32,7 +30,7 @@ export function Hero({ ready }: { ready: boolean }) {
     const split = SplitText.create('.hero-title', { type: 'words', mask: 'words' });
     const t = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
     t.fromTo('.hero-photo .unfold-in', { yPercent: 101 }, { yPercent: 0, duration: 1.5, ease: 'expo.inOut' }, 0)
-      .fromTo('.hero-photo img, .hero-photo .photo-fake', { yPercent: -60, scale: 1.18 }, { yPercent: 0, scale: 1, duration: 1.5, ease: 'expo.inOut' }, 0)
+      .fromTo('.hero-photo img', { yPercent: -60, scale: 1.18 }, { yPercent: 0, scale: 1, duration: 1.5, ease: 'expo.inOut' }, 0)
       .fromTo(split.words, { yPercent: 115 }, { yPercent: 0, duration: 1.2, stagger: 0.07 }, 0.25)
       .fromTo('.hc-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.1, ease: 'power2.inOut' }, 0.7)
       .fromTo('.hc-dot', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.6, ease: 'back.out(3)', stagger: 0.5 }, 1.1)
@@ -343,11 +341,7 @@ export function Contact() {
           </div>
         </div>
         <div className="wall-map" data-reveal>
-          {mapsEmbed ? (
-            <iframe title={`Mapa: ${site.name}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-          ) : (
-            <div className="map-fake">Mapa da clínica</div>
-          )}
+          <iframe title={`Mapa: ${site.name}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </div>
     </section>
@@ -385,7 +379,7 @@ export function Footer() {
         <ul>{site.instagram.map((s) => <li key={s.handle}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.handle}</a></li>)}</ul>
       </div>
       <div className="wrap footer-base">
-        <span>© {new Date().getFullYear()} {site.name}{DEMO ? ' · demonstração com dados fictícios' : ''}</span>
+        <span>© {new Date().getFullYear()} {site.name}</span>
         <span>Os resultados variam de pessoa para pessoa.</span>
       </div>
     </footer>

@@ -1,14 +1,7 @@
 import { B_PATH, B_VIEWBOX } from '../lib/logo';
-import { site, DEMO } from '../content';
+import { site } from '../content';
 
 export function Monogram({ className = '' }: { className?: string }) {
-  if (DEMO) {
-    return (
-      <svg className={`mono ${className}`} viewBox="0 0 100 120" aria-hidden="true">
-        <text x="50" y="92" textAnchor="middle" fontFamily="Instrument Serif" fontStyle="italic" fontSize="110" fill="currentColor">A</text>
-      </svg>
-    );
-  }
   return (
     <svg className={`mono ${className}`} viewBox={B_VIEWBOX} aria-hidden="true">
       <path d={B_PATH} fill="currentColor" fillRule="evenodd" />

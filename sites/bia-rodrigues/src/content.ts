@@ -5,10 +5,7 @@ import retratoReal from './fotos/beatriz-retrato.webp';
 import clinicaReal from './fotos/beatriz-clinica.webp';
 import veraoReal from './fotos/projeto-verao.webp';
 
-// Build de demonstração (npm run build:demo): nome, contatos e fotos fictícios, para o link público.
-export const DEMO = import.meta.env.MODE === 'demo';
-
-const real = {
+export const site = {
   name: 'Clínica Estética BR',
   owner: 'Beatriz Rodrigues',
   nick: 'Bia',
@@ -24,33 +21,9 @@ const real = {
     { handle: '@clinicaesteticabr', url: 'https://instagram.com/clinicaesteticabr' },
   ],
 };
+export const B = 'BR'; // sufixo dos protocolos próprios
 
-const demo: typeof real = {
-  name: 'Clínica Estética Aurora',
-  owner: 'Helena Duarte',
-  nick: 'Helena',
-  role: 'Esteticista',
-  registry: '',
-  city: 'Cidade Exemplo',
-  uf: 'SP',
-  street: 'Rua das Flores, 100',
-  whatsapp: '',
-  phone: '(00) 00000-0000',
-  instagram: [
-    { handle: '@clinicaaurora', url: '#' },
-    { handle: '@helenaduarte.estetica', url: '#' },
-  ],
-};
-
-export const site = DEMO ? demo : real;
-export const B = DEMO ? 'Aurora' : 'BR'; // sufixo dos protocolos próprios
-
-export const photos = {
-  // No modo demo as fotos são trocadas por painéis abstratos (sem pessoa real).
-  portrait: DEMO ? '' : retratoReal,
-  clinic: DEMO ? '' : clinicaReal,
-  summer: DEMO ? '' : veraoReal,
-};
+export const photos = { portrait: retratoReal, clinic: clinicaReal, summer: veraoReal };
 
 export const hours = [
   { days: 'Segunda a sexta', time: '8h às 18h' },
@@ -59,14 +32,13 @@ export const hours = [
 
 export const quote = 'Cada corpo tem sua história, seus detalhes e sua beleza.';
 
-export const wa = (text: string) =>
-  site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : '#contato';
+export const wa = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 export const bookHref = wa(`Olá, ${site.nick}! Vi o site da ${site.name} e quero agendar uma avaliação.`);
 export const askHref = (what: string) => wa(`Olá, ${site.nick}! Vi o site da ${site.name} e quero saber mais sobre ${what}.`);
 
 export const address = `${site.street}, ${site.city} — ${site.uf}`;
-export const mapsHref = DEMO ? '#contato' : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.street}, ${site.city}, ${site.uf}`)}`;
-export const mapsEmbed = DEMO ? '' : `https://www.google.com/maps?q=${encodeURIComponent(`${site.street}, ${site.city}, ${site.uf}`)}&output=embed`;
+export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.street}, ${site.city}, ${site.uf}`)}`;
+export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(`${site.street}, ${site.city}, ${site.uf}`)}&output=embed`;
 
 // Projeto BR 2.1: etapas na ordem em que a clínica descreve.
 export const projectSteps = [
@@ -107,4 +79,4 @@ export const faq = [
   { q: 'Onde fica a clínica e qual o horário?', a: `${address}. ${hours.map((h) => `${h.days}, ${h.time}`).join('; ')}.` },
 ];
 
-export const preview = { enabled: true, agency: '03 Agency', whatsapp: DEMO ? '' : '5511932114092' };
+export const preview = { enabled: true, agency: '03 Agency', whatsapp: '5517997880060' };

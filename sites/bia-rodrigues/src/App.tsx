@@ -25,7 +25,13 @@ export default function App() {
       const s = SplitText.create(el, { type: 'words', mask: 'words' });
       gsap.fromTo(s.words, { yPercent: 115 }, { yPercent: 0, duration: 1.15, ease: 'expo.out', stagger: 0.06, scrollTrigger: once(el) });
     });
+    // No toque (iPhone) nada de máscara por linha: corta acentos e trava a rolagem.
+    const touch = window.matchMedia('(pointer: coarse)').matches;
     gsap.utils.toArray<HTMLElement>('[data-lines]').forEach((el) => {
+      if (touch) {
+        gsap.fromTo(el, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: once(el, 'top 85%') });
+        return;
+      }
       const s = SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) =>
         gsap.fromTo(self.lines, { yPercent: 105 }, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.09, scrollTrigger: once(el, 'top 80%') }) });
       void s;
@@ -37,7 +43,7 @@ export default function App() {
     gsap.utils.toArray<HTMLElement>('[data-unfold]').forEach((el) => {
       const st = once(el, 'top 82%');
       gsap.fromTo(el.querySelector('.unfold-in'), { yPercent: 101 }, { yPercent: 0, duration: 1.5, ease: 'expo.inOut', scrollTrigger: st });
-      gsap.fromTo(el.querySelector('img, .photo-fake'), { yPercent: -60, scale: 1.18 }, { yPercent: 0, scale: 1, duration: 1.5, ease: 'expo.inOut', scrollTrigger: st });
+      gsap.fromTo(el.querySelector('img'), { yPercent: -60, scale: 1.18 }, { yPercent: 0, scale: 1, duration: 1.5, ease: 'expo.inOut', scrollTrigger: st });
     });
     gsap.utils.toArray<SVGPathElement>('.eyebrow path').forEach((p) => {
       gsap.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut', scrollTrigger: once(p) });
