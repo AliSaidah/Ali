@@ -13,7 +13,7 @@ const first = business.name.split(' ')[0];
 export const preview = {
   enabled: true,
   agency: '03 Agency',
-  whatsapp: '5511932114092',
+  whatsapp: '5517997880060',
 };
 
 export const bookHref = wa(`Olá, ${first}! Vi o site e gostaria de agendar uma avaliação.`);
