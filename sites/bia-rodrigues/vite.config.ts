@@ -16,9 +16,10 @@ const demoHead: Plugin = {
 };
 
 // `--mode demo`: arquivo único com dados fictícios (para o link de demonstração).
+// `--mode arquivo`: arquivo único com os dados reais (para mandar o HTML direto).
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), ...(mode === 'demo' ? [demoHead, viteSingleFile()] : [])],
-  build: mode === 'demo' ? { outDir: 'dist-demo', assetsInlineLimit: 100_000_000 } : {},
+  plugins: [react(), ...(mode === 'demo' ? [demoHead] : []), ...(mode === 'demo' || mode === 'arquivo' ? [viteSingleFile()] : [])],
+  build: mode === 'demo' || mode === 'arquivo' ? { outDir: `dist-${mode}`, assetsInlineLimit: 100_000_000 } : {},
   server: { allowedHosts: true },
   preview: { allowedHosts: true },
 }));

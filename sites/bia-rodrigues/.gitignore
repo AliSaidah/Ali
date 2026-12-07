@@ -3,3 +3,4 @@ dist
 tsconfig.tsbuildinfo
 .wrangler
 dist-demo
+dist-arquivo
