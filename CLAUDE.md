@@ -198,7 +198,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 | `03-agency` | `03-agency` | (definido na 1ª publicação) | site da agência (sem modo prévia), não publicado | — |
 | `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
 | `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
-| `tania-brito` | `tania-brito` (Pages, upload manual do zip) | (anotar o link real depois do upload; esperado https://tania-brito.pages.dev) | zip da prévia entregue ao usuário para subir e enviar à Tânia | 2026-12-07 (zip) |
+| `tania-brito` | `tania-brito-previa` (Pages, upload manual do zip) | https://tania-brito-previa.pages.dev | prévia publicada pelo usuário; selo com o WhatsApp da 03 (17) 99788-0060 | 2026-12-07 |
 
 - Quando o cliente comprar: `preview.enabled = false`, remova a meta `robots`, peça as fotos
   originais e a autorização de uso, e coloque no domínio do cliente.

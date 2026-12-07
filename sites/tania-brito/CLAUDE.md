@@ -12,7 +12,8 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 
 ## Situação (07/12/2026)
 - Prévia pronta em modo prévia (noindex, selo "Quero este site"). **Zip entregue ao usuário em 07/12/2026** para subir na Cloudflare Pages
-  (upload manual, projeto `tania-brito`) e mandar o link para a Tânia. Confirmar o link real e se ela respondeu.
+  (upload manual). Projeto na Cloudflare: **`tania-brito-previa`**, link **https://tania-brito-previa.pages.dev**
+  (publicado pelo usuário em 07/12/2026, versão com o WhatsApp da 03 (17) 99788-0060). Confirmar se a Tânia respondeu.
 - Prévia em HTML de arquivo único com o conteúdo real: `npm run build:html` gera `dist-html/index.html` (enviado ao usuário).
 - Vídeos da rolagem (desktop e celular) enviados; o usuário usa no Instagram.
 - A versão fictícia (demo como Artifact) foi descartada a pedido do usuário.
