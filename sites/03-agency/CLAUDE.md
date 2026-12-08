@@ -31,3 +31,11 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 - Lighthouse celular em 06/12: SEO 100, boas práticas 100, acessibilidade 96 (contraste do avatar "CA" no antes e depois), desempenho 64–70 neste ambiente (TBT ~1,5 s). Oferecido corrigir contraste e deixar mais leve; aguardando o usuário.
 - **v10 aprovada em 06/12** (várias páginas + botões de vidro); zip gerado em `entregas/03-agency-cloudflare.zip` (59 arquivos, pastas por página). **No ar desde 06/12 (16h09 UTC)**, conferido: todas as páginas 200, 404 certo, `/contato` → `/contato/` (308), sitemap 17 endereços, CSS novo com o vidro, sem rolagem lateral no iPhone 13. O único erro no console é o beacon do Cloudflare Web Analytics, bloqueado só pelo proxy deste ambiente. 07/12: sitemap reenviado no Search Console e indexação pedida pelo usuário (páginas principais). Falta: Bing (reenviar sitemap + enviar URLs) e Perfil da Empresa no Google (empresa de área de atendimento, sem endereço; texto da descrição passado ao usuário em 07/12); quando o perfil sair, pôr o link dele no `sameAs` do JSON-LD.
 - Decidir se mantém as frases "antes de qualquer pagamento" e "sem compromisso" e o selo "Aceitando novos projetos".
+
+## Reels "Como funciona" (08/12, em andamento)
+- Pedido: Reels 1080x1920, 30 fps, 20–25 s, sem música, salvo em `videos/03-como-funciona-sites-reais.mp4`. Feito em partes, com o OK do usuário e notificação ao fim de cada parte.
+- Sites reais de prévia **não aparecem com o nome verdadeiro**: cópias em `videos/copias/` (fora do git), com nome, fotos (banco Unsplash), monograma, telefone e endereço trocados. Os originais em `sites/` não foram mexidos.
+  - tania-brito → **Lívia Moraes** (Estética & Spa); bia-rodrigues → **Helena Duarte**; nayara-camargo → **Marina Lacerda** (Clínica Essência); eliane-borges → **Renata Alves**; carolina-baron → **Sofia Navarro**.
+  - Telefone fictício (17) 99000-0000; endereço "Rua das Acácias, 120 · Jardim Europa"; selo de prévia com o WhatsApp da 03 mantido.
+- Cenas combinadas: 3 (prévia grátis) = Lívia, computador, topo; 4 (ajustes) = Marina, computador, cuidados → método; 5 (no ar) = Renata, celular, topo; 6 (sites que a gente cria) = Helena, Marina, Renata, Sofia e Lívia.
+- Gravações: Playwright + screencast do Chrome (JPEG 92, ~55 fps) → MP4 30 fps; scripts no scratchpad da conversa (`reel/rec.js`).
