@@ -1,0 +1,19 @@
+# Prévia: enquanto o site estiver em modo prévia, a meta robots do index.html pede para não indexar.
+User-agent: *
+Allow: /
+
+# Robôs de IA liberados (para aparecer em respostas de ChatGPT, Claude, Perplexity e Gemini)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
