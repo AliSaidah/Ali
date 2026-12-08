@@ -126,6 +126,7 @@ Ao terminar, acrescente uma linha ao registro.
 | `03-agency` | site da própria agência: "Você vê o seu site pronto. Depois decide."; página de conversão, seguindo o logo (preto, traço geométrico arredondado, ponto roxo). Base escura como a Carolina, mas sem nada de serifa ou champagne | Oxanium (mesmas formas do logo) + Geist; Fraunces só nos mini-sites conceito | fundo único grafite arroxeado (#0D0B13) com brilhos roxos suaves, sem faixas alternando; roxo do ponto do logo (#7C5CFF) só nos detalhes | sem tela de abertura: o título do topo se monta (blocos de rascunho viram texto) e a marca 03 do logo, vetorizada, se monta ao fundo, tom sobre tom | várias páginas desde 06/12 (serviço, 4 tipos de clínica, como funciona, exemplo, perguntas, blog com 6 artigos, contato), com topo interno no mesmo gesto de rascunho, linhas-link que se enchem de roxo e abas com o endereço de cada página; home = página de venda: topo com resultado + promessas, seção da dor, **antes e depois da presença online** (controle deslizante link da bio × site), garantia em faixa roxa; ponto roxo do logo como ponto final dos títulos (aparece por último); simulador apresentado como **demonstração do conceito** (selo "Demonstração", texto deixando claro que o site real é feito pela 03; o usuário não quer que pareça um construtor de sites): o visitante digita o nome da clínica e vê um mini-site em 03 estilos de clínica (Noir, Linho, Rosé), com o **"Como funciona" em 3 passos na própria telinha** (prévia pronta com o nome → anotações de ajuste → site no ar com cadeado, domínio e resultado do Google; avançam sozinhos) e o WhatsApp leva o nome; página pré-renderizada com JSON-LD (ProfessionalService, HowTo, FAQ), llms.txt e robots.txt liberando robôs de IA; botões em vidro líquido claro (pílula, reflexo, brilho seguindo o mouse; sem desfoque nos fixos); passos com dígitos rolando (dígito em roxo); grade de cuidados que se enche de roxo no hover; perguntas em acordeão |
 | `crosta-paes` | teste fictício: padaria artesanal em São José do Rio Preto, "Pão que leva tempo."; site de várias páginas (início, cardápio, assinaturas e encomendas, blog com 11 posts, sobre, contato) pré-renderizado para SEO | Young Serif + Instrument Sans | terracota da casca, creme de farinha, verde de alecrim, carvão no rodapé | sem tela de abertura; cortina de farinha entre páginas | foto do topo se abre como o corte na casca do pão; aviso ao vivo da "próxima fornada" (fuso de Brasília); cardápio com abas fixas, foto fixa ao lado e preços com pontilhado; formulário de encomenda que monta a mensagem do WhatsApp; barra de leitura nos posts |
 | `santo-santo-santo` | revamp/vitrine da loja de presentes religiosos (loja real na Nuvemshop; os botões levam aos produtos e categorias de lá). "Santo, Santo, Santo." e o lacre do logo | Cormorant (com itálico) + Albert Sans | vinho profundo, dourado do lacre (#F6A830), vinho da rosácea (#9B3134), pergaminho, blush nas coleções | sem tela de abertura: o lacre do logo (vetorizado) carimba a foto do topo, com onda dourada, e a rosácea gira devagar | fotos recortadas no formato do lacre (topo e coleções, levemente inclinadas); prateleira de mais vendidos com rolagem lateral e setas; Natal com luzinhas piscando; missão em texto que acende com a rolagem; parcelas na mesma regra da loja |
+| `eliane-borges` | "O espelho": clínica de estética em Rio Preto, slogan "Sinta sua autoestima lá em cima."; página única clara, rosada e editorial | Instrument Serif (com itálico) + Jost | pó de arroz, nude, rose gold em gradiente, ameixa escura no texto e no fechamento | sem tela de abertura: o espelho oval do topo começa embaçado, o "eb" do logo é escrito no vapor e uma mão limpa, revelando a Eliane | espelho oval com névoa em canvas que o mouse limpa, entre "auto" e "estima"; "lá em cima." sobe letra por letra e segue subindo na rolagem; palavra grande dos cuidados que troca com reflexo de vidro, fixa ao lado da lista; fotos que entram de um oval para o retângulo; moldura fina deslocada nas fotos da equipe |
 
 ## Repertório de movimento
 
@@ -166,14 +167,19 @@ lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px
 - Rode `npx tsc -b` e `npx vite build`. Tire screenshots no desktop (1440px) e no
   celular (iPhone 13) e corrija o que estiver quebrado.
 - O usuário não consegue abrir o localhost da nuvem. Para ele ver o site:
-  1. **Vídeo:** grave a rolagem com Playwright (`recordVideo`), converta para MP4 e
+  1. **Arquivo de prévia (sempre):** em toda entrega e a cada alteração, gere um HTML único com
+     `npm run build:file` (`vite build --mode file` com `vite-plugin-singlefile@2.0.3`: fotos e fontes
+     embutidas, abre com duplo clique, sem servidor) e envie ao usuário com `SendUserFile` como
+     `<cliente>-previa.html`. Confira antes abrindo via `file://` no Playwright (sem erros, fotos e fontes
+     carregadas). É um arquivo só para o usuário, não é publicação; pode ter os dados reais do cliente.
+  2. **Vídeo:** grave a rolagem com Playwright (`recordVideo`), converta para MP4 e
      envie. Isso mostra as animações.
-  2. **Link de demonstração:** gere um build de arquivo único (`vite-plugin-singlefile`)
+  3. **Link de demonstração:** gere um build de arquivo único (`vite-plugin-singlefile`)
      com **nome, contatos e fotos fictícios** e publique como Artifact. Não publique
      link com nome, fotos ou contatos de uma pessoa ou empresa real. No build de arquivo
      único, importe as imagens no código (`import foto from './foto.jpg'`), porque
      caminhos de `public/` não são embutidos.
-  3. A versão real fica em `sites/<cliente>/`. Para rodar localmente:
+  4. A versão real fica em `sites/<cliente>/`. Para rodar localmente:
      `npm install` e depois `npm run dev`, abrindo http://localhost:5173.
 ## Fluxo de venda (prévia de proposta)
 
@@ -219,6 +225,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 | `03-agency` | `03agency` (Pages; criado pelo usuário) | https://03agency.com.br (também www e https://03agency.pages.dev) | v10 no ar (várias páginas + botões de vidro; upload manual do zip), conferida em 06/12: 17 páginas 200, 404 certo, sitemap com 17 endereços, cache dos assets; domínio ativo desde 05/12; Search Console (TXT) e Bing na conta pessoal | 2026-12-06 |
 | `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
 | `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
+| `eliane-borges` | — | — | **arquivado** (06/12): a clínica já tem site; prévia não enviada nem publicada | — |
 
 - Quando o cliente comprar: `preview.enabled = false`, remova a meta `robots`, peça as fotos
   originais e a autorização de uso, e coloque no domínio do cliente.
