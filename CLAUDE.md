@@ -10,6 +10,12 @@ O usuário abre **uma conversa separada para cada cliente**. A memória de cada 
 do cliente; ao terminar, atualize-o. Esta conversa principal cuida da 03 Agency e do dashboard.
 Para um cliente novo, crie `sites/<cliente>/CLAUDE.md` no mesmo formato dos outros.
 
+**Tudo no mesmo lugar (git):** cada conversa trabalha num ramo próprio, e um ramo não enxerga os outros.
+Em 08/12, os ramos das prévias (Tânia, Bia, Nayara, Eliane) estavam soltos e as conversas não se viam.
+Por isso, ao terminar o trabalho de um cliente, **junte o ramo da conversa no `main`** (com o OK do usuário),
+para a próxima conversa já começar com todos os sites e com a memória principal atualizada. No `CLAUDE.md`
+principal, só acrescente ou edite a linha do seu cliente nas tabelas; não apague linhas de outros sites.
+
 ## Nicho da agência: clínicas de estética
 
 A 03 Agency foca em **clínicas de estética** (estética facial e corporal, harmonização, dermatologia
@@ -127,6 +133,9 @@ Ao terminar, acrescente uma linha ao registro.
 | `crosta-paes` | teste fictício: padaria artesanal em São José do Rio Preto, "Pão que leva tempo."; site de várias páginas (início, cardápio, assinaturas e encomendas, blog com 11 posts, sobre, contato) pré-renderizado para SEO | Young Serif + Instrument Sans | terracota da casca, creme de farinha, verde de alecrim, carvão no rodapé | sem tela de abertura; cortina de farinha entre páginas | foto do topo se abre como o corte na casca do pão; aviso ao vivo da "próxima fornada" (fuso de Brasília); cardápio com abas fixas, foto fixa ao lado e preços com pontilhado; formulário de encomenda que monta a mensagem do WhatsApp; barra de leitura nos posts |
 | `santo-santo-santo` | revamp/vitrine da loja de presentes religiosos (loja real na Nuvemshop; os botões levam aos produtos e categorias de lá). "Santo, Santo, Santo." e o lacre do logo | Cormorant (com itálico) + Albert Sans | vinho profundo, dourado do lacre (#F6A830), vinho da rosácea (#9B3134), pergaminho, blush nas coleções | sem tela de abertura: o lacre do logo (vetorizado) carimba a foto do topo, com onda dourada, e a rosácea gira devagar | fotos recortadas no formato do lacre (topo e coleções, levemente inclinadas); prateleira de mais vendidos com rolagem lateral e setas; Natal com luzinhas piscando; missão em texto que acende com a rolagem; parcelas na mesma regra da loja |
 | `eliane-borges` | "O espelho": clínica de estética em Rio Preto, slogan "Sinta sua autoestima lá em cima."; página única clara, rosada e editorial | Instrument Serif (com itálico) + Jost | pó de arroz, nude, rose gold em gradiente, ameixa escura no texto e no fechamento | sem tela de abertura: o espelho oval do topo começa embaçado, o "eb" do logo é escrito no vapor e uma mão limpa, revelando a Eliane | espelho oval com névoa em canvas que o mouse limpa, entre "auto" e "estima"; "lá em cima." sobe letra por letra e segue subindo na rolagem; palavra grande dos cuidados que troca com reflexo de vidro, fixa ao lado da lista; fotos que entram de um oval para o retângulo; moldura fina deslocada nas fotos da equipe |
+| `tania-brito` | "Espelho de porcelana e ouro": estética facial e corporal + spa da "Dra. da Beleza"; claro, seguindo o dourado e creme da marca | Gilda Display + Pinyon Script (assinatura) + Jost | porcelana, ouro metálico, creme; tabaco escuro no Day Spa e no rodapé; brilho âmbar de vela | sem tela de abertura: o monograma "tb" da logo, vetorizado, se escreve em ouro e o título sobe pela máscara | espelho oval com vapor de spa que o visitante desembaça com o cursor/dedo (canvas; limpa sozinho em zigue-zague); fotos em espelhos ovais de moldura dourada; títulos com palavra em escrita sobreposta e revelados como tinta; carta de cuidados em algarismos romanos; cinco "vagas" de porcelana; seção escura com luz de vela seguindo o cursor; ano de 12 meses se preenchendo (clube); vale-presente ao vivo com folha de ouro que inclina com o mouse e monta a mensagem do WhatsApp |
+| `bia-rodrigues` | "Contorno sob medida": clínica de contorno corporal da esteticista Beatriz Rodrigues; claro, rosé, seguindo a marca (dourado/preto/rosa) | Instrument Serif (com itálico) + Jost | rosé claro, preto café, dourado metálico; seção rosa (Projeto Verão) e contato em "parede dourada" | o monograma B do logo se escreve em dourado (máscara no traço) e voa até o menu | linha dourada desenha o contorno (ombro, cintura, quadril) ao lado do retrato, com marcações e linha tracejada de molde, e depois a cintura se define; etapas do protocolo sobre uma onda dourada que se desenha; tratamentos com linha tracejada que se estende; fotos que sobem como tecido; legendas do Projeto Verão que "deslizam" com barra de tempo; brilho que passa uma vez na parede dourada; perguntas todas abertas em duas colunas |
+| `nayara-camargo` | "O fio dourado": o monograma NC bordado no jaleco da Dra. Nayara (biomédica esteta, Rio Preto) vira linha de pontos; claro, feminino, editorial | Instrument Serif (com itálico) + Jost | pérola, rosa claro do jaleco, dourado (#A67C45), cacau rosado no texto; método em cacau escuro | sem tela de abertura: os quatro lados da moldura bordada se costuram em volta do retrato e a pergunta dela ("quando foi a última vez que você se escolheu?") sobe palavra por palavra, com costura dourada sob "escolheu" | moldura de pontos que se costura; agulha que atravessa a linha do método e acende as 3 etapas; nome "Nayara" bordado em pontos (revelado da esquerda para a direita); lista de cuidados com divisórias de pontos e WhatsApp com o nome do procedimento; página de revista com a pergunta sobre a foto; perguntas em formato de entrevista (abertas, sem acordeão); cartão de endereço desenhado com o monograma como alfinete |
 
 ## Repertório de movimento
 
@@ -154,6 +163,10 @@ invente novos e evite o que já está no registro acima:
 - prefira animações que tocam sozinhas ao entrar na tela; seção travada com scrub só quando
   for leve, e teste no celular;
 - meça os quadros lentos com Playwright (rolagem + `requestAnimationFrame`) antes de entregar.
+- **iPhone:** não use texto revelado linha por linha com máscara (`SplitText` com `mask: 'lines'`) em parágrafos:
+  no iPhone corta acentos, descendentes e capitulares e trava a rolagem (problema na Tânia Brito). No toque
+  (`pointer: coarse`), troque revelações por `clip-path` por subida + opacidade; tire `mix-blend-mode` e
+  animações infinitas grandes. Teste no celular com a CPU 4x mais lenta (`Emulation.setCPUThrottlingRate`).
 
 Sempre respeite `prefers-reduced-motion`, funcione bem no celular (sem rolagem
 lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px ou mais.
@@ -167,19 +180,17 @@ lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px
 - Rode `npx tsc -b` e `npx vite build`. Tire screenshots no desktop (1440px) e no
   celular (iPhone 13) e corrija o que estiver quebrado.
 - O usuário não consegue abrir o localhost da nuvem. Para ele ver o site:
-  1. **Arquivo de prévia (sempre):** em toda entrega e a cada alteração, gere um HTML único com
-     `npm run build:file` (`vite build --mode file` com `vite-plugin-singlefile@2.0.3`: fotos e fontes
-     embutidas, abre com duplo clique, sem servidor) e envie ao usuário com `SendUserFile` como
-     `<cliente>-previa.html`. Confira antes abrindo via `file://` no Playwright (sem erros, fotos e fontes
-     carregadas). É um arquivo só para o usuário, não é publicação; pode ter os dados reais do cliente.
-  2. **Vídeo:** grave a rolagem com Playwright (`recordVideo`), converta para MP4 e
-     envie. Isso mostra as animações.
-  3. **Link de demonstração:** gere um build de arquivo único (`vite-plugin-singlefile`)
-     com **nome, contatos e fotos fictícios** e publique como Artifact. Não publique
-     link com nome, fotos ou contatos de uma pessoa ou empresa real. No build de arquivo
-     único, importe as imagens no código (`import foto from './foto.jpg'`), porque
-     caminhos de `public/` não são embutidos.
-  4. A versão real fica em `sites/<cliente>/`. Para rodar localmente:
+  1. **Vídeo (sempre):** grave a rolagem com Playwright (`recordVideo`), converta para MP4 e
+     envie, no desktop e no celular. Mostra as animações, e o usuário **posta esses vídeos
+     no Instagram**: continue fazendo em todo site, com rolagem calma e as interações principais.
+  2. **Prévia em HTML (sempre, com o conteúdo real):** em toda entrega e a cada alteração, gere um
+     HTML de arquivo único (`vite-plugin-singlefile`; o script varia por site: `npm run build:html`,
+     `build:file`...) com fotos e fontes embutidas, confira abrindo via `file://` no Playwright e
+     **envie ao usuário** (`SendUserFile`). É só para ele ver: use o nome, as fotos e os contatos reais.
+     **Não** faça versão com nome ou fotos fictícios e **não** publique como Artifact (o usuário pediu:
+     gasta token e não precisa). Importe as imagens no código (`import foto from './foto.jpg'`),
+     porque caminhos de `public/` não são embutidos.
+  3. A versão real fica em `sites/<cliente>/`. Para rodar localmente:
      `npm install` e depois `npm run dev`, abrindo http://localhost:5173.
 ## Fluxo de venda (prévia de proposta)
 
@@ -214,7 +225,6 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
     (zip no painel do Pages); a configuração de domínio e DNS fica com o Claude, pela API.
   - Depois de publicar, abra o link, confira no celular (iPhone 13) e atualize a tabela
     **Publicações** abaixo.
-  - Demonstração com dados fictícios continua como Artifact, com `preview.whatsapp` vazio.
 
 ### Publicações
 
@@ -226,6 +236,9 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 | `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
 | `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
 | `eliane-borges` | — | — | **arquivado** (06/12): a clínica já tem site; prévia não enviada nem publicada | — |
+| `tania-brito` | `tania-brito-previa` (Pages, upload manual do zip) | https://tania-brito-previa.pages.dev | prévia publicada pelo usuário; selo com o WhatsApp da 03 (17) 99788-0060 | 2026-12-07 |
+| `bia-rodrigues` | `bia-rodrigues` (Pages, criado pela API; upload manual do zip) | https://bia-rodrigues.pages.dev | projeto criado; zip entregue ao usuário para upload (o envio pelo wrangler falha no proxy) | — |
+| `nayara-camargo` | `nayara-camargo` | (definido na 1ª publicação) | prévia, não publicada | — |
 
 - Quando o cliente comprar: `preview.enabled = false`, remova a meta `robots`, peça as fotos
   originais e a autorização de uso, e coloque no domínio do cliente.
