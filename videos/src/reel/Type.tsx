@@ -17,11 +17,12 @@ type Props = {
   lineHeight?: number;
   tracking?: string;
   style?: React.CSSProperties;
+  breakBefore?: number[]; // quebra a linha antes destas palavras (índice)
 };
 
 export const Type: React.FC<Props> = ({
   text, start = 0, perChar = 1.2, size, weight = 400, highlight, violetDot = true,
-  color = C.white, font = F.display, lineHeight = 1.04, tracking = '-0.03em', style,
+  color = C.white, font = F.display, lineHeight = 1.04, tracking = '-0.03em', style, breakBefore = [],
 }) => {
   const frame = useCurrentFrame();
   const hiStart = highlight ? text.indexOf(highlight) : -1;
@@ -49,9 +50,10 @@ export const Type: React.FC<Props> = ({
     });
     i++; // espaço
     return (
-      <span key={wi} style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: '0.26em' }}>
-        {chars}
-      </span>
+      <React.Fragment key={wi}>
+        {breakBefore.includes(wi) && <br />}
+        <span style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: '0.26em' }}>{chars}</span>
+      </React.Fragment>
     );
   });
 

@@ -253,7 +253,7 @@ const Passo3: React.FC = () => {
   );
 };
 
-// 6 · Sites que a gente cria (sequência rápida com o nome embaixo)
+// 6 · "Menos link na bio. O site que a sua clínica merece." + sites em sequência rápida, com o nome embaixo
 const SITES = [
   { nome: 'Helena Duarte', src: 'rec/bia-rodrigues-d.mp4', t: 6.6 },
   { nome: 'Marina Lacerda', src: 'rec/nayara-camargo-d.mp4', t: 3.0 },
@@ -270,7 +270,8 @@ const Sites: React.FC = () => {
   return (
     <Cena dur={T.sites[1]}>
       <div style={{ position: 'absolute', left: PAD, right: PAD, top: SAFE_TOP + 50 }}>
-        <Type text="Sites que a gente cria:" start={2} perChar={1.0} size={82} weight={400} />
+        <Type text="Menos link na bio." start={2} perChar={0.9} size={78} weight={400} lineHeight={1.08} />
+        <Type text="O site que a sua clínica merece." highlight="sua clínica" breakBefore={[4]} start={22} perChar={0.85} size={78} weight={400} lineHeight={1.08} style={{ marginTop: 6 }} />
       </div>
       {SITES.map((s, i) => {
         const dist = Math.min(Math.abs(i - c), 1.4);
@@ -278,7 +279,7 @@ const Sites: React.FC = () => {
           <div
             key={s.nome}
             style={{
-              position: 'absolute', top: 640, left: W / 2 - CARD / 2 + (i - c) * (CARD + GAP), width: CARD,
+              position: 'absolute', top: 720, left: W / 2 - CARD / 2 + (i - c) * (CARD + GAP), width: CARD,
               opacity: interpolate(dist, [0, 1], [1, 0.4], clamp) * interpolate(f, [0, 10], [0, 1], clamp),
               scale: interpolate(dist, [0, 1], [1, 0.86], clamp),
             }}
