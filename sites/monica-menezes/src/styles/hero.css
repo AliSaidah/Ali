@@ -1,0 +1,39 @@
+/* Parte 2 · Topo: o olho que se abre e a sobrancelha fio a fio. */
+.hero { position: relative; padding: clamp(112px, 12vw, 150px) 0 clamp(56px, 7vw, 100px); overflow: clip; }
+.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: start; }
+.hero-kicker { grid-column: 1 / -1; margin-bottom: clamp(14px, 1.6vw, 26px); }
+.hero-t1, .hero-t2 { font-family: var(--f-serif); font-size: clamp(64px, 10.6vw, 176px); line-height: 0.88; letter-spacing: -0.025em; }
+.hero-t1 { grid-column: 1 / -1; }
+.hero-word { display: inline-block; white-space: pre; }
+.hero-eye { grid-column: 1 / span 6; grid-row: 3 / span 2; position: relative; padding-top: 19%; margin-top: clamp(4px, 1vw, 16px); }
+.hero-brow { position: absolute; top: 0; left: 1%; width: 98%; }
+.hero-eye-stage { position: relative; }
+.hero-eye-photo { position: relative; aspect-ratio: 1.75; clip-path: url(#mm-almond); overflow: hidden; background: var(--nude); }
+.hero-eye-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 2%; transform: scale(1.38); transform-origin: 57% 23%; }
+.hero-liner-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hero-liner { fill: none; stroke: var(--kohl); stroke-width: 0.36; stroke-linecap: round; stroke-linejoin: round; }
+.hero-cap { margin-top: 18px; padding-left: 4%; font-family: var(--f-serif); font-style: italic; font-size: 17px; color: var(--muted); }
+.hero-t2 { grid-column: 7 / -1; grid-row: 3; padding-top: clamp(24px, 6vw, 96px); padding-left: 4%; }
+.hero-t3 { grid-column: 7 / -1; grid-row: 4; padding-left: 4%; margin-top: clamp(14px, 1.6vw, 26px); font-family: var(--f-serif); font-size: clamp(32px, 3.8vw, 62px); line-height: 1; letter-spacing: -0.01em; }
+.hero-shine { background: linear-gradient(100deg, var(--gold-deep) 0%, var(--gold) 30%, #FFF4D6 50%, var(--gold) 70%, var(--gold-deep) 100%) 0% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.08em; }
+.hero-shine em { color: transparent; }
+.hero-sparkle { display: inline-block; width: 0.5em; height: 0.5em; margin-left: 0.06em; vertical-align: 0.6em; color: var(--gold); }
+.hero-foot { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: end; margin-top: clamp(48px, 6vw, 96px); padding-top: 28px; border-top: 1px solid var(--line); }
+.hero-intro { max-width: 46ch; color: var(--muted); }
+.hero-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.hero-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; font-size: 14.5px; line-height: 1.5; }
+.hero-info dt { margin-bottom: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); }
+
+@media (max-width: 1100px) {
+  .hero-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-intro { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-kicker, .hero-t1, .hero-t2, .hero-t3, .hero-eye, .hero-foot { grid-column: 1; grid-row: auto; padding-left: 0; }
+  .hero-t1, .hero-t2 { font-size: clamp(54px, 15.5vw, 110px); }
+  .hero-t1 { order: 1; } .hero-t2 { order: 2; padding-top: 0; } .hero-eye { order: 3; margin-top: 36px; width: 90%; } .hero-t3 { order: 4; margin-top: 30px; font-size: clamp(32px, 9vw, 52px); } .hero-foot { order: 5; }
+  .hero-kicker { order: 0; }
+  .hero-foot { grid-template-columns: minmax(0, 1fr); margin-top: 40px; gap: 26px; }
+  .hero-actions .btn { flex: 1 1 auto; }
+}

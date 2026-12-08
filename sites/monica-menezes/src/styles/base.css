@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Mônica Menezes Beauty Clinic · "O olhar é o espelho da alma, eu faço o seu brilhar."
+   Ideia: o olhar. A foto se abre como um olho e a sobrancelha é desenhada fio a fio.
+   Cores da clínica (logo MM dourado sobre branco, fotos claras e quentes):
+   porcelana, nude, ouro antigo e kohl (o preto do delineado) nas seções escuras.
+   Instrument Serif (títulos, com itálico) + Jost (texto) + Pinyon Script (só a assinatura).
+   ========================================================================== */
+:root {
+  --porcelain: #FBF8F4;   /* fundo */
+  --nude: #F1E6DA;        /* blocos claros */
+  --sand: #D9C5AD;
+  --gold: #AD8644;        /* ouro antigo do monograma */
+  --gold-deep: #86642B;   /* dourado para texto pequeno */
+  --gold-light: #E4C990;
+  --kohl: #17120F;        /* seções escuras */
+  --kohl-2: #221B16;
+  --ink: #2A211B;         /* texto */
+  --muted: #776757;
+  --line: rgba(42, 33, 27, 0.14);
+  --line-light: rgba(251, 248, 244, 0.16);
+
+  --f-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --f-sans: 'Jost Variable', 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--porcelain); }
+html.lenis, html.lenis body { height: auto; }
+html.menu-open { overflow: hidden; }
+body { margin: 0; background: var(--porcelain); color: var(--ink); font-family: var(--f-sans); font-size: 17px; font-weight: 380; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, ul, ol, dl, dd, dt, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+em { font-style: italic; }
+::selection { background: var(--gold-light); color: var(--kohl); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--kohl); color: var(--porcelain); border-radius: 4px; }
+.skip:focus { top: 12px; }
+
+/* Tipografia de revista */
+.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep); }
+.kicker::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+.h2 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(44px, 6.4vw, 104px); line-height: 0.95; letter-spacing: -0.015em; }
+.h2 em { color: var(--gold); }
+.lede { font-size: clamp(17px, 1.35vw, 20px); color: var(--muted); max-width: 46ch; }
+
+/* Botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 0 28px; border-radius: 999px; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease); }
+.btn .arrow { transition: transform 0.4s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn--ink { background: var(--kohl); color: var(--porcelain); }
+.btn--ink:hover { background: var(--gold-deep); }
+.btn--gold { background: var(--gold); color: var(--kohl); }
+.btn--gold:hover { background: var(--gold-light); }
+.btn--line { border: 1px solid currentColor; }
+.btn--line:hover { background: var(--kohl); color: var(--porcelain); border-color: var(--kohl); }
+.btn--sm { min-height: 44px; padding: 0 20px; font-size: 12.5px; }
+.link-line { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 100% 1px no-repeat; transition: background-size 0.5s var(--ease); }
+.link-line:hover { background-size: 0 1px; background-position: 100% calc(100% - 10px); }
+
+/* Marca */
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.mono { width: 44px; height: auto; color: var(--gold); flex: none; }
+.logo-word { display: flex; flex-direction: column; line-height: 1; }
+.logo-name { font-family: var(--f-serif); font-size: 21px; letter-spacing: 0.01em; }
+.logo-sub { margin-top: 4px; font-size: 9.5px; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: var(--muted); }
+.logo--light .logo-name { color: var(--porcelain); }
+.logo--light .logo-sub { color: rgba(251, 248, 244, 0.6); }
+.sparkle { color: var(--gold); }
+.brow { overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

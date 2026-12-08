@@ -1,0 +1,31 @@
+/* Parte 4 · O desenho: seção kohl com o mapeamento da sobrancelha e as etapas. */
+.method { background: var(--kohl); color: var(--porcelain); padding: clamp(96px, 12vw, 180px) 0 clamp(80px, 9vw, 140px); }
+.method .kicker { color: var(--gold-light); }
+.method .h2 em { color: var(--gold-light); }
+.method-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 110px); align-items: center; }
+.method-copy { display: grid; gap: 26px; }
+.method-text { max-width: 42ch; color: rgba(251, 248, 244, 0.72); font-size: clamp(17px, 1.3vw, 19px); }
+.method-figure figcaption { margin-top: 14px; font-family: var(--f-serif); font-style: italic; font-size: 16px; color: rgba(251, 248, 244, 0.5); }
+.map { width: 100%; height: auto; overflow: visible; color: rgba(251, 248, 244, 0.5); }
+.map-guide { color: rgba(251, 248, 244, 0.16); }
+.map-lines { color: var(--gold); }
+.map-n { font-family: var(--f-serif); font-style: italic; font-size: 20px; fill: var(--gold-light); }
+.map-label { font-family: var(--f-sans); font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; fill: rgba(251, 248, 244, 0.75); }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: clamp(72px, 9vw, 140px); counter-reset: s; }
+.step { display: grid; align-content: start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line-light); }
+.step-n { font-family: var(--f-serif); font-style: italic; font-size: 44px; line-height: 1; color: var(--gold-light); }
+.step-t { font-family: var(--f-serif); font-weight: 400; font-size: clamp(26px, 2.1vw, 32px); line-height: 1.05; }
+.step-p { font-size: 15.5px; color: rgba(251, 248, 244, 0.66); }
+
+@media (max-width: 1000px) {
+  .method-grid { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 560px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .map-n { font-size: 30px; }
+  .map-label { font-size: 16px; letter-spacing: 0.14em; }
+}

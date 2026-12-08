@@ -70,7 +70,10 @@ Antes de escrever código:
    - todos os serviços;
    - links reais (WhatsApp com mensagem pronta, Maps, redes sociais).
    Nunca invente depoimentos, números ou prêmios.
-5. Construa, confira e entregue (veja abaixo).
+5. **Construa por partes** (pedido do usuário): divida o projeto em partes (base/tokens e marca,
+   topo, cada seção, rodapé/contato), faça cada parte sozinha, no seu próprio componente e CSS,
+   conferindo cada uma, e só depois junte tudo. Não precisa pedir aprovação a cada parte.
+6. Confira e entregue (veja abaixo).
 
 ## Stack padrão
 
@@ -113,6 +116,7 @@ Ao terminar, acrescente uma linha ao registro.
 | `03-agency` | site da própria agência: "Você vê o seu site pronto. Depois decide."; página de conversão, seguindo o logo (preto, traço geométrico arredondado, ponto roxo). Base escura como a Carolina, mas sem nada de serifa ou champagne | Oxanium (mesmas formas do logo) + Geist; Fraunces só nos mini-sites conceito | preto, carvão, branco; roxo do ponto do logo (#7C5CFF); seção do processo clara | sem tela de abertura: o título do topo se monta (blocos de rascunho viram texto) e a marca 03 do logo, vetorizada, se monta ao fundo, tom sobre tom | ponto roxo do logo como ponto final dos títulos (aparece por último); simulador apresentado como **demonstração do conceito** (selo "Demonstração", texto deixando claro que o site real é feito pela 03; o usuário não quer que pareça um construtor de sites): o visitante digita o nome da clínica e vê um mini-site em 03 estilos de clínica (Noir, Linho, Rosé), com o **"Como funciona" em 3 passos na própria telinha** (prévia pronta com o nome → anotações de ajuste → site no ar com cadeado, domínio e resultado do Google; avançam sozinhos) e o WhatsApp leva o nome; página pré-renderizada com JSON-LD (ProfessionalService, HowTo, FAQ), llms.txt e robots.txt liberando robôs de IA; passos com dígitos rolando (dígito em roxo); grade de cuidados que se enche de roxo no hover; perguntas em acordeão |
 | `crosta-paes` | teste fictício: padaria artesanal em São José do Rio Preto, "Pão que leva tempo."; site de várias páginas (início, cardápio, assinaturas e encomendas, blog com 11 posts, sobre, contato) pré-renderizado para SEO | Young Serif + Instrument Sans | terracota da casca, creme de farinha, verde de alecrim, carvão no rodapé | sem tela de abertura; cortina de farinha entre páginas | foto do topo se abre como o corte na casca do pão; aviso ao vivo da "próxima fornada" (fuso de Brasília); cardápio com abas fixas, foto fixa ao lado e preços com pontilhado; formulário de encomenda que monta a mensagem do WhatsApp; barra de leitura nos posts |
 | `santo-santo-santo` | revamp/vitrine da loja de presentes religiosos (loja real na Nuvemshop; os botões levam aos produtos e categorias de lá). "Santo, Santo, Santo." e o lacre do logo | Cormorant (com itálico) + Albert Sans | vinho profundo, dourado do lacre (#F6A830), vinho da rosácea (#9B3134), pergaminho, blush nas coleções | sem tela de abertura: o lacre do logo (vetorizado) carimba a foto do topo, com onda dourada, e a rosácea gira devagar | fotos recortadas no formato do lacre (topo e coleções, levemente inclinadas); prateleira de mais vendidos com rolagem lateral e setas; Natal com luzinhas piscando; missão em texto que acende com a rolagem; parcelas na mesma regra da loja |
+| `monica-menezes` | "O olhar": estética do olhar e micropigmentação; claro, editorial, nas cores da clínica | Instrument Serif (com itálico) + Jost; Pinyon Script só na assinatura | porcelana, nude, ouro antigo (#AD8644), kohl nas seções escuras | sem tela de abertura: a foto se abre como um olho (recorte amendoado), o delineado é traçado e a sobrancelha nasce fio a fio | sobrancelha gerada fio a fio em SVG; título com o olho "encaixado" entre as linhas, estilo revista (Fig. 01, 02, 03); brilho passando em "brilhar" e estrela; mapeamento da sobrancelha traçado (início, arco, cauda) em seção kohl; índice de serviços por área do rosto com algarismos romanos e desenhos de traço; números que contam; assinatura escrita; folha de exercícios nos cursos; perguntas em formato P./R. (todas abertas) |
 
 ## Repertório de movimento
 
@@ -197,6 +201,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 | `03-agency` | `03-agency` | (definido na 1ª publicação) | site da agência (sem modo prévia), não publicado | — |
 | `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
 | `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
+| `monica-menezes` | `monica-menezes` | (definido na 1ª publicação) | prévia, não publicada | — |
 
 - Quando o cliente comprar: `preview.enabled = false`, remova a meta `robots`, peça as fotos
   originais e a autorização de uso, e coloque no domínio do cliente.

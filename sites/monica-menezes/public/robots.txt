@@ -1,0 +1,14 @@
+# Robôs de busca e de IA podem ler o site (a prévia segue fora do Google pela meta noindex).
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
