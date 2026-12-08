@@ -84,6 +84,19 @@ Antes de escrever código:
   prévia e a lógica de carregamento de fontes. Seções, layout, CSS, fontes, paleta, abertura
   e movimento são escritos do zero para cada cliente.
 
+## Vídeos (Remotion)
+
+- Projeto de vídeos em `videos/` (Remotion 4, React): cada vídeo é uma composição em `videos/src/`.
+  Rodar: `cd videos && npx remotion compositions` e `npx remotion render <id> out/<nome>.mp4`
+  (`out/` não vai para o git; envie o MP4 ao usuário com `SendUserFile`).
+- Skills do Remotion em `.claude/skills/remotion-*` (vindas de github.com/remotion-dev/skills):
+  comece por `remotion-best-practices`; `remotion-create`, `remotion-markup`, `remotion-render`, `remotion-captions` etc.
+- O navegador de renderização é baixado de `remotion.media` (liberado no ambiente). O Node só passa pelo proxy
+  com `NODE_USE_ENV_PROXY=1` (ex.: `NODE_USE_ENV_PROXY=1 npx remotion browser ensure` depois de um `npm install` novo).
+- Licença: gratuita para equipes de até 3 pessoas (`--license-key=free-license` se pedir); acima disso, licença paga.
+- Ideias para vender: Reels/anúncio da 03, vídeo da prévia com o nome da clínica, site da clínica rolando no celular.
+  Vídeo de clínica segue as mesmas regras da saúde: sem paciente, sem antes e depois, sem promessa de resultado.
+
 ## Cada site é único
 
 O usuário não quer sites parecidos entre si. Antes de desenhar um site novo, leia o
@@ -187,7 +200,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
     --project-name=<pasta> --branch=main`). O nome do projeto é sempre o nome da pasta
     em `sites/`, e o link fica `https://<pasta>.pages.dev` (se o nome já existir na Cloudflare,
     ela acrescenta um sufixo; anote o link real na tabela).
-  - Credencial: token de API da Cloudflare salvo no ambiente (host `api.cloudflare.com`), válido desde 05/12; o ambiente também libera `03agency.com.br`, `www.03agency.com.br` e `03agency.pages.dev` para conferir o site no ar
+  - Credencial: token de API da Cloudflare salvo no ambiente (host `api.cloudflare.com`), válido desde 05/12; o ambiente também libera `03agency.com.br`, `www.03agency.com.br` e `03agency.pages.dev` para conferir o site no ar, e `remotion.media` para o Remotion
     (Pages, DNS e Zone com Edit; Account Settings com Read). Chamadas da API funcionam direto com `curl`
     (o proxy injeta o token): criar zona, registros DNS, domínios personalizados do Pages, listar projetos.
   - **Limitação:** `wrangler pages deploy` falha no envio dos arquivos (erro 8000013), porque o proxy troca
