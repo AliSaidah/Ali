@@ -13,7 +13,11 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 - Material de origem: PDF da 03 Agency (09/12/2026) com logo oficial e 2 artes do painel de Natal (02/12/2026).
 
 ## Situação (09/12/2026)
-- Etapas 1 (direção), 2 (topo com o feixe, como funciona, seletor de áreas) e 3 (Natal, unidade em amarelo, perguntas, contato com a mira no mapa, rodapé) concluídas. Pasta: `sites/laser-dream-catanduva`.
+- **Prévia pronta** (4 etapas concluídas), em modo prévia e sem indexação. **Não publicada e ainda não enviada à unidade.**
+- Entregues ao usuário: vídeo desktop, vídeo celular e prévia em HTML de arquivo único (cópias em `entregas/laser-dream-catanduva/`, fora do git).
+- Conferência: tsc e build ok; desktop 1440 e iPhone 13 sem rolagem lateral; rolagem sem quadros lentos (celular com CPU 4x mais lenta);
+  seletor de áreas gera "…avaliação para depilação a laser em: axilas e virilha."; alvos de toque com 44px.
+- Próximo passo: o usuário mostra à unidade. Se aprovar, gerar o zip de publicação (projeto Cloudflare `laser-dream-catanduva`).
 
 ## Decisões
 - Conceito **"O feixe"**: uma linha de luz dourada (o laser) que varre a página. Ela revela o título do topo de cima

@@ -19,17 +19,14 @@ export function Nav() {
   useGSAP(() => {
     if (!reducedMotion) gsap.from('.nav > *', { autoAlpha: 0, y: -10, duration: 1, ease: 'power3.out', stagger: 0.07, delay: 1.5 });
     // O menu fica sólido depois do topo e muda de cor sobre as seções escuras.
-    const solid = ScrollTrigger.create({
-      start: 0, end: 'max',
-      onUpdate: (s) => ref.current?.classList.toggle('is-solid', s.scroll() > 40),
-    });
-    const darks = Array.from(document.querySelectorAll<HTMLElement>('[data-nav="dark"]')).map((el) =>
-      ScrollTrigger.create({
-        trigger: el, start: 'top 40px', end: 'bottom 40px',
-        onToggle: (s) => ref.current?.classList.toggle('is-dark', s.isActive),
-      }),
-    );
-    return () => { solid.kill(); darks.forEach((d) => d.kill()); };
+    const darks = Array.from(document.querySelectorAll<HTMLElement>('[data-nav="dark"]'));
+    const check = (scroll: number) => {
+      const el = ref.current; if (!el) return;
+      el.classList.toggle('is-solid', scroll > 40);
+      el.classList.toggle('is-dark', darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }));
+    };
+    const st = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => check(s.scroll()), onRefresh: (s) => check(s.scroll()) });
+    return () => st.kill();
   }, { scope: ref });
 
   useEffect(() => {
