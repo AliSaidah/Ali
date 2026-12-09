@@ -21,6 +21,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 ## Situação (09/12/2026)
 - Prévia pronta (modo prévia, sem indexação). **Não publicada e ainda não enviada à clínica.**
 - Entregues ao usuário: prévia em HTML de arquivo único, vídeo desktop (58 s) e vídeo celular (48 s).
+- 09/12: zip de publicação entregue (build de `dist`, modo prévia com noindex), para o usuário enviar no Cloudflare Pages.
 - Desempenho: sem o canvas, 0 quadros lentos (desktop e iPhone com CPU 4x). O canvas WebGL pesa só no navegador de teste
   (sem GPU, renderização por software); por isso o shader foi simplificado e ganhou qualidade adaptativa
   (desenha com menos pixels se os quadros passarem de 24 ms). Conferir num iPhone real quando publicar.

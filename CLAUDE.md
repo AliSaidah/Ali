@@ -249,7 +249,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 | `tania-brito` | `tania-brito-previa` (Pages, upload manual do zip) | https://tania-brito-previa.pages.dev | prévia publicada pelo usuário; selo com o WhatsApp da 03 (17) 99788-0060 | 2026-12-07 |
 | `bia-rodrigues` | `bia-rodrigues` (Pages, criado pela API; upload manual do zip) | https://bia-rodrigues.pages.dev | projeto criado; zip entregue ao usuário para upload (o envio pelo wrangler falha no proxy) | — |
 | `nayara-camargo` | `nayara-camargo` | (definido na 1ª publicação) | prévia, não publicada | — |
-| `marilia-alvino` | `marilia-alvino` | (definido na 1ª publicação) | prévia, não publicada | — |
+| `marilia-alvino` | `marilia-alvino` (Pages, upload manual do zip) | (definido na 1ª publicação) | prévia; zip entregue ao usuário em 09/12 para upload | — |
 
 - Quando o cliente comprar: `preview.enabled = false`, remova a meta `robots`, peça as fotos
   originais e a autorização de uso, e coloque no domínio do cliente.
