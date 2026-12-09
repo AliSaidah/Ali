@@ -9,8 +9,10 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 - **Não tem site** (o link da bio é só WhatsApp): o pitch "não encontrei um site" vale.
 - Material de origem: PDF "Fotos para a prévia" (03 Agency, 07/12/2026).
 
-## Situação (08/12/2026)
-- Prévia pronta (modo prévia, `noindex`). **Não publicada e ainda não enviada à cliente.**
+## Situação (09/12/2026)
+- **Prévia publicada** em https://monica-menezes.pages.dev (modo prévia, `noindex`), autorizada pelo usuário em 09/12.
+  Deploy concluído na API da Cloudflare (envio direto, sem wrangler); a nuvem não abre pages.dev, então o usuário
+  confere o link. Se abrir em branco: upload manual do zip do `dist` no painel. Ainda não enviada à cliente.
 - Enviados ao usuário: vídeos (desktop e celular) e prévia em HTML de arquivo único.
 
 ## Decisões

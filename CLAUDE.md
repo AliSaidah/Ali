@@ -189,6 +189,12 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
     ela acrescenta um sufixo; anote o link real na tabela).
   - Credencial: token de API da Cloudflare salvo no ambiente (host `api.cloudflare.com`).
     Rode com `CLOUDFLARE_API_TOKEN=proxy` e `CLOUDFLARE_ACCOUNT_ID` (o proxy injeta o token real).
+  - O `wrangler pages deploy` falha no envio dos arquivos (o proxy troca o token temporário de upload:
+    erro 8000013). Alternativa usada na `monica-menezes`: criar o projeto pela API (`POST .../pages/projects`)
+    e enviar o deploy com os arquivos no próprio formulário (`POST .../pages/projects/<pasta>/deployments`,
+    campo `manifest` com caminho → hash e um campo por arquivo com o nome do hash). Se o link abrir em
+    branco, use o upload manual do zip do `dist` no painel da Cloudflare.
+  - A nuvem não abre `*.pages.dev` (rede bloqueada): peça ao usuário para abrir o link e conferir.
   - Depois de publicar, abra o link, confira no celular (iPhone 13) e atualize a tabela
     **Publicações** abaixo.
 
@@ -201,7 +207,7 @@ O usuário vende assim: cria o site, manda o link para o dono do negócio e perg
 | `03-agency` | `03-agency` | (definido na 1ª publicação) | site da agência (sem modo prévia), não publicado | — |
 | `crosta-paes` | `crosta-paes` (Pages, upload manual do zip) | https://crosta-paes.pages.dev | teste com dados fictícios (aviso no rodapé), publicado e verificado no Google Search Console (arquivo HTML) | 2026-11-28 |
 | `santo-santo-santo` | `santo-santo-santo` | (definido na 1ª publicação) | prévia, não publicada | — |
-| `monica-menezes` | `monica-menezes` | (definido na 1ª publicação) | prévia, não publicada | — |
+| `monica-menezes` | `monica-menezes` (Pages, envio direto pela API) | https://monica-menezes.pages.dev | prévia publicada; deploy concluído na API, abertura do link a conferir pelo usuário (a nuvem não acessa pages.dev) | 2026-12-09 |
 
 - Quando o cliente comprar: `preview.enabled = false`, remova a meta `robots`, peça as fotos
   originais e a autorização de uso, e coloque no domínio do cliente.
