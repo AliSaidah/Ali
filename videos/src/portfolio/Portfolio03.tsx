@@ -3,8 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Video } from '@remotion/media';
 import { AbsoluteFill, Easing, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from 'remotion';
-import { Phone } from '../reel/Mockups';
-import { F } from '../reel/theme';
+import { Browser, Phone } from '../reel/Mockups';
 import { C, W, H, fontsReady } from '../reel/theme';
 import { AGENCY, DOT, LINE, THREE, VIEW_FULL, VIEW_MARK, VIOLET, ZERO } from '../reel/logo';
 
@@ -13,24 +12,24 @@ const ease = Easing.bezier(0.16, 1, 0.3, 1);
 const pop = Easing.bezier(0.34, 1.56, 0.64, 1);
 const X = 14; // quadros de transição (sobreposição entre trechos)
 
-type Seg = { site: string; clip: string; kind: 'd' | 'm'; dur: number; trim: number; rate: number; pan?: [number, number] };
+type Seg = { site: string; clip: string; kind: 'd' | 'm'; dur: number; trim: number; rate: number };
 
 // Ordem e cortes: cada site tem um momento no celular e outro no computador.
 const SEGS: Seg[] = [
-  { site: 'Lívia Moraes', clip: 'liv-a-d', kind: 'd', pan: [0.05, 0.9], dur: 110, trim: 1.2, rate: 1.6 },
+  { site: 'Lívia Moraes', clip: 'liv-a-d', kind: 'd', dur: 110, trim: 1.2, rate: 1.6 },
   { site: 'Lívia Moraes', clip: 'liv-b-m', kind: 'm', dur: 100, trim: 0.8, rate: 1.2 },
-  { site: 'Helena Duarte', clip: 'hel-a-d', kind: 'd', pan: [0.1, 0.95], dur: 110, trim: 3.6, rate: 1.2 },
+  { site: 'Helena Duarte', clip: 'hel-a-d', kind: 'd', dur: 110, trim: 3.6, rate: 1.2 },
   { site: 'Helena Duarte', clip: 'hel-b-m', kind: 'm', dur: 100, trim: 1.0, rate: 1.3 },
   { site: 'Marina Lacerda', clip: 'mar-a-m', kind: 'm', dur: 110, trim: 0.5, rate: 1.4 },
-  { site: 'Marina Lacerda', clip: 'mar-b-d', kind: 'd', pan: [0, 0.85], dur: 100, trim: 1.2, rate: 1.4 },
+  { site: 'Marina Lacerda', clip: 'mar-b-d', kind: 'd', dur: 100, trim: 1.2, rate: 1.4 },
   { site: 'Renata Alves', clip: 'ren-a-m', kind: 'm', dur: 110, trim: 0.4, rate: 1.6 },
-  { site: 'Renata Alves', clip: 'ren-b-d', kind: 'd', pan: [0.3, 0.6], dur: 100, trim: 1.2, rate: 1.3 },
+  { site: 'Renata Alves', clip: 'ren-b-d', kind: 'd', dur: 100, trim: 1.2, rate: 1.3 },
   { site: 'Sofia Navarro', clip: 'sof-a-m', kind: 'm', dur: 110, trim: 0.7, rate: 1.6 },
-  { site: 'Sofia Navarro', clip: 'sof-b-d', kind: 'd', pan: [0, 0.55], dur: 100, trim: 1.5, rate: 2.2 },
+  { site: 'Sofia Navarro', clip: 'sof-b-d', kind: 'd', dur: 100, trim: 1.5, rate: 2.2 },
   { site: 'Clínica Aurora', clip: 'aur-a-m', kind: 'm', dur: 110, trim: 0.2, rate: 1.3 },
-  { site: 'Clínica Aurora', clip: 'aur-b-d', kind: 'd', pan: [0.3, 0.6], dur: 100, trim: 1.5, rate: 1.3 },
+  { site: 'Clínica Aurora', clip: 'aur-b-d', kind: 'd', dur: 100, trim: 1.5, rate: 1.3 },
   { site: '03 Agency', clip: 'age-a-m', kind: 'm', dur: 110, trim: 0.2, rate: 1.2 },
-  { site: '03 Agency', clip: 'age-b-d', kind: 'd', pan: [0, 0.78], dur: 130, trim: 2.6, rate: 2.2 },
+  { site: '03 Agency', clip: 'age-b-d', kind: 'd', dur: 130, trim: 2.6, rate: 2.2 },
 ];
 
 const OPEN = 66;
@@ -54,20 +53,18 @@ const Ambiente: React.FC<{ src: string; trim: number; rate: number }> = ({ src, 
   </AbsoluteFill>
 );
 
-// Janela de navegador alta: a página do computador ampliada, com um pan lento de um lado ao outro.
-const JW = 940, JH = 1250, VW = Math.round((JH * 1440) / 900);
-const Janela: React.FC<{ src: string; trim: number; rate: number; pan: [number, number]; dur: number }> = ({ src, trim, rate, pan, dur }) => {
+// Dupla: o site no computador em cima e no celular na frente, no mesmo momento.
+const Dupla: React.FC<{ seg: Seg; dur: number }> = ({ seg, dur }) => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [0, dur], pan, { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const d = `portfolio/${seg.clip}.mp4`;
+  const m = `portfolio/${seg.clip.replace(/-d$/, '-m')}.mp4`;
   return (
-    <div style={{ width: JW, borderRadius: 26, overflow: 'hidden', background: C.panel, boxShadow: '0 60px 140px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.1)' }}>
-      <div style={{ height: 54, display: 'flex', alignItems: 'center', gap: 11, padding: '0 22px' }}>
-        {[0, 1, 2].map((d) => <span key={d} style={{ width: 14, height: 14, borderRadius: '50%', background: 'rgba(244,244,247,.2)' }} />)}
-        <div style={{ marginLeft: 16, flex: 1, height: 30, borderRadius: 999, background: 'rgba(244,244,247,.07)', fontFamily: F.sans }} />
+    <div style={{ position: 'relative', width: W, height: H }}>
+      <div style={{ position: 'absolute', left: 40, top: 420 }}>
+        <Browser width={1000} clip={{ src: d, trimBefore: seg.trim, playbackRate: seg.rate }} />
       </div>
-      <div style={{ position: 'relative', width: JW, height: JH, overflow: 'hidden', background: '#fff' }}>
-        <Video src={staticFile(src)} trimBefore={Math.round(trim * 30)} playbackRate={rate} muted
-          style={{ position: 'absolute', top: 0, left: 0, width: VW, height: JH, maxWidth: 'none', translate: `${-(VW - JW) * p}px 0px` }} />
+      <div style={{ position: 'absolute', right: 70, top: 940, translate: `0px ${interpolate(f, [0, dur], [70, -30], clamp)}px` }}>
+        <Phone screenW={370} clip={{ src: m, trimBefore: seg.trim, playbackRate: seg.rate }} />
       </div>
     </div>
   );
@@ -96,7 +93,7 @@ const Trecho: React.FC<{ seg: Seg; idx: number }> = ({ seg, idx }) => {
           <div style={{ rotate: `x ${interpolate(f, [0, d], [6, 1], clamp)}deg` }}>
             {seg.kind === 'm'
               ? <Phone screenW={700} clip={{ src, trimBefore: seg.trim, playbackRate: seg.rate }} />
-              : <Janela src={src} trim={seg.trim} rate={seg.rate} pan={seg.pan ?? [0, 1]} dur={d} />}
+              : <Dupla seg={seg} dur={d} />}
           </div>
         </div>
       </AbsoluteFill>
