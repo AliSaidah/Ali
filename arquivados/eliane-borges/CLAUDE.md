@@ -13,6 +13,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 
 ## Situação (06/12/2026)
 - **ARQUIVADO:** o usuário descobriu que a Eliane já tem site. A prévia não foi enviada nem publicada. Não retomar sem o usuário pedir.
+- 09/12: pasta movida de `sites/eliane-borges` para `arquivados/eliane-borges`. Para reativar: mover de volta para `sites/` e rodar `npm install`.
 - **Primeira prévia pronta** (modo prévia, `noindex`, selo da 03 Agency). **Não publicada.** Projeto Cloudflare previsto: `eliane-borges`.
 - Arquivo de prévia: `npm run build:file` gera `dist-file/index.html` (HTML único, 1,4 MB), enviado ao usuário como `eliane-borges-previa.html`.
 - Material de origem: PDF "Fotos para a prévia" (fotos do Instagram/Facebook). Fotos em `src/assets/` (importadas no código).

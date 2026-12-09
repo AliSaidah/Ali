@@ -11,4 +11,5 @@ para consulta ou para reaproveitar ideias se o cliente voltar.
 
 | Site | Arquivado em | Motivo |
 |---|---|---|
+| `eliane-borges` | 06/12/2026 (pasta movida em 09/12) | a clínica já tem site; a prévia não foi enviada nem publicada |
 | `marilia-alvino` | 09/12/2026 | a profissional respondeu que não tem interesse; o usuário tirou a prévia do ar |
