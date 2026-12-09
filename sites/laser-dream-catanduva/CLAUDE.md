@@ -13,7 +13,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 - Material de origem: PDF da 03 Agency (09/12/2026) com logo oficial e 2 artes do painel de Natal (02/12/2026).
 
 ## Situação (09/12/2026)
-- Etapa 1 (direção) concluída. Pasta: `sites/laser-dream-catanduva`.
+- Etapas 1 (direção) e 2 (topo com o feixe, como funciona, seletor de áreas) concluídas. Pasta: `sites/laser-dream-catanduva`.
 
 ## Decisões
 - Conceito **"O feixe"**: uma linha de luz dourada (o laser) que varre a página. Ela revela o título do topo de cima
