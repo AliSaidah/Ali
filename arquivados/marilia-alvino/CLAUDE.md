@@ -18,14 +18,14 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 3. Construção, 2ª metade (especialidade, sobre, perguntas, contato, celular): feita em 09/12.
 4. Conferência e entrega (build, screenshots, desempenho, vídeos, HTML): feita em 09/12.
 
-## Situação (09/12/2026)
-- Prévia pronta (modo prévia, sem indexação). **Não publicada e ainda não enviada à clínica.**
-- Entregues ao usuário: prévia em HTML de arquivo único, vídeo desktop (58 s) e vídeo celular (48 s).
-- 09/12: zip de publicação entregue (build de `dist`, modo prévia com noindex), para o usuário enviar no Cloudflare Pages.
-- Desempenho: sem o canvas, 0 quadros lentos (desktop e iPhone com CPU 4x). O canvas WebGL pesa só no navegador de teste
-  (sem GPU, renderização por software); por isso o shader foi simplificado e ganhou qualidade adaptativa
-  (desenha com menos pixels se os quadros passarem de 24 ms). Conferir num iPhone real quando publicar.
-
+## Situação (09/12/2026): ARQUIVADO
+- A Marília respondeu que **não tem interesse**. O usuário tirou a prévia do ar e excluiu a conversa.
+- Pasta movida de `sites/marilia-alvino` para `arquivados/marilia-alvino`. Não publicar.
+- Antes disso: prévia pronta em modo prévia (noindex), entregues HTML de arquivo único, vídeos (desktop 58 s,
+  celular 48 s) e o zip de publicação.
+- Desempenho: sem o canvas, 0 quadros lentos (desktop e iPhone com CPU 4x). O canvas WebGL tem shader simplificado
+  e qualidade adaptativa (desenha com menos pixels se os quadros passarem de 24 ms).
+- Para reativar: mover de volta para `sites/` e rodar `npm install`.
 ## Decisões (direção de 09/12, construída assim)
 - Tipo: landing page de uma página só (prévia).
 - Conceito **"Regenerar"**: a pele vista como um tecido de células que se renova. Rede de células (Voronoi) em
