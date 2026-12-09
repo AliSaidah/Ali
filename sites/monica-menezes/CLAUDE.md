@@ -10,9 +10,8 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 - Material de origem: PDF "Fotos para a prévia" (03 Agency, 07/12/2026).
 
 ## Situação (09/12/2026)
-- **Prévia publicada** em https://monica-menezes.pages.dev (modo prévia, `noindex`), autorizada pelo usuário em 09/12.
-  Deploy concluído na API da Cloudflare (envio direto, sem wrangler); a nuvem não abre pages.dev, então o usuário
-  confere o link. Se abrir em branco: upload manual do zip do `dist` no painel. Ainda não enviada à cliente.
+- Projeto `monica-menezes` criado na Cloudflare Pages (https://monica-menezes.pages.dev). O envio pela API abriu em branco;
+  o usuário vai apagar esse deploy e **subir o zip do `dist` manualmente** (zip enviado em 09/12). Ainda não enviada à cliente.
 - Enviados ao usuário: vídeos (desktop e celular) e prévia em HTML de arquivo único.
 
 ## Decisões
