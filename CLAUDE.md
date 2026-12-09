@@ -78,6 +78,14 @@ Antes de escrever código:
    Nunca invente depoimentos, números ou prêmios.
 5. Construa, confira e entregue (veja abaixo).
 
+**Sempre em etapas do mesmo tamanho** (pedido do usuário, 09/12): divida o trabalho em partes
+iguais e pare ao fim de cada uma para mostrar e receber o OK antes de seguir. Padrão para um site:
+1. direção (negócio, tipo de site, paleta, fontes, momento uau, seções);
+2. construção da primeira metade (estrutura, topo e primeiras seções);
+3. construção da segunda metade (seções restantes, contato, celular);
+4. conferência e entrega (tsc/build, screenshots, desempenho, vídeos e prévia em HTML).
+Anote no `CLAUDE.md` do cliente em que etapa o trabalho parou.
+
 ## Stack padrão
 
 - React + Vite + TypeScript (site estático, hospeda em qualquer lugar).

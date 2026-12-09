@@ -1,0 +1,39 @@
+# Marília Alvino · Estética Regenerativa · memória do projeto
+
+Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras gerais da 03 Agency).
+
+## Cliente
+- **Marília Alvino**, estética regenerativa em São José do Rio Preto (SP). Conselho e registro: **CONFIRMAR**.
+- Instagram **@mari.alvino** (verificado, 1.897 seguidores, 147 posts em 07/12/2026). WhatsApp **(17) 99758-5065** (dos posts).
+- Endereço: R. José Augusto Caobianco, 274 (cadastro no Places, 08/12; CONFIRMAR).
+- Horário: seg a sex, 9h às 19h; sáb, 9h às 13h30; dom fechado (Places; CONFIRMAR).
+- Bio: "Nova era da Estética Regenerativa & Rejuvenescimento". Link da bio = bio.site/mariliaalvino (só links): o pitch "não encontrei um site" vale.
+- Serviços: Botox, Bioestimulador, Preenchimento HOF, **Cicatriz de acne (especialidade)**, Limpeza de pele, Microfocado (lifting sem agulha). Sem preços.
+- Marca: preto + dourado + branco; logo "MARÍLIA" em serifa de caixa alta com assinatura dourada em script.
+- Material de origem: PDF da 03 Agency (08/12/2026). Fotos: só o retrato do perfil (180 px, com o anel do Instagram) e a logo (~100 px). O resto do Instagram é antes/depois de pacientes: **não usar**.
+
+## Etapas (regra: partes iguais, OK do usuário a cada uma)
+1. Direção: **feita em 09/12, aguardando OK** (proposta abaixo).
+2. Construção, 1ª metade (estrutura, topo, manifesto, serviços).
+3. Construção, 2ª metade (especialidade, sobre, perguntas, contato, celular).
+4. Conferência e entrega (build, screenshots, desempenho, vídeos, HTML).
+
+## Direção proposta (09/12)
+- Tipo: landing page de uma página só (prévia).
+- Conceito **"Regenerar"**: a pele vista como um tecido de células que se renova. Rede de células (Voronoi) em
+  linhas douradas sobre preto, viva em WebGL: as células se dividem devagar e, onde o cursor/dedo passa, nascem
+  células novas. Referência ao look dela na foto: camisa branca e gravata preta (editorial de moda, preto e branco).
+- Paleta: branco-galeria frio (não creme), tinta preta, ouro velho só nos traços finos, cinza-pedra do anel da logo.
+- Fontes: **Italiana** (display, caixa alta fina como a logo) + **Hanken Grotesk** (texto) + **Corinthia** só na
+  assinatura "Alvino" em dourado (como o script da logo).
+- Abertura: sem tela de carregamento; o topo dividido preto | branco (camisa e gravata) e o retrato surge célula por célula.
+- Fotos: retrato recortado num formato de célula (polígono irregular), em tamanho contido por causa da baixa resolução.
+
+## Pendências (CONFIRMAR)
+- Conselho e número do registro (biomédica? enfermeira? dentista?).
+- Endereço e horário (vieram do Places).
+- Logo original e fotos em alta resolução; fotos do espaço sem pessoas (destaque "Clínica").
+- Descrição dos procedimentos e das perguntas: revisar com ela.
+
+## Ao terminar uma conversa
+Atualize "Etapas", "Situação" e as pendências aqui.
