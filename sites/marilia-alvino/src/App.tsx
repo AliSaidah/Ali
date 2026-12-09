@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { startLenis, gsap, ScrollTrigger, reducedMotion } from './lib/motion';
 import { Nav, PreviewBadge, FloatCta } from './components/Chrome';
 import { Hero, Manifesto, Services } from './components/Top';
+import { Specialty, About, Faq, Contact, Footer } from './components/Bottom';
 
 if (!reducedMotion) document.documentElement.classList.add('motion');
 
@@ -49,7 +50,12 @@ export default function App() {
             <Hero />
             <Manifesto />
             <Services />
+            <Specialty />
+            <About />
+            <Faq />
+            <Contact />
           </main>
+          <Footer />
           <FloatCta />
         </>
       )}

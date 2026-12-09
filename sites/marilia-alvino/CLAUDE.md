@@ -15,7 +15,7 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 ## Etapas (regra: partes iguais, OK do usuário a cada uma)
 1. Direção: feita em 09/12.
 2. Construção, 1ª metade (estrutura, topo, manifesto, serviços): feita em 09/12.
-3. Construção, 2ª metade (especialidade, sobre, perguntas, contato, celular).
+3. Construção, 2ª metade (especialidade, sobre, perguntas, contato, celular): feita em 09/12.
 4. Conferência e entrega (build, screenshots, desempenho, vídeos, HTML).
 
 ## Direção proposta (09/12)
