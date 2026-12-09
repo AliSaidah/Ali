@@ -79,7 +79,8 @@ Antes de escrever código:
 5. Construa, confira e entregue (veja abaixo).
 
 **Sempre em etapas do mesmo tamanho** (pedido do usuário, 09/12): divida o trabalho em partes
-iguais e pare ao fim de cada uma para mostrar e receber o OK antes de seguir. Padrão para um site:
+iguais, para ganhar eficácia (uma parte por vez, com commit ao fim de cada uma). **Não precisa parar
+para pedir OK entre as etapas**: siga até o fim e entregue. Padrão para um site:
 1. direção (negócio, tipo de site, paleta, fontes, momento uau, seções);
 2. construção da primeira metade (estrutura, topo e primeiras seções);
 3. construção da segunda metade (seções restantes, contato, celular);

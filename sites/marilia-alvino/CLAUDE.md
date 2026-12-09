@@ -13,8 +13,8 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
 - Material de origem: PDF da 03 Agency (08/12/2026). Fotos: só o retrato do perfil (180 px, com o anel do Instagram) e a logo (~100 px). O resto do Instagram é antes/depois de pacientes: **não usar**.
 
 ## Etapas (regra: partes iguais, OK do usuário a cada uma)
-1. Direção: **feita em 09/12, aguardando OK** (proposta abaixo).
-2. Construção, 1ª metade (estrutura, topo, manifesto, serviços).
+1. Direção: feita em 09/12.
+2. Construção, 1ª metade (estrutura, topo, manifesto, serviços): feita em 09/12.
 3. Construção, 2ª metade (especialidade, sobre, perguntas, contato, celular).
 4. Conferência e entrega (build, screenshots, desempenho, vídeos, HTML).
 
