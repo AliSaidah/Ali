@@ -35,7 +35,7 @@ vec3 voro(vec2 x, float t){
     if (d < md) { md = d; mr = r; mg = g; }
   }
   float bd = 8.0;
-  for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
     vec2 g = mg + vec2(float(i), float(j));
     vec2 r = g + seed(n + g, t) - f;
     if (dot(mr - r, mr - r) > 0.00001) bd = min(bd, dot(0.5 * (mr + r), normalize(r - mr)));
@@ -51,9 +51,9 @@ void main(){
   float s = 0.0;
   for (int k = 0; k < 12; k++) {
     vec2 d = px - uTrail[k].xy;
-    s += uTrail[k].z * exp(-dot(d, d) / (150.0 * 150.0));
+    s += uTrail[k].z * exp(-dot(d, d) / (115.0 * 115.0));
   }
-  s = clamp(s, 0.0, 1.0);
+  s = clamp(s * 0.85, 0.0, 1.0);
 
   vec2 uv = px / uCell + vec2(t * 0.012, t * 0.004);
   vec3 a = voro(uv, t * 0.22);
@@ -67,7 +67,7 @@ void main(){
   bg += vec3(0.020, 0.017, 0.012) * (1.0 - smoothstep(0.0, 0.7, a.x));
 
   vec3 gold = vec3(0.80, 0.67, 0.43);
-  float coarse = wall * (0.55 + 0.45 * s) + glow * (0.6 + s);
+  float coarse = wall * (0.55 + 0.3 * s) + glow * (0.6 + 0.5 * s);
 
   // divisão: células menores aparecem onde há estímulo
   float fine = 0.0;
@@ -85,7 +85,7 @@ void main(){
 
   vec3 col = bg;
   col += gold * coarse * show;
-  col += gold * 1.15 * fine * show;
+  col += gold * 0.8 * fine * show;
   col += gold * (nuc * 0.32 + nucF * 0.45) * show;
 
   // vinheta
@@ -128,10 +128,12 @@ export function CellCanvas({ className, cell = 92, origin = [0.5, 0.42], delay =
     const uRes = u('uRes'), uTime = u('uTime'), uCell = u('uCell'), uReveal = u('uReveal'), uOrigin = u('uOrigin'), uTrail = u('uTrail');
 
     const coarse = window.matchMedia('(pointer: coarse)').matches;
-    const dprMax = coarse ? 1.25 : 1.6;
+    const dprMax = coarse ? 1.1 : 1.5;
+    // qualidade adaptativa: se os quadros ficarem lentos, o canvas passa a ser desenhado com menos pixels
+    let quality = 1;
     let dpr = 1, w = 1, h = 1;
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, dprMax);
+      dpr = Math.min(window.devicePixelRatio || 1, dprMax) * quality;
       const r = canvas.getBoundingClientRect();
       w = Math.max(1, Math.round(r.width * dpr)); h = Math.max(1, Math.round(r.height * dpr));
       canvas.width = w; canvas.height = h;
@@ -153,24 +155,32 @@ export function CellCanvas({ className, cell = 92, origin = [0.5, 0.42], delay =
       const x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
       if (x < 0 || y < 0 || x > w || y > h) return;
       lastMove = performance.now() / 1000;
-      if (Math.hypot(x - lastX, y - lastY) > 22 * dpr) { mark(x, y, 0.9); lastX = x; lastY = y; }
+      if (Math.hypot(x - lastX, y - lastY) > 34 * dpr) { mark(x, y, 0.6); lastX = x; lastY = y; }
     };
     if (interactive) window.addEventListener('pointermove', onMove, { passive: true });
 
     let visible = true, raf = 0, t0 = performance.now(), reveal = reducedMotion ? 1 : 0;
     const start = performance.now() + delay * 1000;
-    let autoPrev = 0;
+    let autoPrev = 0, prevNow = 0, slowSum = 0, slowN = 0;
     const frame = (now: number) => {
       const t = (now - t0) / 1000;
+      if (prevNow && quality > 0.5) {
+        slowSum += now - prevNow; slowN++;
+        if (slowN === 40) {
+          if (slowSum / slowN > 24) { quality = Math.max(0.5, quality - 0.25); resize(); }
+          slowSum = 0; slowN = 0;
+        }
+      }
+      prevNow = now;
       if (now > start && reveal < 1) reveal = Math.min(1, reveal + 0.0085);
       // sem interação há 2,5 s: um ponto passeia sozinho em curva suave
       if (t - lastMove > 2.5 && t - autoPrev > 0.12 && reveal > 0.6) {
         autoPrev = t;
         const ax = (0.5 + 0.34 * Math.sin(t * 0.37) * Math.cos(t * 0.13)) * w;
         const ay = (0.5 + 0.30 * Math.sin(t * 0.29 + 1.3)) * h;
-        mark(ax, ay, 0.55);
+        mark(ax, ay, 0.4);
       }
-      for (let k = 0; k < 12; k++) trail[k * 3 + 2] *= 0.972;
+      for (let k = 0; k < 12; k++) trail[k * 3 + 2] *= 0.962;
       gl.uniform2f(uRes, w, h);
       gl.uniform1f(uTime, t);
       gl.uniform1f(uCell, cell * dpr * (w < 700 * dpr ? 0.78 : 1));
@@ -182,7 +192,7 @@ export function CellCanvas({ className, cell = 92, origin = [0.5, 0.42], delay =
     };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf); prevNow = 0; slowSum = 0; slowN = 0;
       if (visible) raf = requestAnimationFrame(frame);
     }, { rootMargin: '80px' });
     io.observe(canvas);
