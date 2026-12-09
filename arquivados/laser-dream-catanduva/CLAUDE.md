@@ -12,12 +12,11 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz (regras ge
   Um site próprio pode precisar seguir o manual da marca e ter o aval da franqueadora.
 - Material de origem: PDF da 03 Agency (09/12/2026) com logo oficial e 2 artes do painel de Natal (02/12/2026).
 
-## Situação (09/12/2026)
-- **Prévia pronta** (4 etapas concluídas), em modo prévia e sem indexação. **Não publicada e ainda não enviada à unidade.**
-- Entregues ao usuário: vídeo desktop, vídeo celular e prévia em HTML de arquivo único (cópias em `entregas/laser-dream-catanduva/`, fora do git).
-- Conferência: tsc e build ok; desktop 1440 e iPhone 13 sem rolagem lateral; rolagem sem quadros lentos (celular com CPU 4x mais lenta);
-  seletor de áreas gera "…avaliação para depilação a laser em: axilas e virilha."; alvos de toque com 44px.
-- Próximo passo: o usuário mostra à unidade. Se aprovar, gerar o zip de publicação (projeto Cloudflare `laser-dream-catanduva`).
+## Situação (09/12/2026): **ARQUIVADO**
+- **Arquivado em 09/12/2026**: a unidade já tem site (o usuário só percebeu depois de a prévia ficar pronta).
+  A prévia não foi enviada nem publicada. Pasta movida para `arquivados/laser-dream-catanduva`.
+- A prévia chegou a ficar pronta (4 etapas): vídeos desktop e celular e HTML de arquivo único foram entregues ao usuário.
+- Lição: antes de começar uma prévia, confirmar se a clínica (ou a unidade da franquia) já tem site próprio.
 
 ## Decisões
 - Conceito **"O feixe"**: uma linha de luz dourada (o laser) que varre a página. Ela revela o título do topo de cima
