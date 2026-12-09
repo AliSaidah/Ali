@@ -4,7 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { Video } from '@remotion/media';
 import { AbsoluteFill, Easing, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { Browser, Phone } from '../reel/Mockups';
-import { C, W, H, fontsReady } from '../reel/theme';
+import { C, W, H, PAD, fontsReady } from '../reel/theme';
+import { Type } from '../reel/Type';
 import { AGENCY, DOT, LINE, THREE, VIEW_FULL, VIEW_MARK, VIOLET, ZERO } from '../reel/logo';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -32,7 +33,7 @@ const SEGS: Seg[] = [
   { site: '03 Agency', clip: 'age-b-d', kind: 'd', dur: 130, trim: 2.6, rate: 2.2 },
 ];
 
-const OPEN = 66;
+const OPEN = 104;
 const END = 110;
 const starts: number[] = [];
 let cursor = OPEN - X;
@@ -101,7 +102,7 @@ const Trecho: React.FC<{ seg: Seg; idx: number }> = ({ seg, idx }) => {
   );
 };
 
-// Abertura: a marca 03 do logo se monta e "abre" para o primeiro site.
+// Abertura: a marca 03 se monta e o texto entra letra por letra; depois "abre" para o primeiro site.
 const Abertura: React.FC = () => {
   const f = useCurrentFrame();
   const part = (a: number) => ({
@@ -110,16 +111,21 @@ const Abertura: React.FC = () => {
   });
   const out = interpolate(f, [OPEN - X - 4, OPEN], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
   const [vx, vy, vw, vh] = VIEW_MARK.split(' ').map(Number);
-  const w = 560;
+  const w = 300;
   return (
     <AbsoluteFill style={{ background: C.bg, opacity: 1 - out }}>
-      <AbsoluteFill style={{ background: 'radial-gradient(600px 600px at 50% 50%, rgba(124,92,255,.22), transparent 70%)', opacity: interpolate(f, [0, 24], [0, 1], clamp) }} />
-      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} style={{ position: 'absolute', width: w, left: (W - w) / 2, top: (H - (w * vh) / vw) / 2, overflow: 'visible', scale: interpolate(out, [0, 1], [1, 2.4]) }}>
-        <path d={DOT} fill={C.white} style={part(12)} />
-        <path d={ZERO} fill={C.white} style={part(2)} />
-        <path d={THREE} fill={C.white} style={part(7)} />
-        <circle cx={790} cy={590} r={12} fill={C.violet} style={{ transformBox: 'fill-box', transformOrigin: '50% 50%', scale: interpolate(f, [22, 34], [0, 1], { ...clamp, easing: pop }) }} />
-      </svg>
+      <AbsoluteFill style={{ background: 'radial-gradient(700px 700px at 50% 45%, rgba(124,92,255,.22), transparent 70%)', opacity: interpolate(f, [0, 24], [0, 1], clamp) }} />
+      <AbsoluteFill style={{ scale: interpolate(out, [0, 1], [1, 1.25]) }}>
+        <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} style={{ position: 'absolute', width: w, left: PAD, top: 640, overflow: 'visible' }}>
+          <path d={DOT} fill={C.white} style={part(10)} />
+          <path d={ZERO} fill={C.white} style={part(2)} />
+          <path d={THREE} fill={C.white} style={part(6)} />
+          <circle cx={790} cy={590} r={12} fill={C.violet} style={{ transformBox: 'fill-box', transformOrigin: '50% 50%', scale: interpolate(f, [18, 30], [0, 1], { ...clamp, easing: pop }) }} />
+        </svg>
+        <div style={{ position: 'absolute', left: PAD, right: PAD, top: 880 }}>
+          <Type text="Alguns sites desenvolvidos pela 03." highlight="03" breakBefore={[2, 3]} start={14} perChar={1.0} size={104} weight={400} lineHeight={1.04} />
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
