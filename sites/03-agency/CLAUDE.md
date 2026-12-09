@@ -41,3 +41,10 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 - Gravações: Playwright + screencast do Chrome (JPEG 92, ~55 fps) → MP4 30 fps; scripts no scratchpad da conversa (`reel/rec.js`). Ficam em `videos/public/rec/` (fora do git); para refazer, servir as cópias (`npx vite preview`) e gravar de novo.
 - Composição `Reel03ComoFunciona` em `videos/src/reel/` (Oxanium + Geist em `videos/public/fonts/`, logo copiado de `src/lib/logo.ts`). Cena 6 trocada a pedido do usuário: "Menos link na bio. / O site que a / sua clínica merece." (eco do título do site), com os sites passando embaixo.
 - **Vídeo final (08/12):** `videos/03-como-funciona-sites-reais.mp4` (1080x1920, 30 fps, 23 s, sem áudio; o usuário põe a música no Instagram). Renderizar de novo: `cd videos && npx remotion render Reel03ComoFunciona 03-como-funciona-sites-reais.mp4 --crf=17 --license-key=free-license`.
+
+## Vídeo de portfólio (09/12, pronto)
+- `videos/03-portfolio-sites.mp4`: 49 s, 1080x1920, sem áudio e **sem texto** (o usuário narra por cima); roteiro de narração com os tempos em `videos/03-portfolio-roteiro.md`.
+- Composição `Portfolio03` em `videos/src/portfolio/`: abertura com a marca 03, 7 sites com 2 momentos cada (celular grande + computador e celular juntos), fundo com a gravação desfocada nas cores de cada site, logo da 03 no fim.
+- Sites: Lívia, Helena, Marina, Renata, Sofia, Clínica Aurora (cópia da TRIA, pasta `videos/copias/clinica-aurora`) e o site da 03. **Nenhum nome real** (pedido do usuário); na Sofia, o shopping da clínica verdadeira foi trocado por "Espaço Sofia Navarro"; na Marina, as fotos são da mesma pessoa (banco).
+- Gravações em `videos/public/portfolio/` (fora do git), feitas com `reel/recmom.js` do scratchpad. Celular: usar viewport 390x844 explícito (o perfil "iPhone 13" do Playwright tem 664 px de altura e esticava o vídeo).
+- Renderizar de novo: `cd videos && npx remotion render Portfolio03 03-portfolio-sites.mp4 --crf=17 --license-key=free-license` (~10 min).
