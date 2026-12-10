@@ -1,6 +1,10 @@
 # Prévia genérica (modelo para enviar a várias clínicas)
 
-## Situação (10/12)
+## Situação (10/12): só o print, não é site
+- **Decisão do usuário:** isto NÃO vira site nem prévia completa. Serve só para gerar o **print genérico**
+  que ele manda para muitas clínicas. Quem mostrar interesse ganha depois um **site personalizado** (processo normal).
+- O código aqui (topo + tratamentos) existe só para tirar o print; não completar, não publicar.
+
 - Nova estratégia do usuário: em vez de uma prévia personalizada por clínica (2 por dia), uma **prévia genérica**
   em que só o nome muda, para enviar a ~20 clínicas por dia.
 - Feito até agora: **topo (hero) + seção de tratamentos** e os **prints** em `prints/`
@@ -22,7 +26,5 @@
 - Fotos: Unsplash (licença livre para uso comercial), sem paciente/antes e depois.
 
 ## Pendências
-- Aprovação do print pelo usuário.
-- Completar a página (a clínica, primeira visita, perguntas, contato, rodapé), gerar HTML de arquivo único
-  e um script que gera o print com o nome de cada clínica.
-- Publicar (só com autorização) e atualizar o `CLAUDE.md` principal (fluxo de venda + registro).
+- Nenhuma. Print entregue (`prints/print-previa-generica.jpg`). Para refazer: `npm install`, `npx vite build`,
+  `npx vite preview --port 4410` e tirar as telas com Playwright (desktop 1440x900, celular 390x844).

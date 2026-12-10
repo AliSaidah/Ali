@@ -196,6 +196,10 @@ lateral e com botão flutuante de contato) e mantenha os alvos de toque com 44px
 
 O usuário vende assim: cria o site, manda o link para o dono do negócio e pergunta se ele quer comprar.
 
+**Desde 10/12, primeiro contato com print genérico:** o usuário manda para muitas clínicas por dia o mesmo
+print de um site fictício ("Clínica Lume", em `sites/previa-generica/prints/`). Esse print não é site: não completar
+nem publicar. Só quem mostrar interesse ganha a prévia/site personalizado, pelo processo abaixo.
+
 - **A prévia é sempre uma landing page (uma página só)**, rápida de fazer, para mostrar ao dono do
   negócio. Não monte várias páginas, blog ou SEO completo na prévia.
 - **Depois da conversa com o cliente**, se ele comprar, o usuário define o formato:
