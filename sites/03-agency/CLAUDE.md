@@ -48,3 +48,4 @@ Fale com o usuário em português. Leia também o `CLAUDE.md` da raiz.
 - Sites: Lívia, Helena, Marina, Renata, Sofia, Clínica Aurora (cópia da TRIA, pasta `videos/copias/clinica-aurora`) e o site da 03. **Nenhum nome real** (pedido do usuário); na Sofia, o shopping da clínica verdadeira foi trocado por "Espaço Sofia Navarro"; na Marina, as fotos são da mesma pessoa (banco).
 - Gravações em `videos/public/portfolio/` (fora do git), feitas com `reel/recmom.js` do scratchpad. Celular: usar viewport 390x844 explícito (o perfil "iPhone 13" do Playwright tem 664 px de altura e esticava o vídeo).
 - Renderizar de novo: `cd videos && npx remotion render Portfolio03 03-portfolio-sites.mp4 --crf=17 --license-key=free-license` (~10 min).
+- 12/12: na cópia da Lívia, as ilustrações de velas (espelho do topo e Day Spa) viraram fotos reais do Unsplash (toalha + difusor + velas, aquecida para o tom creme; vela em pote de vidro); trechos `liv-*` regravados e vídeo renderizado de novo.
