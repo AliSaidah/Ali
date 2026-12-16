@@ -6,6 +6,7 @@
 <title>Studio Michele Grochocki · Estética avançada em Curitiba</title>
 <style>
 @font-face { font-family: 'Italiana'; src: url(fonts/italiana-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Cinzel'; src: url(fonts/cinzel-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Outfit'; src: url(fonts/outfit-latin-wght-normal.woff2) format('woff2-variations'); font-weight: 100 900; }
 :root {
   --salvia: #6a735a;
@@ -35,18 +36,14 @@ a { color: inherit; text-decoration: none; }
     var(--salvia);
 }
 /* monograma MG gigante, tom sobre tom */
-.mono {
-  position: absolute; z-index: -1; right: -40px; top: 50%; transform: translateY(-50%);
-  font: 400 820px/0.8 'Italiana', serif; color: rgba(244, 239, 228, .055); letter-spacing: -.12em; white-space: nowrap;
-  pointer-events: none;
-}
-.mono span:last-child { margin-left: -.18em; position: relative; top: .14em; }
+.mono { position: absolute; z-index: -1; right: -90px; top: 50%; transform: translateY(-46%); width: 900px; opacity: .07; pointer-events: none; }
 
-.topo { position: absolute; z-index: 5; inset: 0 0 auto 0; display: flex; align-items: center; justify-content: space-between; padding: 30px 72px; }
+.topo { position: absolute; z-index: 5; inset: 0 0 auto 0; display: flex; align-items: center; justify-content: space-between; padding: 24px 72px; }
 .marca { display: flex; align-items: center; gap: 14px; }
-.marca svg { width: 30px; height: 30px; }
-.marca b { display: block; font: 400 19px/1 'Italiana', serif; letter-spacing: .14em; text-transform: uppercase; }
-.marca small { display: block; margin-top: 5px; font-size: 9.5px; letter-spacing: .34em; text-transform: uppercase; color: var(--ouro); }
+.marca img { height: 60px; width: auto; }
+.marca b { display: block; font: 400 17px/1 'Cinzel', serif; letter-spacing: .1em; }
+.marca small { display: block; margin-top: 7px; font-size: 9.5px; letter-spacing: .34em; text-transform: uppercase; color: var(--ouro); }
+.marca .fio { display: block; width: 26px; height: 1px; background: var(--ouro); margin-top: 6px; }
 .nav { display: flex; gap: 36px; font-size: 13.5px; letter-spacing: .08em; color: var(--creme-2); }
 .cta-topo { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border: 1px solid var(--linha); border-radius: 999px; font-size: 14px; letter-spacing: .04em; }
 
@@ -54,7 +51,7 @@ a { color: inherit; text-decoration: none; }
 .eyebrow { display: flex; align-items: center; gap: 16px; margin: 0 0 30px; font-size: 12.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--ouro); }
 .eyebrow i { display: block; width: 56px; height: 1px; background: var(--ouro); }
 .nome { margin: 0; font-weight: 400; }
-.nome .studio { display: block; font: 400 30px/1 'Italiana', serif; letter-spacing: .5em; text-transform: uppercase; color: var(--creme-2); margin: 0 0 14px 4px; }
+.nome .studio { display: block; font: 400 26px/1 'Cinzel', serif; letter-spacing: .5em; text-transform: uppercase; color: var(--creme-2); margin: 0 0 14px 4px; }
 .nome .n { display: block; font: 400 138px/.92 'Italiana', serif; letter-spacing: -.01em; margin-left: -6px; }
 .nome .n + .n { padding-left: 1.1em; }
 .lead { max-width: 470px; margin: 34px 0 36px; font-size: 18px; line-height: 1.65; color: var(--creme-2); }
@@ -68,16 +65,16 @@ a { color: inherit; text-decoration: none; }
 .btn svg { width: 18px; height: 18px; }
 .link { font-size: 15px; letter-spacing: .03em; border-bottom: 1px solid var(--ouro); padding-bottom: 4px; }
 .info { display: flex; gap: 44px; margin-top: 46px; padding-top: 20px; border-top: 1px solid var(--linha); font-size: 13px; color: var(--creme-2); }
-.info b { display: block; margin-bottom: 4px; font: 400 15px/1.2 'Italiana', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--creme); }
+.info b { display: block; margin-bottom: 4px; font: 400 13px/1.2 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--creme); }
 
 .retrato { position: relative; justify-self: center; width: 380px; }
 .retrato .cap { position: relative; aspect-ratio: 376 / 540; border-radius: 999px; overflow: hidden; background: #9f9f9f; box-shadow: 0 50px 90px -40px rgba(30, 34, 24, .8); }
 .retrato .cap img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.04); }
 .retrato .cap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(106,115,90,0) 60%, rgba(106,115,90,.28)); }
 .retrato .contorno { position: absolute; inset: -16px -16px 16px 16px; border: 1px solid var(--ouro); border-radius: 999px; pointer-events: none; }
-.retrato .ornato { position: absolute; left: 50%; top: -46px; transform: translateX(-50%); width: 40px; color: var(--ouro); }
+.retrato .ornato { position: absolute; left: 50%; top: -58px; transform: translateX(-50%); width: 54px; }
 .retrato figcaption { position: absolute; left: -64px; bottom: 54px; padding: 14px 20px; background: var(--creme); color: var(--salvia-esc); border-radius: 2px; box-shadow: 0 20px 40px -20px rgba(30,34,24,.6); }
-.retrato figcaption b { display: block; font: 400 21px/1.1 'Italiana', serif; letter-spacing: .04em; color: #2f3527; }
+.retrato figcaption b { display: block; font: 400 17px/1.1 'Cinzel', serif; letter-spacing: .06em; color: #2f3527; }
 .retrato figcaption small { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
 
 .previa {
@@ -92,22 +89,23 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 700px) {
   .topo { padding: 18px 20px; }
   .nav { display: none; }
-  .marca svg { width: 24px; height: 24px; }
-  .marca b { font-size: 14px; letter-spacing: .1em; }
+  .marca img { height: 44px; }
+  .marca b { font-size: 12.5px; letter-spacing: .08em; }
+  .marca .fio { display: none; }
   .marca small { font-size: 8px; }
   .cta-topo { height: 38px; padding: 0 16px; font-size: 13px; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 92px 20px 40px; }
-  .mono { font-size: 460px; right: -120px; top: 330px; transform: none; }
+  .mono { width: 520px; right: -200px; top: 300px; transform: none; }
   .eyebrow { font-size: 10.5px; letter-spacing: .24em; margin-bottom: 18px; gap: 12px; }
   .eyebrow i { width: 32px; }
   .nome .studio { font-size: 17px; margin-bottom: 8px; }
   .nome .n { font-size: 64px; }
   .nome .n + .n { padding-left: .6em; }
-  .retrato { order: 3; width: 54%; margin: 30px 0 0 auto; margin-right: 34px; }
+  .retrato { order: 3; width: 52%; margin: 50px 0 0 auto; margin-right: 34px; }
   .retrato .contorno { inset: -10px -10px 10px 10px; }
-  .retrato .ornato { top: -34px; width: 30px; }
+  .retrato .ornato { top: -40px; width: 38px; }
   .retrato figcaption { left: -120px; bottom: 26px; padding: 10px 14px; }
-  .retrato figcaption b { font-size: 16px; }
+  .retrato figcaption b { font-size: 13px; }
   .retrato figcaption small { font-size: 9px; }
   .texto { display: contents; }
   .eyebrow { order: 1; } .nome { order: 2; } .lead { order: 4; } .acoes { order: 5; } .info { order: 6; }
@@ -132,15 +130,15 @@ a { color: inherit; text-decoration: none; }
 
 <header class="topo">
   <a class="marca" href="#">
-    <svg style="color:var(--ouro)"><use href="#flor"/></svg>
-    <span><b>Michele Grochocki</b><small>Estética avançada</small></span>
+    <img src="assets/mg-creme.png" alt="" />
+    <span><b>MICHELE GROCHOCKI</b><small>Estética avançada</small></span>
   </a>
   <nav class="nav"><a>Tratamentos</a><a>O studio</a><a>Dúvidas</a><a>Contato</a></nav>
   <a class="cta-topo">Agendar</a>
 </header>
 
 <section class="hero">
-  <div class="mono" aria-hidden="true"><span>M</span><span>G</span></div>
+  <img class="mono" src="assets/mg-creme.png" alt="" aria-hidden="true" />
   <div class="texto">
     <p class="eyebrow"><i></i>Estética avançada · Curitiba</p>
     <h1 class="nome"><span class="studio">Studio</span><span class="n">Michele</span><span class="n">Grochocki</span></h1>
@@ -156,7 +154,7 @@ a { color: inherit; text-decoration: none; }
     </div>
   </div>
   <figure class="retrato">
-    <svg class="ornato"><use href="#flor"/></svg>
+    <img class="ornato" src="assets/flor-ouro.png" alt="" />
     <span class="contorno"></span>
     <div class="cap"><img src="assets/michele.jpg" alt="Michele Grochocki" /></div>
     <figcaption><b>Michele Grochocki</b><small>Studio · Curitiba</small></figcaption>
