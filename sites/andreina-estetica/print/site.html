@@ -31,7 +31,10 @@ a { color: inherit; text-decoration: none; }
 .marca span { display: block; border-left: 1px solid var(--linha); padding-left: 14px; }
 .marca b { display: block; font: 500 17px/1 'Playfair', serif; letter-spacing: .02em; }
 .marca small { display: block; margin-top: 6px; font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: var(--taupe); }
-.nav { display: flex; align-items: center; gap: 34px; font-size: 14px; color: var(--cafe-2); }
+.nav { display: flex; align-items: center; gap: 34px; font-size: 14px; color: rgba(242,239,234,.82); }
+.nav .idioma { border-color: rgba(242,239,234,.3); }
+.nav .idioma i { color: rgba(242,239,234,.7); }
+.nav .idioma i.on { background: var(--osso); color: var(--cafe); }
 .idioma { display: inline-flex; padding: 3px; border: 1px solid var(--linha); border-radius: 999px; font-size: 12px; letter-spacing: .12em; }
 .idioma i { font-style: normal; padding: 6px 12px; border-radius: 999px; color: var(--taupe); }
 .idioma i.on { background: var(--cafe); color: var(--osso); }
@@ -58,8 +61,8 @@ h1 .nome em { font-style: italic; background: var(--ouro-grad); -webkit-backgrou
 
 /* painel de foto à direita, sangrando até a borda */
 .painel { position: relative; margin: 0; }
-.painel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.painel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(242,239,234,.35), rgba(242,239,234,0) 30%); }
+.painel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
+.painel::after { content: none; }
 /* monograma do logo atravessando a junção texto/foto */
 .mono { position: absolute; z-index: 3; left: calc(60% - 150px); bottom: 86px; width: 300px; aspect-ratio: 1; display: grid; place-items: center; background: var(--osso); box-shadow: 0 40px 80px -40px rgba(42,33,28,.45); }
 .mono::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(184,140,98,.45); }
@@ -78,6 +81,9 @@ h1 .nome em { font-style: italic; background: var(--ouro-grad); -webkit-backgrou
   .marca img { height: 44px; }
   .marca span { display: none; }
   .idioma { font-size: 11px; } .idioma i { padding: 6px 10px; }
+  .nav .idioma { border-color: var(--linha); }
+  .nav .idioma i { color: var(--taupe); }
+  .nav .idioma i.on { background: var(--cafe); color: var(--osso); }
   .hero { display: flex; flex-direction: column; min-height: 0; }
   .hero__texto { padding: 94px 20px 26px; display: contents; }
   .eyebrow { order: 1; margin: 96px 20px 16px; font-size: 10.5px; letter-spacing: .22em; gap: 10px; }
@@ -132,7 +138,7 @@ h1 .nome em { font-style: italic; background: var(--ouro-grad); -webkit-backgrou
       <span><b>WhatsApp</b>(45) 98840-8688</span>
     </div>
   </div>
-  <figure class="painel"><img src="assets/frasco.jpg" alt="Frasco âmbar sobre pedestal de madeira, sob luz natural" /></figure>
+  <figure class="painel"><img src="assets/placa.jpg" alt="Letreiro iluminado com o logo EM da Dra. Andreina na parede" /></figure>
   
 </section>
 

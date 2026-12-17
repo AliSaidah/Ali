@@ -13,11 +13,13 @@
 
 ## O modelo (diferente do da Michele)
 - Claro, cor de osso do logo, café escuro no texto e dourado em gradiente do logo; Playfair Display (itálico)
-  + DM Sans. Foto à direita sangrando até a borda (Unsplash, frasco âmbar com sombra de folhas, sem gente),
+  + DM Sans. Foto à direita sangrando até a borda: **letreiro iluminado com o logo** (letras caixa douradas com luz por trás,
+  gerado em `print/placa-src.html` + `node placa.js`, salvo em `prints/letreiro-iluminado.jpg`; o frasco do Unsplash foi trocado a pedido),
   logo só no menu (a placa com o logo no meio foi rejeitada pelo usuário), seletor **PT · ES** no menu (ela atende no Paraguai) e linha em espanhol.
 - Composição do print em fundo café escuro, título em cima: "Dra. Andreina, o seu site em português y español."
 - Domínio no print (draandreina.com) é ilustrativo. Sem procedimentos e sem promessa de resultado.
-- Refazer: `cd print && npm install && node shot.js && node mock.js`.
+- Refazer: `cd print && npm install && node shot.js && node mock.js`. Na composição, computador e celular lado a lado
+  (sem o celular tampar o letreiro).
 
 ## Pendências
 - Se ela seguir: confirmar quem é a dona, pegar fotos, procedimentos e registro profissional; montar a prévia.
