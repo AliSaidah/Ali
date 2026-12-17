@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brenda Carolina Clinic</title>
+<style>
+@font-face { font-family: 'Bellefair'; src: url(fonts/bellefair-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Josefin'; src: url(fonts/josefin-sans-latin-wght-normal.woff2) format('woff2'); font-weight: 100 700; }
+:root {
+  --petroleo: #4c6971; --petroleo-esc: #223a40; --petroleo-med: #34525a;
+  --creme: #f4eee4; --creme-70: rgba(244,238,228,.74); --linha: rgba(244,238,228,.18);
+  --ouro: #edc27a; --ouro-grad: linear-gradient(120deg, #f8e7a2 0%, #f0c77e 45%, #e3a160 100%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; overflow: hidden; color: var(--creme); font-family: 'Josefin', sans-serif; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(36% 50% at 72% 40%, rgba(110,142,150,.55) 0%, rgba(93,124,132,0) 75%), linear-gradient(100deg, var(--petroleo-esc) 0%, var(--petroleo-med) 42%, var(--petroleo) 78%); }
+a { color: inherit; text-decoration: none; }
+
+.topo { position: relative; z-index: 6; display: flex; align-items: center; justify-content: space-between; padding: 22px 64px; }
+.topo .logo { height: 60px; display: block; }
+.nav { display: flex; gap: 42px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--creme-70); padding-top: 4px; }
+.nav a:first-child { color: var(--creme); }
+.ig { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border: 1px solid var(--linha); border-radius: 999px; font-size: 14px; padding-top: 2px; }
+.ig svg { width: 16px; height: 16px; }
+.menu { display: none; }
+
+/* o anel do logo vira a moldura do retrato */
+.anel { position: absolute; z-index: 1; left: 723px; top: 95px; width: 690px; height: 690px; overflow: visible; }
+.anel text { font-family: 'Josefin'; font-weight: 400; font-size: 16px; fill: var(--ouro); }
+.retrato { position: absolute; z-index: 2; right: 70px; top: 80px; width: 620px; margin: 0;
+  }
+.retrato img { width: 100%; display: block; filter: drop-shadow(0 30px 40px rgba(15,30,34,.35)); }
+.assina { position: absolute; z-index: 3; right: 96px; bottom: 92px; text-align: right; }
+.assina b { display: block; font: 400 30px/1 'Bellefair', serif; color: var(--creme); }
+.assina span { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--ouro); }
+
+.texto { position: relative; z-index: 4; padding: 62px 0 0 96px; max-width: 700px; }
+.eyebrow { display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--ouro); }
+.eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--ouro-grad); }
+h1 { margin: 26px 0 0; font: 400 92px/.98 'Bellefair', serif; letter-spacing: -.01em; }
+h1 em { font-style: normal; background: var(--ouro-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { margin: 28px 0 0; max-width: 470px; font-size: 18px; line-height: 1.6; color: var(--creme-70); font-weight: 300; }
+.lead b { color: var(--creme); font-weight: 500; }
+.acoes { display: flex; align-items: center; gap: 28px; margin-top: 34px; }
+.btn { display: inline-flex; align-items: center; gap: 12px; height: 58px; padding: 3px 30px 0; border-radius: 999px; background: var(--ouro-grad); color: #213238; font-size: 15px; font-weight: 600; letter-spacing: .02em; box-shadow: 0 18px 36px -18px rgba(0,0,0,.55); }
+.btn svg { width: 18px; height: 18px; margin-top: -3px; }
+.tel { font-size: 15px; color: var(--creme-70); border-bottom: 1px solid var(--linha); padding-bottom: 5px; }
+.clinica { display: flex; align-items: center; gap: 16px; margin-top: 44px; }
+.clinica figure { margin: 0; width: 74px; height: 74px; border-radius: 50%; overflow: hidden; border: 1px solid rgba(237,194,122,.5); padding: 3px; }
+.clinica figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; object-position: 30% 45%; }
+.clinica figure + figure { margin-left: -28px; }
+.clinica figure:nth-child(2) img { object-position: 50% 40%; }
+.clinica p { margin: 0 0 0 6px; font-size: 13px; line-height: 1.5; color: var(--creme-70); }
+.clinica p b { display: block; font: 400 21px/1.1 'Bellefair', serif; color: var(--creme); }
+
+.previa { position: fixed; z-index: 20; left: 24px; bottom: 22px; display: flex; align-items: center; gap: 14px; padding: 7px 7px 7px 18px; border-radius: 999px; background: var(--creme); box-shadow: 0 14px 34px -14px rgba(0,0,0,.5); font-size: 12.5px; color: #4f6067; padding-top: 9px; }
+.previa b { color: #213238; font-weight: 600; }
+.previa a { display: inline-flex; align-items: center; height: 36px; padding: 3px 16px 0; border-radius: 999px; background: #223a40; color: var(--ouro); font-weight: 600; font-size: 12.5px; }
+.zap { display: none; }
+
+@media (max-width: 700px) {
+  .topo { padding: 14px 18px; }
+  .topo .logo { height: 50px; }
+  .nav, .ig { display: none; }
+  .menu { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--linha); }
+  .menu span { display: block; width: 18px; height: 1.5px; background: var(--creme); box-shadow: 0 6px 0 var(--creme); transform: translateY(-3px); }
+  body { background: radial-gradient(90% 40% at 50% 26%, #5d7c84 0%, rgba(93,124,132,0) 70%), linear-gradient(180deg, var(--petroleo) 0%, var(--petroleo-med) 45%, var(--petroleo-esc) 100%); }
+  .anel { left: 46px; top: 84px; width: 300px; height: 300px; }
+  .anel text { font-size: 26px; }
+  .anel .arco { stroke-width: 3; }
+  .retrato { right: auto; left: 50%; margin-left: -150px; top: 74px; width: 300px; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 80%); mask-image: linear-gradient(to bottom, #000 62%, transparent 80%); }
+  .assina { display: none; }
+  .texto { padding: 352px 22px 0; }
+  .eyebrow { font-size: 10.5px; letter-spacing: .24em; gap: 10px; }
+  .eyebrow::before { width: 22px; }
+  h1 { font-size: 47px; line-height: 1; margin-top: 12px; }
+  .lead { font-size: 15.5px; line-height: 1.5; margin-top: 14px; }
+  .lead .sem-cel { display: none; }
+  .acoes { margin-top: 22px; } .tel { display: none; }
+  .btn { height: 54px; padding: 3px 26px 0; }
+  .clinica { display: none; }
+  .previa { left: 12px; right: 82px; bottom: 20px; justify-content: space-between; font-size: 11px; line-height: 1.25; }
+  .previa span b { display: block; font-size: 12.5px; }
+  .previa a { height: 38px; padding: 3px 12px 0; flex: none; }
+  .zap { position: fixed; z-index: 20; right: 16px; bottom: 18px; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--ouro-grad); color: #213238; box-shadow: 0 14px 30px -12px rgba(0,0,0,.6); }
+  .zap svg { width: 24px; height: 24px; }
+}
+</style></head>
+<body>
+<header class="topo">
+  <a href="#"><img class="logo" src="assets/logo-bc.png" alt="Brenda Carolina Clinic"></a>
+  <nav class="nav"><a href="#">Início</a><a href="#">Tratamentos</a><a href="#">A clínica</a><a href="#">Contato</a></nav>
+  <a class="ig" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@bcclinicoficial</a>
+  <a class="menu" href="#" aria-label="Menu"><span></span></a>
+</header>
+
+<svg class="anel" viewBox="0 0 690 690" aria-hidden="true">
+  <defs>
+    <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e7a2"/><stop offset=".5" stop-color="#f0c77e"/><stop offset="1" stop-color="#e3a160"/></linearGradient>
+    <path id="giro" d="M345,345 m0,-320 a320,320 0 1,1 0,640 a320,320 0 1,1 0,-640"/>
+  </defs>
+  <path class="arco" d="M345,25 A320,320 0 0,0 345,665" fill="none" stroke="url(#ag)" stroke-width="2.2" stroke-linecap="round"/>
+  <text><textPath href="#giro" startOffset="1.6%" textLength="590" lengthAdjust="spacing">BRENDA CAROLINA · CLINIC</textPath></text>
+</svg>
+<figure class="retrato"><img src="assets/brenda-recorte.png" alt="Brenda Carolina"></figure>
+
+<main class="texto">
+  <div class="eyebrow">Fisioterapia estética · Salvador</div>
+  <h1>Fisioterapia<br>estética com<br><em>olhar clínico.</em></h1>
+  <p class="lead">Na <b>Brenda Carolina Clinic</b>, no Parque Bela Vista, cada protocolo é pensado e conduzido por Brenda Carolina<span class="sem-cel">, do primeiro encontro ao acompanhamento</span>.</p>
+  <div class="acoes">
+    <a class="btn" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Agendar pelo WhatsApp</a>
+    <a class="tel" href="#">(71) 98809-6445</a>
+  </div>
+  <div class="clinica">
+    <figure><img src="assets/recepcao.jpg" alt="Recepção da clínica"></figure>
+    <figure><img src="assets/sala.jpg" alt="Sala de atendimento com vista"></figure>
+    <p><b>A clínica</b>Parque Bela Vista · Salvador/BA</p>
+  </div>
+</main>
+
+<div class="previa"><span>Prévia feita para <b>Brenda Carolina Clinic</b></span><a href="#">Quero este site</a></div>
+<a class="zap" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
+</body></html>
