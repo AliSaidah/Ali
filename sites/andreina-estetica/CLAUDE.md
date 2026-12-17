@@ -19,7 +19,7 @@
 - Composição do print em fundo café escuro, título em cima: "Dra. Andreina, o seu site em português y español."
 - Domínio no print (draandreina.com) é ilustrativo. Sem procedimentos e sem promessa de resultado.
 - Refazer: `cd print && npm install && node shot.js && node mock.js`. Na composição, computador e celular lado a lado
-  (sem o celular tampar o letreiro).
+  (sem o celular tampar o letreiro). No celular, a foto tem a mesma margem dos dois lados e fica abaixo do nome, sem encostar (pedido em 17/12).
 
 ## Pendências
 - Se ela seguir: confirmar quem é a dona, pegar fotos, procedimentos e registro profissional; montar a prévia.
